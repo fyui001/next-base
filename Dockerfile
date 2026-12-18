@@ -1,4 +1,6 @@
-FROM node:24.22.1-slim AS base
+FROM node:26.15.1-slim AS base
+
+RUN npm install -g yarn@1.22.22
 
 FROM base AS builder
 
