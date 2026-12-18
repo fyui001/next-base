@@ -1,6 +1,7 @@
 services:
   app:
-    image: node:24.22.1-slim
+    build:
+      target: base
     working_dir: /code
     volumes:
       - .:/code

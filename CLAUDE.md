@@ -70,8 +70,8 @@ GitHub Actions runs `lint` + `typecheck` on push/PR to `master`.
 
 ## Docker Config
 
-- Compose service: `app` (image `node:24.22.1-slim`, `working_dir: /code`, repo
-  mounted at `/code`).
+- Compose service: `app` (built from the `base` stage of the `Dockerfile`:
+  `node:26.15.1-slim` plus Yarn 1, `working_dir: /code`, repo mounted at `/code`).
 - Dev server published at **http://localhost:8080** (`8080 -> 3000`).
 - Run everything through the container, e.g. `docker compose exec app yarn dev`.
 - `task` shortcuts: `task up`, `task dev`, `task lint`, `task typecheck`,
