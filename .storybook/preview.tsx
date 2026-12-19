@@ -1,10 +1,12 @@
 import type { Preview } from '@storybook/nextjs'
 import { useEffect } from 'react'
+import { Inter } from 'next/font/google'
 import '../app/globals.css'
 import {
   ThemeProvider,
   type ThemePreference,
 } from '../components/theme/ThemeProvider'
+import { LocaleProvider, type Locale } from '../stories/docs/DocKit'
 
 /**
  * Applies the `dark` class to the preview document based on the Storybook
@@ -15,6 +17,8 @@ import {
  * (or on user selection); in the real app the SSR layout sets the initial
  * `dark` class on <html>. Storybook has no such SSR step, so we set it here.
  */
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
+
 function WithTheme({
   theme,
   children,
@@ -24,6 +28,7 @@ function WithTheme({
 }) {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
+    document.documentElement.classList.add('font-sans', inter.variable)
   }, [theme])
 
   return <ThemeProvider initialPreference={theme}>{children}</ThemeProvider>
@@ -34,7 +39,24 @@ const preview: Preview = {
     // Surface the composed screens and layout first; raw primitives last.
     options: {
       storySort: {
-        order: ['Pages', 'Layout', 'Common', 'Forms', 'Theme', 'UI'],
+        order: [
+          'Foundations',
+          [
+            'Color',
+            'Typography',
+            'Spacing',
+            'Shape',
+            'Motion',
+            'Icons',
+            'Breakpoints',
+          ],
+          'Pages',
+          'Layout',
+          'Common',
+          'Forms',
+          'Theme',
+          'UI',
+        ],
       },
     },
     controls: {
@@ -65,14 +87,30 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    locale: {
+      description: 'Language of the guideline pages',
+      defaultValue: 'ja',
+      toolbar: {
+        title: 'Language',
+        icon: 'globe',
+        items: [
+          { value: 'ja', title: '日本語' },
+          { value: 'en', title: 'English' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
   decorators: [
     (Story, context) => {
       const theme: ThemePreference =
         context.globals.theme === 'dark' ? 'dark' : 'light'
+      const locale: Locale = context.globals.locale === 'en' ? 'en' : 'ja'
       return (
         <WithTheme theme={theme}>
-          <Story />
+          <LocaleProvider locale={locale}>
+            <Story />
+          </LocaleProvider>
         </WithTheme>
       )
     },

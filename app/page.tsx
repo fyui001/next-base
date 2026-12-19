@@ -15,9 +15,10 @@ export default function Home() {
           light/dark/system theme, a generic data table, and a Storybook that
           showcases and verifies every component.
         </p>
-        <Button asChild>
-          <Link href="/dashboard">Open the app</Link>
-        </Button>
+        <Button
+          nativeButton={false}
+          render={<Link href="/dashboard">Open the app</Link>}
+        />
       </div>
     </main>
   )

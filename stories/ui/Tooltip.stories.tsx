@@ -20,9 +20,7 @@ export const Default: Story = {
   render: () => (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="outline">Hover me</Button>
-        </TooltipTrigger>
+        <TooltipTrigger render={<Button variant="outline">Hover me</Button>} />
         <TooltipContent>Add to library</TooltipContent>
       </Tooltip>
     </TooltipProvider>

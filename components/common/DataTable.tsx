@@ -443,13 +443,18 @@ export default function DataTable<TData extends RowData>({
           <div className="flex items-center gap-2">
             {onPageSizeChange && (
               <Select
+                items={PAGE_SIZE_OPTIONS}
                 value={String(pagination.perPage)}
                 onValueChange={(v) => onPageSizeChange(Number(v))}
               >
                 <SelectTrigger size="sm" className="w-28" aria-label="Per page">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent position="popper" side="top" align="end">
+                <SelectContent
+                  side="top"
+                  align="end"
+                  alignItemWithTrigger={false}
+                >
                   {PAGE_SIZE_OPTIONS.map((o) => (
                     <SelectItem key={o.value} value={o.value}>
                       {o.label}

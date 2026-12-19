@@ -11,7 +11,8 @@ repository function + columns — not by re-deriving infrastructure.
 ## Stack
 
 - **Next.js 16** (App Router, RSC) + **React 19** + **TypeScript** (strict)
-- **Tailwind CSS v4** (CSS-first `@theme`) + **shadcn/ui** (`new-york`, `zinc`)
+- **Tailwind CSS v4** (CSS-first `@theme`) + **shadcn/ui** on **Base UI** (`base-rhea`
+  style, `neutral`)
 - Custom **light/dark/system theme** (cookie + proxy + no-flash script; no
   `next-themes`)
 - **@tanstack/react-table v9** via a generic `DataTable`
@@ -81,8 +82,18 @@ by `proxy.ts` into an `x-theme-mode` header so the root layout can render
 the right theme at SSR; a no-flash inline script handles the `system` case
 before paint. Drop `<ThemeToggle />` anywhere inside the `ThemeProvider`.
 
-Tokens are standard shadcn `zinc` plus `success` / `warning` / `info` and
+Tokens are standard shadcn `neutral` plus `success` / `warning` / `info` and
 `table-header`, exposed as Tailwind utilities (`bg-success`, `text-warning`, …).
+
+## Foundations
+
+The `Foundations/*` pages in Storybook define the design tokens and the rules
+for using them: color roles (with the contrast ratio measured live in light and
+dark), type scale, spacing and component heights, radius and elevation, motion,
+icons, and breakpoints. Every page is written in Japanese and English; switch
+with the language button in the Storybook toolbar.
+
+Color values live in one place, `app/globals.css`. Screens use the token names.
 
 ## Adding a component
 
@@ -90,6 +101,10 @@ Tokens are standard shadcn `zinc` plus `success` / `warning` / `info` and
 docker compose exec app sh -c "npx shadcn@latest add <name>"
 docker compose exec app yarn prettier   # generated code is double-quote/semi; reformat to repo style
 ```
+
+The components are the Base UI variants, so they compose with the `render` prop
+instead of `asChild`. `AGENTS.md` lists the differences that matter when writing
+screens.
 
 Then add a story under `stories/` (`title: 'UI/<Name>'`). For interaction or
 a11y assertions, use a `play` function with helpers from `storybook/test`. Run
@@ -150,3 +165,5 @@ in Docker against a built, statically-served Storybook:
 ```bash
 task test:stories
 ```
+
+CI runs the same tests on every push and pull request.

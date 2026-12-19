@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import {
   Sheet,
   SheetClose,
@@ -24,9 +24,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   render: () => (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="outline">Open sheet</Button>
-      </SheetTrigger>
+      <SheetTrigger render={<Button variant="outline">Open sheet</Button>} />
       <SheetContent>
         <SheetHeader>
           <SheetTitle>Edit profile</SheetTitle>
@@ -35,9 +33,7 @@ export const Default: Story = {
           </SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose asChild>
-            <Button>Done</Button>
-          </SheetClose>
+          <SheetClose render={<Button>Done</Button>} />
         </SheetFooter>
       </SheetContent>
     </Sheet>
@@ -47,7 +43,7 @@ export const Default: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }))
     const sheet = await within(document.body).findByRole('dialog')
-    await expect(sheet).toBeVisible()
+    await waitFor(() => expect(sheet).toBeVisible())
     await expect(
       within(sheet).getByRole('heading', { name: 'Edit profile' }),
     ).toBeInTheDocument()

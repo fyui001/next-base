@@ -26,7 +26,7 @@ export default function SideNav({ collapsed, onNavigate }: SideNavProps) {
   const pathname = usePathname()
 
   return (
-    <TooltipProvider delayDuration={0}>
+    <TooltipProvider delay={0}>
       <nav className="flex flex-col gap-1 p-2">
         {NAV_ITEMS.map((item) => {
           const active = isActive(pathname, item.href)
@@ -52,7 +52,7 @@ export default function SideNav({ collapsed, onNavigate }: SideNavProps) {
 
           return (
             <Tooltip key={item.href}>
-              <TooltipTrigger asChild>{link}</TooltipTrigger>
+              <TooltipTrigger render={link} />
               <TooltipContent side="right">{item.label}</TooltipContent>
             </Tooltip>
           )

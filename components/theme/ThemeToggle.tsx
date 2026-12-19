@@ -6,6 +6,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
@@ -56,22 +57,26 @@ export function ThemeToggle({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant={variant}
-          size={size}
-          aria-label="Toggle theme"
-          className={className}
-        >
-          <TriggerIcon className="size-4" />
-          <span className="sr-only">
-            Current theme: {MODE_LABELS[preference]} (showing{' '}
-            {MODE_LABELS[mode]})
-          </span>
-        </Button>
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant={variant}
+            size={size}
+            aria-label="Toggle theme"
+            className={className}
+          >
+            <TriggerIcon className="size-4" />
+            <span className="sr-only">
+              Current theme: {MODE_LABELS[preference]} (showing{' '}
+              {MODE_LABELS[mode]})
+            </span>
+          </Button>
+        }
+      />
       <DropdownMenuContent align="end" className="w-40">
-        <DropdownMenuLabel>Theme</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Theme</DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         {OPTIONS.map(({ value, label, Icon }) => {
           const selected = preference === value

@@ -10,6 +10,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
@@ -72,22 +73,24 @@ function useIsMobile() {
 function UserMenu() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="gap-2 px-2" aria-label="Account">
-          <Avatar className="size-7">
-            <AvatarFallback>
-              <User className="size-3.5" />
-            </AvatarFallback>
-          </Avatar>
-          <span className="hidden text-sm sm:inline">Account</span>
-        </Button>
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger
+        render={
+          <Button variant="ghost" className="gap-2 px-2" aria-label="Account">
+            <Avatar className="size-7">
+              <AvatarFallback>
+                <User className="size-3.5" />
+              </AvatarFallback>
+            </Avatar>
+            <span className="hidden text-sm sm:inline">Account</span>
+          </Button>
+        }
+      />
       <DropdownMenuContent align="end" className="w-44">
-        <DropdownMenuLabel>My account</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>My account</DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link href="/settings">Settings</Link>
-        </DropdownMenuItem>
+        <DropdownMenuItem render={<Link href="/settings">Settings</Link>} />
         <DropdownMenuSeparator />
         <DropdownMenuItem disabled>
           <LogOut className="mr-2 size-4" />
