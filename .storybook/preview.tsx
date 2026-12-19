@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/nextjs'
 import { useEffect } from 'react'
+import { Inter } from 'next/font/google'
 import '../app/globals.css'
 import {
   ThemeProvider,
@@ -15,6 +16,8 @@ import {
  * (or on user selection); in the real app the SSR layout sets the initial
  * `dark` class on <html>. Storybook has no such SSR step, so we set it here.
  */
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
+
 function WithTheme({
   theme,
   children,
@@ -24,6 +27,7 @@ function WithTheme({
 }) {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
+    document.documentElement.classList.add('font-sans', inter.variable)
   }, [theme])
 
   return <ThemeProvider initialPreference={theme}>{children}</ThemeProvider>

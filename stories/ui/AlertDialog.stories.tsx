@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,9 +25,9 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="destructive">Delete account</Button>
-      </AlertDialogTrigger>
+      <AlertDialogTrigger
+        render={<Button variant="destructive">Delete account</Button>}
+      />
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
@@ -49,6 +49,6 @@ export const Default: Story = {
       canvas.getByRole('button', { name: 'Delete account' }),
     )
     const alertdialog = await within(document.body).findByRole('alertdialog')
-    await expect(alertdialog).toBeVisible()
+    await waitFor(() => expect(alertdialog).toBeVisible())
   },
 }

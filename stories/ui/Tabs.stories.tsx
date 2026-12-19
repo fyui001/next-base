@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 const meta = {
@@ -40,8 +40,10 @@ export const Default: Story = {
 
     await userEvent.click(password)
     await expect(password).toHaveAttribute('aria-selected', 'true')
-    await expect(canvas.getByRole('tabpanel')).toHaveTextContent(
-      'Change your password here.',
+    await waitFor(() =>
+      expect(canvas.getByRole('tabpanel')).toHaveTextContent(
+        'Change your password here.',
+      ),
     )
   },
 }

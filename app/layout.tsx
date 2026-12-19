@@ -4,6 +4,10 @@ import './globals.css'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { NO_FLASH_THEME_SCRIPT } from '@/components/theme/noFlashThemeScript'
 import { Toaster } from '@/components/ui/sonner'
+import { Inter } from 'next/font/google'
+import { cn } from '@/lib/utils'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 export const metadata: Metadata = {
   title: {
@@ -28,7 +32,11 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={explicitMode === 'dark' ? 'dark' : undefined}
+      className={cn(
+        explicitMode === 'dark' ? 'dark' : undefined,
+        'font-sans',
+        inter.variable,
+      )}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>
