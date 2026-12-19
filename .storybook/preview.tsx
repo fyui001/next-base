@@ -6,6 +6,7 @@ import {
   ThemeProvider,
   type ThemePreference,
 } from '../components/theme/ThemeProvider'
+import { LocaleProvider, type Locale } from '../stories/docs/DocKit'
 
 /**
  * Applies the `dark` class to the preview document based on the Storybook
@@ -38,7 +39,24 @@ const preview: Preview = {
     // Surface the composed screens and layout first; raw primitives last.
     options: {
       storySort: {
-        order: ['Pages', 'Layout', 'Common', 'Forms', 'Theme', 'UI'],
+        order: [
+          'Foundations',
+          [
+            'Color',
+            'Typography',
+            'Spacing',
+            'Shape',
+            'Motion',
+            'Icons',
+            'Breakpoints',
+          ],
+          'Pages',
+          'Layout',
+          'Common',
+          'Forms',
+          'Theme',
+          'UI',
+        ],
       },
     },
     controls: {
@@ -69,14 +87,30 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    locale: {
+      description: 'Language of the guideline pages',
+      defaultValue: 'ja',
+      toolbar: {
+        title: 'Language',
+        icon: 'globe',
+        items: [
+          { value: 'ja', title: '日本語' },
+          { value: 'en', title: 'English' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
   decorators: [
     (Story, context) => {
       const theme: ThemePreference =
         context.globals.theme === 'dark' ? 'dark' : 'light'
+      const locale: Locale = context.globals.locale === 'en' ? 'en' : 'ja'
       return (
         <WithTheme theme={theme}>
-          <Story />
+          <LocaleProvider locale={locale}>
+            <Story />
+          </LocaleProvider>
         </WithTheme>
       )
     },

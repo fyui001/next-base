@@ -70,6 +70,18 @@ without touching repository signatures or UI.
   `data-invalid` on `Field` and `aria-invalid` on the control. See
   `components/forms/ExampleForm.tsx`.
 
+**Foundations** (color roles, type, spacing, radius and elevation, motion,
+icons, breakpoints) are documented under `Foundations/*` in Storybook, with the
+rules for each. Follow them when writing screens:
+
+- Color values are defined only in `app/globals.css`. Screen code uses the
+  token names (`bg-primary`, `text-muted-foreground`), never a raw value.
+- Sizes, spacing, radii and durations come from the scales on those pages; no
+  arbitrary values such as `text-[13px]` or `p-[13px]`.
+- The pages are stories in `stories/foundations/`, written with the helpers in
+  `stories/docs/DocKit.tsx`. Every text is given in Japanese and English
+  (`{ ja, en }`); the Storybook toolbar switches the language.
+
 ## CI Commands
 
 All commands run inside the Docker `app` service.
@@ -116,7 +128,7 @@ The design-system work continues in this order:
 
 4. Move the primitives to Base UI and the Rhea style (done).
 5. Foundations — color roles, type, spacing, radius, elevation, motion, icons,
-   breakpoints — defined as tokens and documented in Storybook.
+   breakpoints — defined as tokens and documented in Storybook (done).
 6. Usage guidelines for every component, in Japanese and English.
 7. Components the repository builds itself on Base UI primitives, starting with
    a slider and a carousel.

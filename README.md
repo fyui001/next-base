@@ -85,6 +85,16 @@ before paint. Drop `<ThemeToggle />` anywhere inside the `ThemeProvider`.
 Tokens are standard shadcn `neutral` plus `success` / `warning` / `info` and
 `table-header`, exposed as Tailwind utilities (`bg-success`, `text-warning`, …).
 
+## Foundations
+
+The `Foundations/*` pages in Storybook define the design tokens and the rules
+for using them: color roles (with the contrast ratio measured live in light and
+dark), type scale, spacing and component heights, radius and elevation, motion,
+icons, and breakpoints. Every page is written in Japanese and English; switch
+with the language button in the Storybook toolbar.
+
+Color values live in one place, `app/globals.css`. Screens use the token names.
+
 ## Adding a component
 
 ```bash
