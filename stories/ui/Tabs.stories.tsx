@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { TabsGuide } from './guides/TabsGuide'
 
 const meta = {
   title: 'UI/Tabs',
@@ -10,6 +11,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <TabsGuide />,
+}
 
 export const Default: Story = {
   render: () => (

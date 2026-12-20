@@ -3,6 +3,7 @@ import { expect, userEvent, within } from 'storybook/test'
 import { toast } from 'sonner'
 import { Toaster } from '@/components/ui/sonner'
 import { Button } from '@/components/ui/button'
+import { SonnerGuide } from './guides/SonnerGuide'
 
 const meta = {
   title: 'UI/Sonner',
@@ -12,6 +13,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <SonnerGuide />,
+}
 
 export const Default: Story = {
   render: () => (

@@ -11,6 +11,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
+import { SheetGuide } from './guides/SheetGuide'
 
 const meta = {
   title: 'UI/Sheet',
@@ -20,6 +21,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <SheetGuide />,
+}
 
 export const Default: Story = {
   render: () => (

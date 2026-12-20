@@ -12,6 +12,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
+import { AlertDialogGuide } from './guides/AlertDialogGuide'
 
 const meta = {
   title: 'UI/AlertDialog',
@@ -21,6 +22,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <AlertDialogGuide />,
+}
 
 export const Default: Story = {
   render: () => (

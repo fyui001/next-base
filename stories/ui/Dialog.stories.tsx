@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
+import { DialogGuide } from './guides/DialogGuide'
 
 const meta = {
   title: 'UI/Dialog',
@@ -20,6 +21,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <DialogGuide />,
+}
 
 export const Default: Story = {
   render: () => (

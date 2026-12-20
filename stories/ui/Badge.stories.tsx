@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
 import { Badge } from '@/components/ui/badge'
+import { BadgeGuide } from './guides/BadgeGuide'
 
 const meta = {
   title: 'UI/Badge',
@@ -10,6 +11,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <BadgeGuide />,
+}
 
 export const Variants: Story = {
   render: (args) => (

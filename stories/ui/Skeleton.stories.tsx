@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
 import { Skeleton } from '@/components/ui/skeleton'
+import { SkeletonGuide } from './guides/SkeletonGuide'
 
 const meta = {
   title: 'UI/Skeleton',
@@ -9,6 +10,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <SkeletonGuide />,
+}
 
 export const CardPlaceholder: Story = {
   render: () => (

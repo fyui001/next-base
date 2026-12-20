@@ -7,6 +7,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
+import { PopoverGuide } from './guides/PopoverGuide'
 
 const meta = {
   title: 'UI/Popover',
@@ -16,6 +17,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <PopoverGuide />,
+}
 
 export const Default: Story = {
   render: () => (

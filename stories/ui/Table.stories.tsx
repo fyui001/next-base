@@ -8,6 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { TableGuide } from './guides/TableGuide'
 
 const meta = {
   title: 'UI/Table',
@@ -17,6 +18,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <TableGuide />,
+}
 
 const rows = [
   { id: 'INV001', status: 'Paid', method: 'Credit Card', amount: '$250.00' },

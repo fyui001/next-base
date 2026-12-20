@@ -8,6 +8,7 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command'
+import { CommandGuide } from './guides/CommandGuide'
 
 const meta = {
   title: 'UI/Command',
@@ -17,6 +18,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <CommandGuide />,
+}
 
 export const Default: Story = {
   render: () => (

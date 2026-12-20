@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { InputGuide } from './guides/InputGuide'
 
 const meta = {
   title: 'UI/Input',
@@ -11,6 +12,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <InputGuide />,
+}
 
 export const Default: Story = {}
 

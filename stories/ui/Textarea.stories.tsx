@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
+import { TextareaGuide } from './guides/TextareaGuide'
 
 const meta = {
   title: 'UI/Textarea',
@@ -11,6 +12,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <TextareaGuide />,
+}
 
 export const Default: Story = {
   render: (args) => <Textarea className="w-72" {...args} />,

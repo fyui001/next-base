@@ -6,6 +6,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
+import { TooltipGuide } from './guides/TooltipGuide'
 
 const meta = {
   title: 'UI/Tooltip',
@@ -15,6 +16,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <TooltipGuide />,
+}
 
 export const Default: Story = {
   render: () => (

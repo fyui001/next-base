@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs'
 import { expect, userEvent, within } from 'storybook/test'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
+import { CheckboxGuide } from './guides/CheckboxGuide'
 
 const meta = {
   title: 'UI/Checkbox',
@@ -11,6 +12,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <CheckboxGuide />,
+}
 
 export const WithLabel: Story = {
   render: () => (
