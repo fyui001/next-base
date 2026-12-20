@@ -70,24 +70,17 @@ const PARTS: { name: string; use: Text }[] = [
 
 const COLORS: { name: string; use: Text }[] = [
   {
-    name: '--chart-2',
+    name: '--chart-1 … --chart-5',
     use: {
-      ja: '系列が 1 つのとき。ライトでもダークでも背景との差が 3:1 を超えます',
-      en: 'For a single series. It stands out from the background by more than 3:1 in light and dark',
+      ja: '系列の色。1 番から順に使い、飛ばしたり並びを変えたりしません。並べ替えや絞り込みで系列が減っても、残った系列の色は変えません',
+      en: 'The series colors. Use them in order from 1 without skipping or reordering. When sorting or filtering removes series, the remaining ones keep their colors',
     },
   },
   {
-    name: '--chart-5 / --chart-1',
+    name: '6 つ目から',
     use: {
-      ja: '2 つ目の系列。ライトでは --chart-5、ダークでは --chart-1 を theme で渡し、--chart-2 と組みます',
-      en: 'The second series. Pass --chart-5 for light and --chart-1 for dark through theme, paired with --chart-2',
-    },
-  },
-  {
-    name: '--chart-3 / --chart-4',
-    use: {
-      ja: 'ダークの背景との差が 3:1 に届かないので、系列の色には使いません',
-      en: 'They fall short of 3:1 against the dark background, so do not use them for series',
+      ja: '色を増やさず、「その他」にまとめるか、図を分けます',
+      en: 'Do not add colors. Fold the rest into “Other” or split the chart',
     },
   },
 ]
@@ -216,8 +209,8 @@ export function ChartGuide() {
       <DocSection
         title={{ ja: '色', en: 'Colors' }}
         lead={{
-          ja: '--chart-1〜5 は灰色の段で、ライトとダークで同じ値です。背景と見分けられる組み合わせだけを使い、系列は 2 つまでにします。',
-          en: '--chart-1 to 5 are steps of gray with the same values in light and dark. Use only the pairs that stand out from the background, and keep to two series.',
+          ja: '--chart-1〜5 は青・橙・青緑・黄・赤紫の 5 色です。色の見分けにくい人でも隣どうしを区別できることを、ライトとダークのそれぞれで検算してあります。ライトでは 2〜5 番が背景との差 3:1 に届かないので、凡例か値の文字を必ず添えます。',
+          en: '--chart-1 to 5 are blue, orange, teal, yellow and magenta. In light and dark alike, each neighbouring pair has been checked to stay distinguishable for people with color vision deficiencies. In light mode slots 2 to 5 fall short of 3:1 against the background, so always add a legend or value labels.',
         }}
       >
         <DocTable
@@ -242,17 +235,17 @@ export function ChartGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '--chart-2 はライトでもダークでも背景から浮いて見えます。',
-              en: '--chart-2 stands out from the background in light and dark.',
+              ja: '系列が 1 つなら --chart-1 を使います。',
+              en: 'With a single series, use --chart-1.',
             }}
           >
-            <SmallBar color="var(--chart-2)" label={visits} />
+            <SmallBar color="var(--chart-1)" label={visits} />
           </Example>
           <Example
             kind="dont"
             caption={{
-              ja: '--chart-4 はダークの背景に沈んで、棒が見えにくくなります。',
-              en: '--chart-4 sinks into the dark background and the bars are hard to see.',
+              ja: '1 つの系列に --chart-4 を選ぶと、ライトの背景との差が足りず棒が見えにくくなります。',
+              en: 'Picking --chart-4 for a single series leaves too little contrast with the light background, so the bars are hard to see.',
             }}
           >
             <SmallBar color="var(--chart-4)" label={visits} />

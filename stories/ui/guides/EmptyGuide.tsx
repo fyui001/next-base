@@ -65,8 +65,8 @@ const PARTS: { name: string; use: Text }[] = [
   {
     name: 'EmptyTitle',
     use: {
-      ja: '何が無いのかを書く見出し。div なので、見出しとして読ませるには role="heading" と aria-level を渡します',
-      en: 'The title that says what is missing. It is a div; pass role="heading" and aria-level to make it a heading',
+      ja: '何が無いのかを書く見出し。初めは h2 です。ページの見出しの並びに合わせて render={<h3 />} のように替えます',
+      en: 'The title that says what is missing. It is an h2 by default; change the level to fit the page’s headings with render={<h3 />}',
     },
   },
   {
@@ -102,8 +102,8 @@ const WORDING: Text[] = [
 
 const A11Y: Text[] = [
   {
-    ja: 'EmptyTitle は div です。ページの見出しの並びに入れたいときは role="heading" と aria-level を渡します。',
-    en: 'EmptyTitle is a div. To place it in the page’s outline of headings, pass role="heading" and aria-level.',
+    ja: 'EmptyTitle は見出し(初めは h2)として読まれます。ページの見出しの段に合わないときは render で段を替えます。',
+    en: 'EmptyTitle is read as a heading (h2 by default). If that level does not fit the page, change it with render.',
   },
   {
     ja: 'アイコンは飾りです。意味は見出しと説明の言葉に書きます。',
@@ -129,7 +129,7 @@ const CODE = `import {
     <EmptyMedia variant="icon">
       <FolderOpenIcon />
     </EmptyMedia>
-    <EmptyTitle role="heading" aria-level={2}>No projects yet</EmptyTitle>
+    <EmptyTitle>No projects yet</EmptyTitle>
     <EmptyDescription>Create a project to start tracking work.</EmptyDescription>
   </EmptyHeader>
   <EmptyContent>

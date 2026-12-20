@@ -33,9 +33,7 @@ export const Default: Story = {
         <EmptyMedia variant="icon">
           <FolderOpenIcon />
         </EmptyMedia>
-        <EmptyTitle role="heading" aria-level={2}>
-          No projects yet
-        </EmptyTitle>
+        <EmptyTitle>No projects yet</EmptyTitle>
         <EmptyDescription>
           Create a project to start tracking work.
         </EmptyDescription>
@@ -64,9 +62,7 @@ export const NoResults: Story = {
         <EmptyMedia variant="icon">
           <SearchXIcon />
         </EmptyMedia>
-        <EmptyTitle role="heading" aria-level={2}>
-          No results for “invoice 2024”
-        </EmptyTitle>
+        <EmptyTitle>No results for “invoice 2024”</EmptyTitle>
         <EmptyDescription>
           Check the spelling, or remove a filter.
         </EmptyDescription>
@@ -110,7 +106,7 @@ export const LongText: Story = {
         <EmptyMedia variant="icon">
           <FolderOpenIcon />
         </EmptyMedia>
-        <EmptyTitle role="heading" aria-level={2}>
+        <EmptyTitle>
           There are no shared documents in this workspace for the team you
           selected
         </EmptyTitle>

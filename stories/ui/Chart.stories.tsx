@@ -38,14 +38,11 @@ const VISITS = [
 ]
 
 const ONE_SERIES = {
-  desktop: { label: 'Desktop', color: 'var(--chart-2)' },
+  desktop: { label: 'Desktop', color: 'var(--chart-1)' },
 } satisfies ChartConfig
 
 const TWO_SERIES = {
-  desktop: {
-    label: 'Desktop',
-    theme: { light: 'var(--chart-5)', dark: 'var(--chart-1)' },
-  },
+  desktop: { label: 'Desktop', color: 'var(--chart-1)' },
   mobile: { label: 'Mobile', color: 'var(--chart-2)' },
 } satisfies ChartConfig
 

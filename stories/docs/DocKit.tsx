@@ -7,6 +7,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react'
+import { cn } from '@/lib/utils'
 
 export type Locale = 'ja' | 'en'
 export type Text = Record<Locale, string>
@@ -142,7 +143,12 @@ export function DocTable({
   const t = useT()
   return (
     <div className="overflow-x-auto rounded-xl border">
-      <table className="w-full table-fixed text-left text-sm [&_th:first-child]:w-36 sm:[&_th:first-child]:w-44 [&_th:nth-child(2):not(:last-child)]:w-44">
+      <table
+        className={cn(
+          'w-full table-fixed text-left text-sm [&_th:first-child]:w-36 sm:[&_th:first-child]:w-44 [&_th:nth-child(2):not(:last-child)]:w-44',
+          head.length > 2 && 'min-w-xl',
+        )}
+      >
         <thead className="bg-table-header text-table-header-foreground">
           <tr>
             {head.map((cell) => (
