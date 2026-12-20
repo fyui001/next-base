@@ -90,8 +90,14 @@ function CodeBlockCopyButton({
   size = 'icon-xs',
   className,
   onClick,
+  labels,
   ...props
-}: React.ComponentProps<typeof Button> & { value: string }) {
+}: React.ComponentProps<typeof Button> & {
+  value: string
+  labels?: { copy?: string; copied?: string }
+}) {
+  const copyLabel = labels?.copy ?? 'Copy'
+  const copiedLabel = labels?.copied ?? 'Copied'
   const [copied, setCopied] = React.useState(false)
 
   React.useEffect(() => {
@@ -110,7 +116,7 @@ function CodeBlockCopyButton({
         data-copied={copied || undefined}
         variant={variant}
         size={size}
-        aria-label={copied ? 'Copied' : 'Copy'}
+        aria-label={copied ? copiedLabel : copyLabel}
         className={cn(
           'hover:bg-foreground/5 dark:hover:bg-foreground/10',
           className,
@@ -127,7 +133,7 @@ function CodeBlockCopyButton({
         {copied ? <CheckIcon /> : <CopyIcon />}
       </Button>
       <span aria-live="polite" className="sr-only">
-        {copied ? 'Copied' : ''}
+        {copied ? copiedLabel : ''}
       </span>
     </>
   )
@@ -200,7 +206,6 @@ function CodeBlockLine({
   children,
   ...props
 }: React.ComponentProps<'span'> & VariantProps<typeof codeBlockLineVariants>) {
-  // An empty line holds a newline so copying a selection keeps blank lines.
   const empty =
     children === undefined ||
     children === null ||
