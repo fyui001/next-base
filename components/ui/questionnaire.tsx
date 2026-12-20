@@ -20,17 +20,41 @@ function Questionnaire({
   )
 }
 
+type QuestionnaireProgressLabels = {
+  progress: string
+  status: (current: number, total: number) => string
+}
+
 function QuestionnaireProgress({
   className,
+  labels,
+  children,
   ...props
-}: React.ComponentProps<typeof QuestionnairePrimitive.Progress>) {
+}: React.ComponentProps<typeof QuestionnairePrimitive.Progress> & {
+  labels?: Partial<QuestionnaireProgressLabels>
+}) {
+  const progressLabel = labels?.progress ?? 'Questionnaire progress'
+  const status =
+    labels?.status ??
+    ((current: number, total: number) => `Question ${current} of ${total}`)
   return (
     <QuestionnairePrimitive.Progress
       data-slot="questionnaire-progress"
+      aria-label={progressLabel}
       className={cn(
         'min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium text-muted-foreground tabular-nums',
         className,
       )}
+      render={(renderProps, state) => {
+        const text = state.total
+          ? status(state.current, state.total)
+          : undefined
+        return (
+          <div {...renderProps} aria-valuetext={text}>
+            {children ?? text}
+          </div>
+        )
+      }}
       {...props}
     />
   )
