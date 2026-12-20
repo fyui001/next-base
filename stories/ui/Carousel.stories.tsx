@@ -3,6 +3,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test'
 import {
   Carousel,
   CarouselContent,
+  CarouselFullscreen,
   CarouselMarkers,
   CarouselNext,
   CarouselPrevious,
@@ -414,7 +415,18 @@ export const PressAPeekingSlide: Story = {
       () => expect(status).toHaveTextContent('Slide 2 of 5'),
       settled,
     )
-    await userEvent.click(canvas.getByRole('group', { name: '2 of 5' }))
+    const frame = canvas
+      .getByRole('group', { name: 'Slides' })
+      .getBoundingClientRect()
+    await userEvent.pointer({
+      keys: '[MouseLeft]',
+      target: canvas.getByRole('group', { name: '2 of 5' }),
+      coords: {
+        clientX: frame.left + frame.width / 2,
+        clientY: frame.top + frame.height / 2,
+      },
+    })
+    await new Promise((resolve) => setTimeout(resolve, 600))
     await expect(status).toHaveTextContent('Slide 2 of 5')
   },
 }
@@ -449,32 +461,32 @@ const DECK = [
 
 function DeckSlide({ slide }: { slide: (typeof DECK)[number] }) {
   return (
-    <article className="flex min-h-72 flex-col justify-between gap-6 rounded-2xl border bg-card px-14 py-8 text-card-foreground sm:aspect-video sm:min-h-0 sm:p-16">
-      <div className="flex flex-col gap-3">
-        <p className="text-sm font-medium text-muted-foreground sm:text-base">
+    <article className="@container flex flex-col justify-between gap-[3cqw] rounded-2xl border bg-card px-[max(3.5rem,6cqw)] py-[max(1.5rem,5cqw)] text-card-foreground">
+      <div className="flex flex-col gap-[1cqw]">
+        <p className="text-[max(0.75rem,1.6cqw)] font-medium text-muted-foreground">
           {slide.kicker}
         </p>
-        <h2 className="font-heading text-2xl font-medium sm:text-5xl">
+        <h2 className="font-heading text-[max(1.25rem,4.5cqw)] leading-tight font-medium">
           {slide.title}
         </h2>
       </div>
       {'body' in slide && slide.body ? (
-        <p className="text-base text-muted-foreground sm:text-xl">
+        <p className="text-[max(0.875rem,2.2cqw)] text-muted-foreground">
           {slide.body}
         </p>
       ) : null}
       {'points' in slide && slide.points ? (
-        <ul className="flex flex-col gap-2 text-base sm:gap-4 sm:text-2xl">
+        <ul className="flex flex-col gap-[1.2cqw] text-[max(0.875rem,2.6cqw)]">
           {slide.points.map((point) => (
             <li key={point} className="flex items-center gap-3">
-              <span className="size-2 shrink-0 rounded-full bg-primary" />
+              <span className="size-[max(0.5rem,0.8cqw)] shrink-0 rounded-full bg-primary" />
               {point}
             </li>
           ))}
         </ul>
       ) : null}
       {'bars' in slide && slide.bars ? (
-        <div className="flex h-1/2 items-end gap-3 sm:gap-6">
+        <div className="flex h-1/2 items-end gap-[2cqw]">
           {slide.bars.map((value, index) => (
             <div
               key={index}
@@ -494,10 +506,12 @@ export const Presentation: Story = {
     <div className="p-4 sm:p-8">
       <Carousel
         aria-label="Q3 2026 results"
-        className="mx-auto w-full max-w-6xl"
+        aspect="video"
+        className="mx-auto w-full max-w-[calc((100dvh-8rem)*16/9)]"
       >
         <CarouselPrevious size="icon-lg" />
         <CarouselNext size="icon-lg" />
+        <CarouselFullscreen size="icon-lg" />
         <CarouselContent>
           {DECK.map((slide) => (
             <CarouselSlide key={slide.title}>
@@ -512,11 +526,83 @@ export const Presentation: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const next = canvas.getByRole('button', { name: 'Next slide' })
+    const status = canvas.getByRole('status')
     await waitFor(() => expect(next).toBeEnabled())
+    await expect(
+      canvas.getByRole('button', { name: 'Full screen' }),
+    ).toBeInTheDocument()
+
     await userEvent.click(next)
     await waitFor(
-      () =>
-        expect(canvas.getByRole('status')).toHaveTextContent('Slide 2 of 5'),
+      () => expect(status).toHaveTextContent('Slide 2 of 5'),
+      settled,
+    )
+  },
+}
+
+export const TapTheSides: Story = {
+  ...Presentation,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const status = canvas.getByRole('status')
+    const slides = canvas.getByRole('group', { name: 'Slides' })
+    await waitFor(() =>
+      expect(canvas.getByRole('button', { name: 'Next slide' })).toBeEnabled(),
+    )
+    const box = slides.getBoundingClientRect()
+    const y = box.top + box.height / 2
+    const press = (x: number) =>
+      userEvent.pointer({
+        keys: '[MouseLeft]',
+        target: canvas.getByRole('group', { name: '1 of 5' }),
+        coords: { clientX: x, clientY: y },
+      })
+
+    await press(box.left + box.width * 0.9)
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 2 of 5'),
+      settled,
+    )
+    const pressSlide = (name: string, x: number) =>
+      userEvent.pointer({
+        keys: '[MouseLeft]',
+        target: canvas.getByRole('group', { name }),
+        coords: { clientX: x, clientY: y },
+      })
+    await pressSlide('2 of 5', box.left + box.width * 0.5)
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    await expect(status).toHaveTextContent('Slide 2 of 5')
+    await pressSlide('2 of 5', box.left + box.width * 0.1)
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 1 of 5'),
+      settled,
+    )
+  },
+}
+
+export const ArrowKeys: Story = {
+  ...Presentation,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const status = canvas.getByRole('status')
+    const slides = canvas.getByRole('group', { name: 'Slides' })
+    await waitFor(() =>
+      expect(canvas.getByRole('button', { name: 'Next slide' })).toBeEnabled(),
+    )
+    slides.focus()
+    await userEvent.keyboard('{ArrowRight}')
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 2 of 5'),
+      settled,
+    )
+    await userEvent.keyboard('{ArrowRight}')
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 3 of 5'),
+      settled,
+    )
+    await userEvent.keyboard('{ArrowLeft}')
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 2 of 5'),
       settled,
     )
   },

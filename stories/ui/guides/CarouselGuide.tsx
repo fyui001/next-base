@@ -1,6 +1,7 @@
 import {
   Carousel,
   CarouselContent,
+  CarouselFullscreen,
   CarouselMarkers,
   CarouselNext,
   CarouselPrevious,
@@ -69,6 +70,13 @@ const PARTS: { name: string; use: Text }[] = [
     },
   },
   {
+    name: 'CarouselFullscreen',
+    use: {
+      ja: '全画面に切り替えるボタン。Esc で戻ります。全画面のあいだは矢印キーで送れます',
+      en: 'The button that switches to full screen. Esc leaves it. In full screen the arrow keys move the slides',
+    },
+  },
+  {
     name: 'CarouselMarkers',
     use: {
       ja: '位置を示す点。押すとその位置へ移ります',
@@ -104,6 +112,20 @@ const OPTIONS: { name: string; use: Text }[] = [
     use: {
       ja: 'vertical で縦に送ります。CarouselContent に高さを付けます',
       en: 'vertical moves up and down. Give CarouselContent a height',
+    },
+  },
+  {
+    name: 'aspect',
+    use: {
+      ja: '"video" で各スライドの中身を 16:9 にします。全画面でも 16:9 のまま画面に収まります',
+      en: '"video" makes the content of each slide 16:9, and keeps it 16:9 and fitted to the screen in full screen',
+    },
+  },
+  {
+    name: 'tapToMove',
+    use: {
+      ja: 'スライドの左側 3 分の 1 を押すと前へ、右側 3 分の 1 を押すと次へ送ります。初めは有効です。リンクやボタンを押したときは送りません',
+      en: 'Pressing the left third of a slide goes back and the right third goes on. On by default. Pressing a link or a button inside does not move',
     },
   },
   {
@@ -194,6 +216,8 @@ const JA_LABELS: CarouselLabels = {
   slide: (position, total) => `${total} 枚中 ${position} 枚目`,
   goTo: (position) => `${position} 枚目へ`,
   status: (position, total) => `${total} 枚中 ${position} 枚目`,
+  enterFullscreen: '全画面',
+  exitFullscreen: '全画面を終える',
 }
 
 const ITEMS: Text[] = [
@@ -310,23 +334,25 @@ export function CarouselGuide() {
         <figure className="flex min-w-0 flex-col gap-2">
           <Carousel
             aria-label={t({ ja: '資料', en: 'Slide deck' })}
+            aspect="video"
             labels={t({ ja: 'ja', en: 'en' }) === 'ja' ? JA_LABELS : undefined}
           >
             <CarouselPrevious size="icon-lg" />
             <CarouselNext size="icon-lg" />
+            <CarouselFullscreen size="icon-lg" />
             <CarouselContent>
               {DECK.map((slide) => (
                 <CarouselSlide key={slide.title.en}>
-                  <article className="flex min-h-64 flex-col justify-between gap-6 rounded-2xl border bg-card px-14 py-8 text-card-foreground sm:aspect-video sm:min-h-0 sm:p-16">
+                  <article className="@container flex flex-col justify-between gap-[3cqw] rounded-2xl border bg-card px-[max(3.5rem,6cqw)] py-[max(1.5rem,5cqw)] text-card-foreground">
                     <div className="flex flex-col gap-2">
-                      <p className="text-sm font-medium text-muted-foreground">
+                      <p className="text-[max(0.75rem,1.6cqw)] font-medium text-muted-foreground">
                         {t(slide.kicker)}
                       </p>
-                      <h3 className="font-heading text-2xl font-medium sm:text-4xl">
+                      <h3 className="font-heading text-[max(1.25rem,4.5cqw)] leading-tight font-medium">
                         {t(slide.title)}
                       </h3>
                     </div>
-                    <p className="text-base text-muted-foreground sm:text-lg">
+                    <p className="text-[max(0.875rem,2.2cqw)] text-muted-foreground">
                       {t(slide.body)}
                     </p>
                   </article>
@@ -337,8 +363,8 @@ export function CarouselGuide() {
           </Carousel>
           <figcaption className="text-sm text-muted-foreground">
             {t({
-              ja: '資料のように 1 枚を大きく見せる形。中身に aspect-video を付けて 16:9 にしています',
-              en: 'One large slide at a time, like a slide deck. The content has aspect-video for 16:9',
+              ja: '資料のように 1 枚を大きく見せる形。aspect="video" で 16:9 になり、右上のボタンで全画面にできます。中の字と余白は cqw(スライドの幅に対する割合)で書いて、画面の大きさに合わせて伸び縮みさせています。スライドの左側 3 分の 1 を押すと前へ、右側 3 分の 1 を押すと次へ送ります',
+              en: 'One large slide at a time, like a slide deck. aspect="video" makes it 16:9, and the button in the top right corner opens it full screen. The text and spacing inside are written in cqw (a share of the slide width), so they grow and shrink with the screen. Pressing the left third of a slide goes back; the right third goes on',
             })}
           </figcaption>
         </figure>

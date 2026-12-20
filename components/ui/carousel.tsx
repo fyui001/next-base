@@ -7,6 +7,8 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ChevronUpIcon,
+  MaximizeIcon,
+  MinimizeIcon,
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -22,6 +24,8 @@ type CarouselLabels = {
   slide: (position: number, total: number) => string
   goTo: (position: number) => string
   status: (position: number, total: number) => string
+  enterFullscreen: string
+  exitFullscreen: string
 }
 
 const DEFAULT_LABELS: CarouselLabels = {
@@ -32,6 +36,8 @@ const DEFAULT_LABELS: CarouselLabels = {
   slide: (position, total) => `${position} of ${total}`,
   goTo: (position) => `Go to slide ${position}`,
   status: (position, total) => `Slide ${position} of ${total}`,
+  enterFullscreen: 'Full screen',
+  exitFullscreen: 'Exit full screen',
 }
 
 type CarouselLayout = {
@@ -58,6 +64,8 @@ type CarouselContextValue = {
   scrollToPage: (page: number) => void
   scrollPrevious: () => void
   scrollNext: () => void
+  fullscreen: boolean
+  toggleFullscreen: () => void
   viewportRef: React.RefObject<HTMLDivElement | null>
   previousRef: React.RefObject<HTMLButtonElement | null>
   nextRef: React.RefObject<HTMLButtonElement | null>
@@ -209,6 +217,8 @@ function Carousel({
   align = 'start',
   loop = false,
   perView,
+  aspect,
+  tapToMove = true,
   labels,
   onSlideChange,
   style,
@@ -219,9 +229,12 @@ function Carousel({
   align?: CarouselAlign
   loop?: boolean
   perView?: number
+  aspect?: 'video'
+  tapToMove?: boolean
   labels?: Partial<CarouselLabels>
   onSlideChange?: (index: number) => void
 }) {
+  const sectionRef = React.useRef<HTMLElement | null>(null)
   const viewportRef = React.useRef<HTMLDivElement | null>(null)
   const previousRef = React.useRef<HTMLButtonElement | null>(null)
   const nextRef = React.useRef<HTMLButtonElement | null>(null)
@@ -231,6 +244,27 @@ function Carousel({
   const [layout, setLayout] = React.useState(EMPTY_LAYOUT)
   const [page, setPage] = React.useState(0)
   const [announcement, setAnnouncement] = React.useState('')
+  const [fullscreen, setFullscreen] = React.useState(false)
+
+  React.useEffect(() => {
+    const handleChange = () => {
+      const active = document.fullscreenElement === sectionRef.current
+      setFullscreen(active)
+      if (active) viewportRef.current?.focus()
+    }
+    document.addEventListener('fullscreenchange', handleChange)
+    return () => document.removeEventListener('fullscreenchange', handleChange)
+  }, [])
+
+  const toggleFullscreen = React.useCallback(() => {
+    const section = sectionRef.current
+    if (!section) return
+    if (document.fullscreenElement === section) {
+      void document.exitFullscreen()
+    } else {
+      void section.requestFullscreen?.()
+    }
+  }, [])
 
   const mergedLabels = React.useMemo(
     () => ({ ...DEFAULT_LABELS, ...labels }),
@@ -340,6 +374,12 @@ function Carousel({
     scrollToPage(target)
   })
 
+  const goStep = React.useEffectEvent((direction: 1 | -1) => {
+    step(direction)
+  })
+
+  const tapping = React.useEffectEvent(() => tapToMove)
+
   const pageOfSlide = React.useEffectEvent((slide: number) => {
     let found = 0
     layout.pages.forEach((first, index) => {
@@ -437,10 +477,40 @@ function Carousel({
       const visible = vertical
         ? box.top >= frame.top - 1 && box.bottom <= frame.bottom + 1
         : box.left >= frame.left - 1 && box.right <= frame.right + 1
-      if (visible) return
-      event.preventDefault()
-      const index = Array.from(viewport.children).indexOf(slide)
-      goToPage(pageOfSlide(index))
+      if (!visible) {
+        event.preventDefault()
+        const index = Array.from(viewport.children).indexOf(slide)
+        goToPage(pageOfSlide(index))
+        return
+      }
+      if (!tapping()) return
+      const target = event.target as HTMLElement
+      if (
+        target.closest(
+          'a, button, input, select, textarea, label, summary, [role=button], [contenteditable]',
+        )
+      ) {
+        return
+      }
+      if (String(getSelection() ?? '')) return
+      const along = vertical
+        ? (event.clientY - frame.top) / frame.height
+        : (event.clientX - frame.left) / frame.width
+      if (along < 1 / 3) goStep(-1)
+      else if (along > 2 / 3) goStep(1)
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.target !== viewport) return
+      const back = vertical ? 'ArrowUp' : 'ArrowLeft'
+      const forward = vertical ? 'ArrowDown' : 'ArrowRight'
+      if (event.key === back) {
+        event.preventDefault()
+        goStep(-1)
+      } else if (event.key === forward) {
+        event.preventDefault()
+        goStep(1)
+      }
     }
 
     viewport.addEventListener('pointerdown', handlePointerDown)
@@ -448,8 +518,10 @@ function Carousel({
     viewport.addEventListener('pointerup', handlePointerUp)
     viewport.addEventListener('pointercancel', handlePointerUp)
     viewport.addEventListener('click', handleClick, true)
+    viewport.addEventListener('keydown', handleKeyDown)
 
     return () => {
+      viewport.removeEventListener('keydown', handleKeyDown)
       viewport.removeEventListener('pointerdown', handlePointerDown)
       viewport.removeEventListener('pointermove', handlePointerMove)
       viewport.removeEventListener('pointerup', handlePointerUp)
@@ -530,6 +602,8 @@ function Carousel({
       scrollToPage,
       scrollPrevious,
       scrollNext,
+      fullscreen,
+      toggleFullscreen,
       viewportRef,
       previousRef,
       nextRef,
@@ -546,14 +620,19 @@ function Carousel({
       scrollToPage,
       scrollPrevious,
       scrollNext,
+      fullscreen,
+      toggleFullscreen,
     ],
   )
 
   return (
     <CarouselContext value={context}>
       <section
+        ref={sectionRef}
         data-slot="carousel"
         data-orientation={orientation}
+        data-aspect={aspect}
+        data-fullscreen={fullscreen ? '' : undefined}
         aria-roledescription="carousel"
         style={
           perView === undefined
@@ -564,7 +643,7 @@ function Carousel({
               } as React.CSSProperties)
         }
         className={cn(
-          'group/carousel relative grid grid-cols-1 gap-y-3',
+          'group/carousel relative grid grid-cols-1 gap-y-3 data-fullscreen:h-dvh data-fullscreen:w-dvw data-fullscreen:max-w-none data-fullscreen:grid-rows-[minmax(0,1fr)_auto] data-fullscreen:bg-background data-fullscreen:p-4 sm:data-fullscreen:p-8',
           className,
         )}
         {...props}
@@ -594,7 +673,7 @@ function CarouselContent({
       aria-label={labels.slides}
       tabIndex={0}
       className={cn(
-        'relative col-start-1 row-start-1 flex min-w-0 snap-mandatory gap-(--carousel-gap) rounded-2xl [--carousel-gap:--spacing(4)] no-scrollbar outline-none touch-manipulation group-data-horizontal/carousel:snap-x group-data-horizontal/carousel:overflow-x-auto group-data-horizontal/carousel:overscroll-x-contain group-data-vertical/carousel:snap-y group-data-vertical/carousel:flex-col group-data-vertical/carousel:overflow-y-auto group-data-vertical/carousel:overscroll-y-contain focus-visible:ring-3 focus-visible:ring-ring/30 motion-safe:scroll-smooth pointer-fine:cursor-grab data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:scroll-auto data-dragging:select-none data-rearranging:snap-none data-rearranging:scroll-auto',
+        'relative col-start-1 row-start-1 flex min-h-0 min-w-0 group-data-fullscreen/carousel:h-full snap-mandatory gap-(--carousel-gap) rounded-2xl [--carousel-gap:--spacing(4)] no-scrollbar outline-none touch-manipulation group-data-horizontal/carousel:snap-x group-data-horizontal/carousel:overflow-x-auto group-data-horizontal/carousel:overscroll-x-contain group-data-vertical/carousel:snap-y group-data-vertical/carousel:flex-col group-data-vertical/carousel:overflow-y-auto group-data-vertical/carousel:overscroll-y-contain focus-visible:ring-3 focus-visible:ring-ring/30 motion-safe:scroll-smooth pointer-fine:cursor-grab data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:scroll-auto data-dragging:select-none data-rearranging:snap-none data-rearranging:scroll-auto',
         className,
       )}
       {...props}
@@ -625,6 +704,8 @@ function CarouselSlide({ className, ...props }: React.ComponentProps<'div'>) {
       }
       className={cn(
         'min-h-0 min-w-0 shrink-0 grow-0 basis-[calc((100%_-_(var(--carousel-per-view,1)_-_1)_*_var(--carousel-gap))_/_var(--carousel-per-view,1))]',
+        'group-data-fullscreen/carousel:flex group-data-fullscreen/carousel:h-full group-data-fullscreen/carousel:items-center group-data-fullscreen/carousel:justify-center group-data-fullscreen/carousel:[container-type:size]',
+        'group-data-[aspect=video]/carousel:*:aspect-video group-data-[aspect=video]/carousel:*:w-full group-data-fullscreen/carousel:group-data-[aspect=video]/carousel:*:w-[min(100cqw,calc(100cqh*16/9))]',
         align === 'center' ? 'snap-center' : 'snap-start',
         className,
       )}
@@ -700,6 +781,32 @@ function CarouselNext({
   )
 }
 
+function CarouselFullscreen({
+  className,
+  variant = 'outline',
+  size = 'icon-sm',
+  ...props
+}: React.ComponentProps<typeof Button>) {
+  const { labels, fullscreen, toggleFullscreen } = useCarousel()
+
+  return (
+    <Button
+      data-slot="carousel-fullscreen"
+      variant={variant}
+      size={size}
+      aria-label={fullscreen ? labels.exitFullscreen : labels.enterFullscreen}
+      onClick={toggleFullscreen}
+      className={cn(
+        'z-10 col-start-1 row-start-1 mt-2 mr-2 self-start justify-self-end rounded-full bg-background shadow-sm',
+        className,
+      )}
+      {...props}
+    >
+      {fullscreen ? <MinimizeIcon /> : <MaximizeIcon />}
+    </Button>
+  )
+}
+
 function CarouselMarkers({ className, ...props }: React.ComponentProps<'nav'>) {
   const { labels, pages, page, scrollToPage } = useCarousel()
 
@@ -733,6 +840,7 @@ function CarouselMarkers({ className, ...props }: React.ComponentProps<'nav'>) {
 export {
   Carousel,
   CarouselContent,
+  CarouselFullscreen,
   CarouselMarkers,
   CarouselNext,
   CarouselPrevious,
