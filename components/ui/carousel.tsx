@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { flushSync } from 'react-dom'
 import { cn } from 'cn'
 import {
   ChevronDownIcon,
@@ -44,21 +45,41 @@ type CarouselLayout = {
   pages: readonly number[]
   slideCount: number
   looping: boolean
+  before: number
 }
 
 const EMPTY_LAYOUT: CarouselLayout = {
   pages: [],
   slideCount: 0,
   looping: false,
+  before: 0,
 }
 
-type CarouselContextValue = {
+type CarouselViewportProps = Pick<
+  React.ComponentProps<'div'>,
+  | 'onPointerDown'
+  | 'onPointerMove'
+  | 'onPointerUp'
+  | 'onPointerCancel'
+  | 'onClickCapture'
+  | 'onKeyDown'
+  | 'onScroll'
+  | 'onScrollEnd'
+>
+
+type CarouselConfig = {
   orientation: CarouselOrientation
   align: CarouselAlign
   labels: CarouselLabels
+}
+
+type CarouselContextValue = CarouselConfig & {
   pages: readonly number[]
   page: number
   slideCount: number
+  center: number | null
+  before: number
+  dragging: boolean
   canScrollPrevious: boolean
   canScrollNext: boolean
   scrollToPage: (page: number) => void
@@ -66,12 +87,15 @@ type CarouselContextValue = {
   scrollNext: () => void
   fullscreen: boolean
   toggleFullscreen: () => void
+  measure: () => void
+  viewportProps: CarouselViewportProps
   viewportRef: React.RefObject<HTMLDivElement | null>
   previousRef: React.RefObject<HTMLButtonElement | null>
   nextRef: React.RefObject<HTMLButtonElement | null>
 }
 
 const CarouselContext = React.createContext<CarouselContextValue | null>(null)
+const CarouselConfigContext = React.createContext<CarouselConfig | null>(null)
 
 function useCarousel() {
   const context = React.useContext(CarouselContext)
@@ -81,133 +105,104 @@ function useCarousel() {
   return context
 }
 
-const CarouselSlideContext = React.createContext<{
+type CarouselSlidePosition = {
   index: number
   total: number
-} | null>(null)
+  order: number | undefined
+}
 
-class CarouselTrack {
-  constructor(
-    private readonly viewport: HTMLDivElement,
-    private readonly orientation: CarouselOrientation,
-    private readonly align: CarouselAlign,
-  ) {}
+const CarouselSlideContext = React.createContext<CarouselSlidePosition | null>(
+  null,
+)
 
-  get horizontal() {
-    return this.orientation === 'horizontal'
-  }
+const CONTROLS =
+  'a, button, input, select, textarea, label, summary, [role=button], [contenteditable]'
 
-  get scroll() {
-    return this.horizontal ? this.viewport.scrollLeft : this.viewport.scrollTop
-  }
+function slideElements(viewport: HTMLElement) {
+  return Array.from(viewport.children).filter(
+    (child): child is HTMLElement =>
+      child instanceof HTMLElement && child.dataset.slot === 'carousel-slide',
+  )
+}
 
-  set scroll(value: number) {
-    if (this.horizontal) this.viewport.scrollLeft = value
-    else this.viewport.scrollTop = value
-  }
+function scrollOf(viewport: HTMLElement, horizontal: boolean) {
+  return horizontal ? viewport.scrollLeft : viewport.scrollTop
+}
 
-  get size() {
-    return this.horizontal
-      ? this.viewport.clientWidth
-      : this.viewport.clientHeight
-  }
+function sizeOf(viewport: HTMLElement, horizontal: boolean) {
+  return horizontal ? viewport.clientWidth : viewport.clientHeight
+}
 
-  slides() {
-    return Array.from(this.viewport.children).filter(
-      (child): child is HTMLElement =>
-        child instanceof HTMLElement && child.dataset.slot === 'carousel-slide',
-    )
-  }
+function scrollViewport(
+  viewport: HTMLElement,
+  horizontal: boolean,
+  position: number,
+  behavior: ScrollBehavior,
+) {
+  viewport.scrollTo(
+    horizontal ? { left: position, behavior } : { top: position, behavior },
+  )
+}
 
-  visibleCount() {
-    const first = this.slides()[0]
-    if (!first) return 1
-    const length = this.horizontal ? first.offsetWidth : first.offsetHeight
-    return length > 0 ? Math.max(1, Math.round(this.size / length)) : 1
-  }
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
 
-  canLoop() {
-    return this.slides().length >= this.visibleCount() + 2
-  }
+function orderOf(index: number, center: number, before: number, count: number) {
+  return (index - center + before + count) % count
+}
 
-  targetOf(slide: HTMLElement) {
-    const scrollSize = this.horizontal
-      ? this.viewport.scrollWidth
-      : this.viewport.scrollHeight
-    const max = Math.max(0, scrollSize - this.size)
-    const offset = this.horizontal ? slide.offsetLeft : slide.offsetTop
-    const length = this.horizontal ? slide.offsetWidth : slide.offsetHeight
-    const target =
-      this.align === 'center' ? offset - (this.size - length) / 2 : offset
-    return Math.round(Math.min(max, Math.max(0, target)))
-  }
-
-  pages(looping: boolean) {
-    const slides = this.slides()
-    if (looping) {
-      return {
-        pages: slides.map((_, index) => index),
-        targets: slides.map((slide) => this.targetOf(slide)),
-      }
+function nearest(targets: readonly number[], scroll: number) {
+  let found = 0
+  targets.forEach((target, index) => {
+    if (Math.abs(target - scroll) < Math.abs(targets[found] - scroll)) {
+      found = index
     }
-    const pages: number[] = []
-    const targets: number[] = []
-    slides.forEach((slide, index) => {
-      const target = this.targetOf(slide)
-      const last = targets[targets.length - 1]
-      if (last === undefined || target - last > 1) {
-        targets.push(target)
-        pages.push(index)
-      }
-    })
-    return { pages, targets }
-  }
+  })
+  return found
+}
 
-  nearest(targets: readonly number[]) {
-    const scroll = this.scroll
-    let nearest = 0
-    targets.forEach((target, index) => {
-      if (Math.abs(target - scroll) < Math.abs(targets[nearest] - scroll)) {
-        nearest = index
-      }
-    })
-    return nearest
-  }
+function samePages(a: readonly number[], b: readonly number[]) {
+  return a.length === b.length && a.every((value, index) => value === b[index])
+}
 
-  visualIndex(slide: number) {
-    const element = this.slides()[slide]
-    if (!element) return slide
-    const order = Number(element.style.order || 0)
-    return Number.isNaN(order) ? slide : order
-  }
-
-  center(slide: number, snap = false) {
-    const slides = this.slides()
-    const count = slides.length
-    const current = slides[slide]
-    if (!current) return
-    const before = Math.floor((count - this.visibleCount()) / 2)
-    const offset = this.targetOf(current) - this.scroll
-    this.viewport.setAttribute('data-rearranging', '')
-    slides.forEach((element, index) => {
-      element.style.order = String((index - slide + before + count) % count)
-    })
-    this.scroll = this.targetOf(current) - (snap ? 0 : offset)
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() =>
-        this.viewport.removeAttribute('data-rearranging'),
-      ),
-    )
-  }
-
-  clearOrder() {
-    this.slides().forEach((element) => element.style.removeProperty('order'))
-  }
-
-  scrollTo(position: number) {
-    this.viewport.scrollTo(
-      this.horizontal ? { left: position } : { top: position },
-    )
+function readTrack(
+  viewport: HTMLElement,
+  horizontal: boolean,
+  align: CarouselAlign,
+  loop: boolean,
+) {
+  const slides = slideElements(viewport)
+  const size = sizeOf(viewport, horizontal)
+  const lengths = slides.map((slide) =>
+    horizontal ? slide.offsetWidth : slide.offsetHeight,
+  )
+  const visible =
+    lengths[0] > 0 ? Math.max(1, Math.round(size / lengths[0])) : 1
+  const looping = loop && slides.length >= visible + 2
+  const scrollSize = horizontal ? viewport.scrollWidth : viewport.scrollHeight
+  const max = Math.max(0, scrollSize - size)
+  const positions = slides.map((slide, index) => {
+    const offset = horizontal ? slide.offsetLeft : slide.offsetTop
+    const target =
+      align === 'center' ? offset - (size - lengths[index]) / 2 : offset
+    return Math.round(Math.min(max, Math.max(0, target)))
+  })
+  const pages: number[] = []
+  const targets: number[] = []
+  positions.forEach((target, index) => {
+    const last = targets[targets.length - 1]
+    if (looping || last === undefined || target - last > 1) {
+      targets.push(target)
+      pages.push(index)
+    }
+  })
+  return {
+    pages,
+    targets,
+    slideCount: slides.length,
+    looping,
+    before: Math.floor((slides.length - visible) / 2),
   }
 }
 
@@ -234,17 +229,37 @@ function Carousel({
   labels?: Partial<CarouselLabels>
   onSlideChange?: (index: number) => void
 }) {
+  const horizontal = orientation === 'horizontal'
   const sectionRef = React.useRef<HTMLElement | null>(null)
   const viewportRef = React.useRef<HTMLDivElement | null>(null)
   const previousRef = React.useRef<HTMLButtonElement | null>(null)
   const nextRef = React.useRef<HTMLButtonElement | null>(null)
+  const targetsRef = React.useRef<readonly number[]>([])
   const pendingRef = React.useRef<number | null>(null)
   const settledRef = React.useRef(0)
-  const centeredRef = React.useRef<number | null>(null)
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  )
+  const suppressClickRef = React.useRef(false)
+  const dragRef = React.useRef<{
+    id: number
+    start: number
+    scroll: number
+    from: number
+    moved: number
+    active: boolean
+  } | null>(null)
   const [layout, setLayout] = React.useState(EMPTY_LAYOUT)
   const [page, setPage] = React.useState(0)
+  const [center, setCenter] = React.useState<number | null>(null)
+  const [dragging, setDragging] = React.useState(false)
   const [announcement, setAnnouncement] = React.useState('')
   const [fullscreen, setFullscreen] = React.useState(false)
+
+  const mergedLabels = React.useMemo<CarouselLabels>(
+    () => ({ ...DEFAULT_LABELS, ...labels }),
+    [labels],
+  )
 
   React.useEffect(() => {
     const handleChange = () => {
@@ -256,92 +271,100 @@ function Carousel({
     return () => document.removeEventListener('fullscreenchange', handleChange)
   }, [])
 
+  React.useEffect(() => {
+    const timer = timerRef
+    return () => clearTimeout(timer.current)
+  }, [])
+
   const toggleFullscreen = React.useCallback(() => {
     const section = sectionRef.current
     if (!section) return
     if (document.fullscreenElement === section) {
       void document.exitFullscreen()
     } else {
-      void section.requestFullscreen?.()
+      void section.requestFullscreen?.().catch(() => undefined)
     }
   }, [])
 
-  const mergedLabels = React.useMemo(
-    () => ({ ...DEFAULT_LABELS, ...labels }),
-    [labels],
-  )
-
-  const track = React.useEffectEvent(() => {
+  const measure = React.useCallback(() => {
     const viewport = viewportRef.current
-    return viewport ? new CarouselTrack(viewport, orientation, align) : null
-  })
+    if (!viewport) return
+    const track = readTrack(viewport, horizontal, align, loop)
+    targetsRef.current = track.targets
+    setLayout((previous) =>
+      previous.looping === track.looping &&
+      previous.slideCount === track.slideCount &&
+      previous.before === track.before &&
+      samePages(previous.pages, track.pages)
+        ? previous
+        : {
+            pages: track.pages,
+            slideCount: track.slideCount,
+            looping: track.looping,
+            before: track.before,
+          },
+    )
+    if (pendingRef.current !== null) return
+    setCenter((previous) =>
+      track.looping ? (previous ?? settledRef.current) : null,
+    )
+    setPage(nearest(track.targets, scrollOf(viewport, horizontal)))
+  }, [horizontal, align, loop])
 
-  const measure = React.useEffectEvent(() => {
-    const current = track()
-    if (!current) return
-    const looping = loop && current.canLoop()
-    if (looping) {
-      const keep = centeredRef.current ?? settledRef.current
-      current.center(keep, pendingRef.current === null)
-      centeredRef.current = keep
-    } else if (centeredRef.current !== null) {
-      current.clearOrder()
-      centeredRef.current = null
-    }
-    const { pages, targets } = current.pages(looping)
-    if (
-      looping !== layout.looping ||
-      pages.length !== layout.pages.length ||
-      current.slides().length !== layout.slideCount
-    ) {
-      setLayout({ pages, slideCount: current.slides().length, looping })
-    }
-    if (pendingRef.current === null) setPage(current.nearest(targets))
-  })
+  React.useLayoutEffect(() => {
+    const viewport = viewportRef.current
+    if (!viewport || center === null) return
+    const track = readTrack(viewport, horizontal, align, loop)
+    targetsRef.current = track.targets
+    if (pendingRef.current !== null) return
+    const position = track.targets[center]
+    if (position === undefined) return
+    if (Math.abs(position - scrollOf(viewport, horizontal)) < 1) return
+    scrollViewport(viewport, horizontal, position, 'instant')
+  }, [center, layout.before, layout.slideCount, horizontal, align, loop])
 
-  const followScroll = React.useEffectEvent(() => {
-    const current = track()
-    if (!current || pendingRef.current !== null) return
-    setPage(current.nearest(current.pages(layout.looping).targets))
-  })
+  const follow = React.useCallback(() => {
+    const viewport = viewportRef.current
+    if (!viewport || pendingRef.current !== null) return
+    setPage(nearest(targetsRef.current, scrollOf(viewport, horizontal)))
+  }, [horizontal])
 
-  const settle = React.useEffectEvent(() => {
-    const current = track()
-    if (!current) return
+  const settle = React.useCallback(() => {
+    const viewport = viewportRef.current
+    if (!viewport || dragRef.current?.active) return
     pendingRef.current = null
-    const settled = current.nearest(current.pages(layout.looping).targets)
+    const settled = nearest(targetsRef.current, scrollOf(viewport, horizontal))
     setPage(settled)
-    if (layout.looping && centeredRef.current !== settled) {
-      current.center(settled)
-      centeredRef.current = settled
-    }
+    if (layout.looping) setCenter(settled)
     if (settled === settledRef.current) return
     settledRef.current = settled
     const slide = layout.pages[settled] ?? 0
     setAnnouncement(mergedLabels.status(slide + 1, layout.slideCount))
     onSlideChange?.(slide)
-  })
+  }, [horizontal, layout, mergedLabels, onSlideChange])
 
   const scrollToPage = React.useCallback(
     (target: number) => {
       const viewport = viewportRef.current
-      if (!viewport) return
-      const current = new CarouselTrack(viewport, orientation, align)
-      const position = current.pages(layout.looping).targets[target]
-      if (position === undefined) return
+      const position = targetsRef.current[target]
+      if (!viewport || position === undefined) return
       setPage(target)
-      if (Math.abs(position - current.scroll) < 1) return
+      if (Math.abs(position - scrollOf(viewport, horizontal)) < 1) return
       pendingRef.current = target
-      current.scrollTo(position)
+      scrollViewport(
+        viewport,
+        horizontal,
+        position,
+        prefersReducedMotion() ? 'instant' : 'smooth',
+      )
     },
-    [orientation, align, layout.looping],
+    [horizontal],
   )
 
   const step = React.useCallback(
     (direction: 1 | -1) => {
-      const viewport = viewportRef.current
       const count = layout.pages.length
-      if (!viewport || count < 2) return
+      if (count < 2) return
       const from = pendingRef.current ?? page
       if (!layout.looping) {
         const target = from + direction
@@ -351,252 +374,145 @@ function Carousel({
         scrollToPage(target)
         return
       }
-      const current = new CarouselTrack(viewport, orientation, align)
       const target = (from + direction + count) % count
-      const ahead = current.visualIndex(target) - current.visualIndex(from)
-      if (Math.sign(ahead) !== direction) return
+      if (center !== null) {
+        const ahead =
+          orderOf(target, center, layout.before, count) -
+          orderOf(from, center, layout.before, count)
+        if (Math.sign(ahead) !== direction) return
+      }
       scrollToPage(target)
     },
-    [
-      layout.pages.length,
-      layout.looping,
-      page,
-      orientation,
-      align,
-      scrollToPage,
-    ],
+    [layout, page, center, scrollToPage],
   )
 
   const scrollPrevious = React.useCallback(() => step(-1), [step])
   const scrollNext = React.useCallback(() => step(1), [step])
 
-  const goToPage = React.useEffectEvent((target: number) => {
-    scrollToPage(target)
-  })
+  const viewportProps = React.useMemo<CarouselViewportProps>(() => {
+    const pointAt = (event: React.PointerEvent) =>
+      horizontal ? event.clientX : event.clientY
 
-  const goStep = React.useEffectEvent((direction: 1 | -1) => {
-    step(direction)
-  })
-
-  const tapping = React.useEffectEvent(() => tapToMove)
-
-  const pageOfSlide = React.useEffectEvent((slide: number) => {
-    let found = 0
-    layout.pages.forEach((first, index) => {
-      if (first <= slide) found = index
-    })
-    return found
-  })
-
-  const pageAfterDrag = React.useEffectEvent((from: number, moved: number) => {
-    const current = track()
-    if (!current) return from
-    const nearest = current.nearest(current.pages(layout.looping).targets)
-    if (nearest !== from || Math.abs(moved) < current.size * 0.15) {
-      return nearest
-    }
-    const count = layout.pages.length
-    const target = from + (moved < 0 ? 1 : -1)
-    if (layout.looping) return (target + count) % count
-    return Math.min(count - 1, Math.max(0, target))
-  })
-
-  const pageNow = React.useEffectEvent(() => {
-    const current = track()
-    return current ? current.nearest(current.pages(layout.looping).targets) : 0
-  })
-
-  React.useEffect(() => {
-    const viewport = viewportRef.current
-    if (!viewport) return
-
-    const vertical = orientation === 'vertical'
-    let drag: {
-      id: number
-      start: number
-      scroll: number
-      from: number
-      moved: number
-    } | null = null
-    let suppressClick = false
-
-    const pointAt = (event: PointerEvent) =>
-      vertical ? event.clientY : event.clientX
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || event.button !== 0) return
-      drag = {
-        id: event.pointerId,
-        start: pointAt(event),
-        scroll: vertical ? viewport.scrollTop : viewport.scrollLeft,
-        from: pageNow(),
-        moved: 0,
-      }
-    }
-
-    const handlePointerMove = (event: PointerEvent) => {
+    const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+      const drag = dragRef.current
       if (!drag || event.pointerId !== drag.id) return
-      drag.moved = pointAt(event) - drag.start
-      if (!viewport.hasAttribute('data-dragging')) {
-        if (Math.abs(drag.moved) < 5) return
-        viewport.setAttribute('data-dragging', '')
-        try {
-          viewport.setPointerCapture(event.pointerId)
-        } catch {}
-      }
-      event.preventDefault()
-      const next = drag.scroll - drag.moved
-      if (vertical) viewport.scrollTop = next
-      else viewport.scrollLeft = next
-    }
-
-    const handlePointerUp = (event: PointerEvent) => {
-      if (!drag || event.pointerId !== drag.id) return
-      const ended = drag
-      drag = null
-      if (!viewport.hasAttribute('data-dragging')) return
-      suppressClick = true
-      const target = pageAfterDrag(ended.from, ended.moved)
-      viewport.removeAttribute('data-dragging')
-      goToPage(target)
-    }
-
-    const handleClick = (event: MouseEvent) => {
-      if (suppressClick) {
-        suppressClick = false
-        event.preventDefault()
-        event.stopPropagation()
-        return
-      }
-      const slide = (event.target as HTMLElement).closest<HTMLElement>(
-        '[data-slot=carousel-slide]',
-      )
-      if (!slide || slide.parentElement !== viewport) return
-      const box = slide.getBoundingClientRect()
-      const frame = viewport.getBoundingClientRect()
-      const visible = vertical
-        ? box.top >= frame.top - 1 && box.bottom <= frame.bottom + 1
-        : box.left >= frame.left - 1 && box.right <= frame.right + 1
-      if (!visible) {
-        event.preventDefault()
-        const index = Array.from(viewport.children).indexOf(slide)
-        goToPage(pageOfSlide(index))
-        return
-      }
-      if (!tapping()) return
-      const target = event.target as HTMLElement
+      dragRef.current = null
+      if (!drag.active) return
+      suppressClickRef.current = true
+      const viewport = event.currentTarget
+      const targets = targetsRef.current
+      const count = layout.pages.length
+      let target = nearest(targets, scrollOf(viewport, horizontal))
       if (
-        target.closest(
-          'a, button, input, select, textarea, label, summary, [role=button], [contenteditable]',
-        )
+        target === drag.from &&
+        Math.abs(drag.moved) >= sizeOf(viewport, horizontal) * 0.15
       ) {
-        return
+        const next = drag.from + (drag.moved < 0 ? 1 : -1)
+        target = layout.looping
+          ? (next + count) % count
+          : Math.min(count - 1, Math.max(0, next))
       }
-      if (String(getSelection() ?? '')) return
-      const along = vertical
-        ? (event.clientY - frame.top) / frame.height
-        : (event.clientX - frame.left) / frame.width
-      if (along < 1 / 3) goStep(-1)
-      else if (along > 2 / 3) goStep(1)
+      flushSync(() => setDragging(false))
+      scrollToPage(target)
     }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.target !== viewport) return
-      const back = vertical ? 'ArrowUp' : 'ArrowLeft'
-      const forward = vertical ? 'ArrowDown' : 'ArrowRight'
-      if (event.key === back) {
+    return {
+      onPointerDown: (event) => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return
+        const viewport = event.currentTarget
+        dragRef.current = {
+          id: event.pointerId,
+          start: pointAt(event),
+          scroll: scrollOf(viewport, horizontal),
+          from: nearest(targetsRef.current, scrollOf(viewport, horizontal)),
+          moved: 0,
+          active: false,
+        }
+      },
+      onPointerMove: (event) => {
+        const drag = dragRef.current
+        if (!drag || event.pointerId !== drag.id) return
+        drag.moved = pointAt(event) - drag.start
+        const viewport = event.currentTarget
+        if (!drag.active) {
+          if (Math.abs(drag.moved) < 5) return
+          drag.active = true
+          flushSync(() => setDragging(true))
+          viewport.setPointerCapture(event.pointerId)
+        }
         event.preventDefault()
-        goStep(-1)
-      } else if (event.key === forward) {
+        if (horizontal) viewport.scrollLeft = drag.scroll - drag.moved
+        else viewport.scrollTop = drag.scroll - drag.moved
+      },
+      onPointerUp: endDrag,
+      onPointerCancel: endDrag,
+      onClickCapture: (event) => {
+        if (suppressClickRef.current) {
+          suppressClickRef.current = false
+          event.preventDefault()
+          event.stopPropagation()
+          return
+        }
+        const viewport = event.currentTarget
+        const element = event.target as HTMLElement
+        const slide = element.closest<HTMLElement>('[data-slot=carousel-slide]')
+        if (!slide || slide.parentElement !== viewport) return
+        const box = slide.getBoundingClientRect()
+        const frame = viewport.getBoundingClientRect()
+        const visible = horizontal
+          ? box.left >= frame.left - 1 && box.right <= frame.right + 1
+          : box.top >= frame.top - 1 && box.bottom <= frame.bottom + 1
+        if (!visible) {
+          event.preventDefault()
+          const index = slideElements(viewport).indexOf(slide)
+          scrollToPage(layout.pages.findLastIndex((first) => first <= index))
+          return
+        }
+        if (!tapToMove || element.closest(CONTROLS)) return
+        if (String(window.getSelection() ?? '')) return
+        const along = horizontal
+          ? (event.clientX - frame.left) / frame.width
+          : (event.clientY - frame.top) / frame.height
+        if (along < 1 / 3) step(-1)
+        else if (along > 2 / 3) step(1)
+      },
+      onKeyDown: (event) => {
+        if (event.target !== event.currentTarget) return
+        const back = horizontal ? 'ArrowLeft' : 'ArrowUp'
+        const forward = horizontal ? 'ArrowRight' : 'ArrowDown'
+        if (event.key !== back && event.key !== forward) return
         event.preventDefault()
-        goStep(1)
-      }
+        step(event.key === back ? -1 : 1)
+      },
+      onScroll: () => {
+        follow()
+        if ('onscrollend' in window) return
+        clearTimeout(timerRef.current)
+        timerRef.current = setTimeout(settle, 150)
+      },
+      onScrollEnd: settle,
     }
-
-    viewport.addEventListener('pointerdown', handlePointerDown)
-    viewport.addEventListener('pointermove', handlePointerMove)
-    viewport.addEventListener('pointerup', handlePointerUp)
-    viewport.addEventListener('pointercancel', handlePointerUp)
-    viewport.addEventListener('click', handleClick, true)
-    viewport.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      viewport.removeEventListener('keydown', handleKeyDown)
-      viewport.removeEventListener('pointerdown', handlePointerDown)
-      viewport.removeEventListener('pointermove', handlePointerMove)
-      viewport.removeEventListener('pointerup', handlePointerUp)
-      viewport.removeEventListener('pointercancel', handlePointerUp)
-      viewport.removeEventListener('click', handleClick, true)
-    }
-  }, [orientation])
-
-  React.useEffect(() => {
-    const viewport = viewportRef.current
-    if (!viewport) return
-
-    const nativeScrollEnd = 'onscrollend' in window
-    let frame = 0
-    let timer: ReturnType<typeof setTimeout> | undefined
-
-    const handleScroll = () => {
-      if (viewport.hasAttribute('data-rearranging')) return
-      if (!frame) {
-        frame = requestAnimationFrame(() => {
-          frame = 0
-          followScroll()
-        })
-      }
-      if (!nativeScrollEnd) {
-        clearTimeout(timer)
-        timer = setTimeout(() => settle(), 150)
-      }
-    }
-    const handleScrollEnd = () => {
-      if (viewport.hasAttribute('data-dragging')) return
-      settle()
-    }
-
-    const resize = new ResizeObserver(() => measure())
-    const observeSlides = () => {
-      resize.disconnect()
-      resize.observe(viewport)
-      Array.from(viewport.children).forEach((child) => resize.observe(child))
-    }
-    const mutation = new MutationObserver(() => {
-      observeSlides()
-      measure()
-    })
-
-    observeSlides()
-    mutation.observe(viewport, { childList: true })
-    viewport.addEventListener('scroll', handleScroll, { passive: true })
-    if (nativeScrollEnd) {
-      viewport.addEventListener('scrollend', handleScrollEnd)
-    }
-
-    return () => {
-      cancelAnimationFrame(frame)
-      clearTimeout(timer)
-      resize.disconnect()
-      mutation.disconnect()
-      viewport.removeEventListener('scroll', handleScroll)
-      viewport.removeEventListener('scrollend', handleScrollEnd)
-    }
-  }, [orientation, align, loop])
+  }, [horizontal, layout, tapToMove, step, scrollToPage, follow, settle])
 
   const pageCount = layout.pages.length
   const canScrollPrevious = pageCount > 1 && (layout.looping || page > 0)
   const canScrollNext =
     pageCount > 1 && (layout.looping || page < pageCount - 1)
 
+  const config = React.useMemo<CarouselConfig>(
+    () => ({ orientation, align, labels: mergedLabels }),
+    [orientation, align, mergedLabels],
+  )
+
   const context = React.useMemo<CarouselContextValue>(
     () => ({
-      orientation,
-      align,
-      labels: mergedLabels,
+      ...config,
       pages: layout.pages,
       page,
       slideCount: layout.slideCount,
+      center,
+      before: layout.before,
+      dragging,
       canScrollPrevious,
       canScrollNext,
       scrollToPage,
@@ -604,17 +520,18 @@ function Carousel({
       scrollNext,
       fullscreen,
       toggleFullscreen,
+      measure,
+      viewportProps,
       viewportRef,
       previousRef,
       nextRef,
     }),
     [
-      orientation,
-      align,
-      mergedLabels,
-      layout.pages,
-      layout.slideCount,
+      config,
+      layout,
       page,
+      center,
+      dragging,
       canScrollPrevious,
       canScrollNext,
       scrollToPage,
@@ -622,38 +539,42 @@ function Carousel({
       scrollNext,
       fullscreen,
       toggleFullscreen,
+      measure,
+      viewportProps,
     ],
   )
 
   return (
-    <CarouselContext value={context}>
-      <section
-        ref={sectionRef}
-        data-slot="carousel"
-        data-orientation={orientation}
-        data-aspect={aspect}
-        data-fullscreen={fullscreen ? '' : undefined}
-        aria-roledescription="carousel"
-        style={
-          perView === undefined
-            ? style
-            : ({
-                '--carousel-per-view': perView,
-                ...style,
-              } as React.CSSProperties)
-        }
-        className={cn(
-          'group/carousel relative grid grid-cols-1 gap-y-3 data-fullscreen:h-dvh data-fullscreen:w-dvw data-fullscreen:max-w-none data-fullscreen:grid-rows-[minmax(0,1fr)_auto] data-fullscreen:bg-background data-fullscreen:p-4 sm:data-fullscreen:p-8',
-          className,
-        )}
-        {...props}
-      >
-        {children}
-        <p data-slot="carousel-status" role="status" className="sr-only">
-          {announcement}
-        </p>
-      </section>
-    </CarouselContext>
+    <CarouselConfigContext value={config}>
+      <CarouselContext value={context}>
+        <section
+          ref={sectionRef}
+          data-slot="carousel"
+          data-orientation={orientation}
+          data-aspect={aspect}
+          data-fullscreen={fullscreen ? '' : undefined}
+          aria-roledescription="carousel"
+          style={
+            perView === undefined
+              ? style
+              : ({
+                  '--carousel-per-view': perView,
+                  ...style,
+                } as React.CSSProperties)
+          }
+          className={cn(
+            'group/carousel relative grid grid-cols-1 gap-y-3 data-fullscreen:h-dvh data-fullscreen:w-dvw data-fullscreen:max-w-none data-fullscreen:grid-rows-[minmax(0,1fr)_auto] data-fullscreen:bg-background data-fullscreen:p-4 sm:data-fullscreen:p-8',
+            className,
+          )}
+          {...props}
+        >
+          {children}
+          <p data-slot="carousel-status" role="status" className="sr-only">
+            {announcement}
+          </p>
+        </section>
+      </CarouselContext>
+    </CarouselConfigContext>
   )
 }
 
@@ -662,26 +583,56 @@ function CarouselContent({
   children,
   ...props
 }: React.ComponentProps<'div'>) {
-  const { labels, viewportRef } = useCarousel()
-  const slides = React.Children.toArray(children)
+  const {
+    labels,
+    center,
+    before,
+    dragging,
+    measure,
+    viewportProps,
+    viewportRef,
+  } = useCarousel()
+  const total = React.Children.toArray(children).length
+
+  const positions = React.useMemo<CarouselSlidePosition[]>(
+    () =>
+      Array.from({ length: total }, (_, index) => ({
+        index,
+        total,
+        order:
+          center === null ? undefined : orderOf(index, center, before, total),
+      })),
+    [total, center, before],
+  )
+
+  React.useLayoutEffect(() => {
+    const viewport = viewportRef.current
+    if (!viewport) return
+    const observer = new ResizeObserver(measure)
+    observer.observe(viewport)
+    slideElements(viewport).forEach((slide) => observer.observe(slide))
+    return () => observer.disconnect()
+  }, [measure, total, viewportRef])
 
   return (
     <div
       ref={viewportRef}
       data-slot="carousel-content"
+      data-dragging={dragging ? '' : undefined}
       role="group"
       aria-label={labels.slides}
       tabIndex={0}
       className={cn(
-        'relative col-start-1 row-start-1 flex min-h-0 min-w-0 group-data-fullscreen/carousel:h-full snap-mandatory gap-(--carousel-gap) rounded-2xl [--carousel-gap:--spacing(4)] no-scrollbar outline-none touch-manipulation group-data-horizontal/carousel:snap-x group-data-horizontal/carousel:overflow-x-auto group-data-horizontal/carousel:overscroll-x-contain group-data-vertical/carousel:snap-y group-data-vertical/carousel:flex-col group-data-vertical/carousel:overflow-y-auto group-data-vertical/carousel:overscroll-y-contain focus-visible:ring-3 focus-visible:ring-ring/30 motion-safe:scroll-smooth pointer-fine:cursor-grab data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:scroll-auto data-dragging:select-none data-rearranging:snap-none data-rearranging:scroll-auto',
+        'relative col-start-1 row-start-1 flex min-h-0 min-w-0 group-data-fullscreen/carousel:h-full snap-mandatory gap-(--carousel-gap) rounded-2xl [--carousel-gap:--spacing(4)] no-scrollbar outline-none touch-manipulation group-data-horizontal/carousel:snap-x group-data-horizontal/carousel:overflow-x-auto group-data-horizontal/carousel:overscroll-x-contain group-data-vertical/carousel:snap-y group-data-vertical/carousel:flex-col group-data-vertical/carousel:overflow-y-auto group-data-vertical/carousel:overscroll-y-contain focus-visible:ring-3 focus-visible:ring-ring/30 motion-safe:scroll-smooth pointer-fine:cursor-grab data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:scroll-auto data-dragging:select-none',
         className,
       )}
+      {...viewportProps}
       {...props}
     >
-      {slides.map((child, index) => (
+      {React.Children.toArray(children).map((child, index) => (
         <CarouselSlideContext
           key={React.isValidElement(child) ? (child.key ?? index) : index}
-          value={{ index, total: slides.length }}
+          value={positions[index]}
         >
           {child}
         </CarouselSlideContext>
@@ -690,9 +641,16 @@ function CarouselContent({
   )
 }
 
-function CarouselSlide({ className, ...props }: React.ComponentProps<'div'>) {
-  const { align, labels } = useCarousel()
+function CarouselSlide({
+  className,
+  style,
+  ...props
+}: React.ComponentProps<'div'>) {
+  const config = React.useContext(CarouselConfigContext)
   const position = React.useContext(CarouselSlideContext)
+  if (!config) {
+    throw new Error('CarouselSlide must be used inside <Carousel>')
+  }
 
   return (
     <div
@@ -700,13 +658,20 @@ function CarouselSlide({ className, ...props }: React.ComponentProps<'div'>) {
       role="group"
       aria-roledescription="slide"
       aria-label={
-        position ? labels.slide(position.index + 1, position.total) : undefined
+        position
+          ? config.labels.slide(position.index + 1, position.total)
+          : undefined
+      }
+      style={
+        position?.order === undefined
+          ? style
+          : { ...style, order: position.order }
       }
       className={cn(
         'min-h-0 min-w-0 shrink-0 grow-0 basis-[calc((100%_-_(var(--carousel-per-view,1)_-_1)_*_var(--carousel-gap))_/_var(--carousel-per-view,1))]',
         'group-data-fullscreen/carousel:flex group-data-fullscreen/carousel:h-full group-data-fullscreen/carousel:items-center group-data-fullscreen/carousel:justify-center group-data-fullscreen/carousel:[container-type:size]',
         'group-data-[aspect=video]/carousel:*:aspect-video group-data-[aspect=video]/carousel:*:w-full group-data-fullscreen/carousel:group-data-[aspect=video]/carousel:*:w-[min(100cqw,calc(100cqh*16/9))]',
-        align === 'center' ? 'snap-center' : 'snap-start',
+        config.align === 'center' ? 'snap-center' : 'snap-start',
         className,
       )}
       {...props}
