@@ -159,3 +159,50 @@ export function DocTable({
     </div>
   )
 }
+
+export function Example({
+  kind,
+  caption,
+  children,
+}: {
+  kind: 'do' | 'dont'
+  caption: Text
+  children: React.ReactNode
+}) {
+  const t = useT()
+  const good = kind === 'do'
+  return (
+    <figure className="flex flex-col overflow-hidden rounded-xl border">
+      <div className="flex min-h-28 flex-wrap items-center justify-center gap-2 bg-muted/40 p-6">
+        {children}
+      </div>
+      <figcaption className="flex flex-col gap-1 border-t p-3 text-sm">
+        <span
+          className={
+            good ? 'font-medium text-success' : 'font-medium text-destructive'
+          }
+        >
+          {good
+            ? t({ ja: '✓ よい例', en: '✓ Do' })
+            : t({ ja: '✗ よくない例', en: '✗ Don’t' })}
+        </span>
+        <span>{t(caption)}</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+export function Examples({ children }: { children: React.ReactNode }) {
+  return <div className="grid gap-4 sm:grid-cols-2">{children}</div>
+}
+
+export function Code({ children }: { children: string }) {
+  return (
+    <pre
+      tabIndex={0}
+      className="overflow-x-auto rounded-xl border bg-muted/40 p-4 font-mono text-xs leading-5"
+    >
+      <code>{children}</code>
+    </pre>
+  )
+}

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
 import { Button } from '@/components/ui/button'
+import { ButtonGuide } from './guides/ButtonGuide'
 
 const meta = {
   title: 'UI/Button',
@@ -37,6 +38,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <ButtonGuide />,
+}
 
 export const Default: Story = {}
 
