@@ -56,3 +56,31 @@ export const Default: Story = {
     ).toBeInTheDocument()
   },
 }
+
+export const CloseLabel: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger render={<Button variant="outline">開く</Button>} />
+      <DialogContent closeLabel="閉じる">
+        <DialogHeader>
+          <DialogTitle>プロフィールの編集</DialogTitle>
+          <DialogDescription>名前と自己紹介を変えられます。</DialogDescription>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: '開く' }))
+    const dialog = await within(document.body).findByRole('dialog')
+    await waitFor(() => expect(dialog).toBeVisible())
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: '閉じる' }),
+    )
+    await waitFor(() =>
+      expect(
+        within(document.body).queryByRole('dialog'),
+      ).not.toBeInTheDocument(),
+    )
+  },
+}

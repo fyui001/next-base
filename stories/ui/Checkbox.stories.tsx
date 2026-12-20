@@ -54,3 +54,19 @@ export const Disabled: Story = {
     </div>
   ),
 }
+
+export const Indeterminate: Story = {
+  render: () => (
+    <div className="flex items-center gap-2">
+      <Checkbox id="all" indeterminate />
+      <Label htmlFor="all">Select all</Label>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const checkbox = canvas.getByRole('checkbox', { name: 'Select all' })
+    await expect(checkbox).toHaveAttribute('aria-checked', 'mixed')
+    await expect(checkbox.querySelector('.lucide-minus')).toBeVisible()
+    await expect(checkbox.querySelector('.lucide-check')).not.toBeVisible()
+  },
+}

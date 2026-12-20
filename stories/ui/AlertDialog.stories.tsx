@@ -56,5 +56,13 @@ export const Default: Story = {
     )
     const alertdialog = await within(document.body).findByRole('alertdialog')
     await waitFor(() => expect(alertdialog).toBeVisible())
+    await userEvent.click(
+      within(alertdialog).getByRole('button', { name: 'Continue' }),
+    )
+    await waitFor(() =>
+      expect(
+        within(document.body).queryByRole('alertdialog'),
+      ).not.toBeInTheDocument(),
+    )
   },
 }

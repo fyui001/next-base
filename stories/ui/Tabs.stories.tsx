@@ -53,3 +53,47 @@ export const Default: Story = {
     )
   },
 }
+
+export const Vertical: Story = {
+  render: () => (
+    <Tabs defaultValue="account" orientation="vertical" className="w-96">
+      <TabsList>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="password">Password</TabsTrigger>
+      </TabsList>
+      <TabsContent value="account" className="text-sm text-muted-foreground">
+        Make changes to your account here.
+      </TabsContent>
+      <TabsContent value="password" className="text-sm text-muted-foreground">
+        Change your password here.
+      </TabsContent>
+    </Tabs>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByRole('tablist')).toHaveAttribute(
+      'aria-orientation',
+      'vertical',
+    )
+    const account = canvas.getByRole('tab', { name: 'Account' })
+    account.focus()
+    await userEvent.keyboard('{ArrowDown}')
+    await waitFor(() =>
+      expect(canvas.getByRole('tab', { name: 'Password' })).toHaveFocus(),
+    )
+  },
+}
+
+export const PanelShowsFocus: Story = {
+  ...Default,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    canvas.getByRole('tab', { name: 'Account' }).focus()
+    await userEvent.tab()
+    const panel = canvas.getByRole('tabpanel')
+    await expect(panel).toHaveFocus()
+    await waitFor(() =>
+      expect(getComputedStyle(panel).boxShadow).not.toBe('none'),
+    )
+  },
+}

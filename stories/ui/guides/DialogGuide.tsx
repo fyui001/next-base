@@ -123,8 +123,8 @@ const PARTS: { name: string; use: Text }[] = [
   {
     name: 'DialogContent',
     use: {
-      ja: '中身。右上に閉じるボタンが付きます。showCloseButton={false} で外せます',
-      en: 'The body, with a close button in the top right corner. showCloseButton={false} removes it',
+      ja: '中身。右上に閉じるボタンが付きます。showCloseButton={false} で外せます。読み上げの名前は closeLabel で渡します(初めの値は Close)',
+      en: 'The body, with a close button in the top right corner. showCloseButton={false} removes it. closeLabel sets its spoken name (Close by default)',
     },
   },
   {

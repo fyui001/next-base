@@ -87,8 +87,8 @@ const PARTS: { name: string; use: Text }[] = [
   {
     name: 'AlertDialogAction',
     use: {
-      ja: '進めるボタン。中身は Button で、押しただけでは閉じません。open を自分で持ち、処理のあとで閉じます',
-      en: 'The button to go on. It is a plain Button and does not close the dialog by itself. Keep open in state and close it after the work',
+      ja: '進めるボタン。押すと閉じます。することは onClick に書きます',
+      en: 'The button to go on. Pressing it closes the dialog. Put the work in onClick',
     },
   },
 ]

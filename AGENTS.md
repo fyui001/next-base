@@ -59,6 +59,12 @@ without touching repository signatures or UI.
   (wider horizontal padding: `px-4` at the default size, `px-5` at `lg`).
   `checkbox.tsx`, `radio-group.tsx` and `label.tsx` also use `data-disabled:`
   where the generated code has `disabled:`.
+  Behavior fixes that also live in these files: `alert-dialog.tsx`
+  (`AlertDialogAction` closes the dialog), `tabs.tsx` (passes `orientation` to
+  Base UI; the panel shows a focus ring), `skeleton.tsx`
+  (`motion-safe:animate-pulse`), `dialog.tsx` and `sheet.tsx` (`closeLabel`),
+  `command.tsx` (the dialog's title sits inside the popup) and `checkbox.tsx`
+  (a minus icon and a filled box when `indeterminate`).
 
 **Working with Base UI components**:
 
@@ -75,6 +81,10 @@ without touching repository signatures or UI.
   the `disabled` attribute. Style it with `data-disabled:`, not `disabled:`.
 - `Select` shows the raw value in its trigger unless it is given
   `items={[{ value, label }]}`.
+- `AlertDialogAction` and `AlertDialogCancel` both close the dialog. Put the
+  work in `onClick`.
+- `DialogContent` and `SheetContent` take `closeLabel` for the spoken name of
+  the close button (default `Close`). Pass the screen's language.
 - Overlays (dialog, sheet, tabs panels) animate in. In a `play` function wrap
   visibility assertions in `waitFor`.
 - Forms use `Field`, `FieldLabel`, `FieldDescription` and `FieldError` from
