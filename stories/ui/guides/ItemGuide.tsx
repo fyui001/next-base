@@ -63,8 +63,8 @@ const PARTS: { name: string; use: Text }[] = [
   {
     name: 'ItemTitle',
     use: {
-      ja: '名前。1 行で、あふれた分は「…」で切れます',
-      en: 'The name. One line; the rest is cut off with “…”',
+      ja: '名前。長いと折り返して、全文が出ます',
+      en: 'The name. A long one wraps and shows in full',
     },
   },
   {
@@ -120,8 +120,8 @@ const KINDS: { name: string; use: Text }[] = [
 
 const WORDING: Text[] = [
   {
-    ja: '名前は短く、1 行に収まるようにします。長い名前は「…」で切れます。',
-    en: 'Keep the title short enough for one line. A long title is cut off with “…”.',
+    ja: '名前は短く、1 行に収まるようにします。長い名前は折り返し、並べたときに行の高さがそろわなくなります。',
+    en: 'Keep the title short enough for one line. A long title wraps, and rows in a list end up with uneven heights.',
   },
   {
     ja: '説明には、名前だけでは分からない情報を書きます(大きさ、更新した日、役割)。',
@@ -143,8 +143,8 @@ const A11Y: Text[] = [
     en: 'ItemGroup has role="list". Without an element with role="listitem" around each Item, screen readers announce an empty list. Adding className="contents" to that wrapper leaves the layout as it was.',
   },
   {
-    ja: '名前と説明は「…」で切れても、読み上げでは全文が読まれます。見える人のために、切れた全文はほかの場所でも見られるようにします。',
-    en: 'A cut-off title or description is still read in full by screen readers. For sighted people, make the full text available elsewhere.',
+    ja: '説明は 2 行を超えると「…」で切れますが、読み上げでは全文が読まれます。見える人のために、切れた全文はほかの場所でも見られるようにします。',
+    en: 'A description longer than two lines is cut off with “…” but still read in full by screen readers. For sighted people, make the full text available elsewhere.',
   },
 ]
 
@@ -313,8 +313,8 @@ export function ItemGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: '名前に長い文を入れると「…」で切れて、何の行なのか分からなくなります。',
-              en: 'A long sentence as the title is cut off with “…”, and nobody can tell what the row is.',
+              ja: '名前に長い文を入れると折り返して、ほかの行と高さがそろわず、一覧が読みにくくなります。',
+              en: 'A long sentence as the title wraps, so the row no longer matches the others and the list is harder to scan.',
             }}
           >
             <Item variant="outline" className="max-w-60">

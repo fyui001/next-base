@@ -40,41 +40,22 @@ const WHEN: Text[] = [
   },
 ]
 
-const COMPARE: { point: Text; native: Text; select: Text }[] = [
+const COMPARE: Text[] = [
   {
-    point: { ja: '選択肢の一覧', en: 'The list' },
-    native: {
-      ja: 'ブラウザと OS が描く。電話では OS の選び方',
-      en: 'Drawn by the browser and OS; the system picker on phones',
-    },
-    select: {
-      ja: 'next-base の見た目で描く',
-      en: 'Drawn in the next-base look',
-    },
+    ja: '選択肢の一覧は、NativeSelect ではブラウザと OS が描き、電話では OS の選び方になります。Select では next-base の見た目で描きます。',
+    en: 'NativeSelect’s list is drawn by the browser and OS, and is the system picker on phones. Select draws its list in the next-base look.',
   },
   {
-    point: { ja: '選択肢の中身', en: 'Option content' },
-    native: { ja: '文字だけ', en: 'Text only' },
-    select: {
-      ja: 'アイコンや説明も置ける',
-      en: 'Can hold icons and descriptions',
-    },
+    ja: 'NativeSelect の選択肢は文字だけです。Select の選択肢には、アイコンや説明も置けます。',
+    en: 'NativeSelect options are text only. Select options can hold icons and descriptions.',
   },
   {
-    point: { ja: 'フォームの送信', en: 'Form submission' },
-    native: {
-      ja: 'select 要素のまま送られる',
-      en: 'Submitted as a select element',
-    },
-    select: {
-      ja: 'name を付けると隠れた input で送られる',
-      en: 'With name, submitted through a hidden input',
-    },
+    ja: 'NativeSelect は select 要素のままフォームで送られます。Select は name を付けると、隠れた input で送られます。',
+    en: 'NativeSelect is submitted as a select element. Select, given name, is submitted through a hidden input.',
   },
   {
-    point: { ja: 'JavaScript の前', en: 'Before JavaScript' },
-    native: { ja: '使える', en: 'Works' },
-    select: { ja: '使えない', en: 'Does not work' },
+    ja: 'JavaScript が動く前に使えるのは NativeSelect だけです。',
+    en: 'Only NativeSelect works before JavaScript runs.',
   },
 ]
 
@@ -182,21 +163,12 @@ export function NativeSelectGuide() {
     >
       <DocSection title={{ ja: 'いつ使うか', en: 'When to use' }}>
         <Rules items={WHEN} />
-        <DocTable
-          head={[
-            { ja: '', en: '' },
-            { ja: 'NativeSelect', en: 'NativeSelect' },
-            { ja: 'Select', en: 'Select' },
-          ]}
-        >
-          {COMPARE.map((row) => (
-            <tr key={row.point.en}>
-              <td>{t(row.point)}</td>
-              <td>{t(row.native)}</td>
-              <td>{t(row.select)}</td>
-            </tr>
-          ))}
-        </DocTable>
+      </DocSection>
+
+      <DocSection
+        title={{ ja: 'Select との違い', en: 'How it differs from Select' }}
+      >
+        <Rules items={COMPARE} />
       </DocSection>
 
       <DocSection title={{ ja: '部品', en: 'Parts' }}>

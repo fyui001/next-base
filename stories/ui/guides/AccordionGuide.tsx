@@ -235,7 +235,7 @@ export function AccordionGuide() {
               </AccordionItem>
             ))}
           </Accordion>
-          <Accordion multiple defaultValue={['shipping', 'payment']}>
+          <Accordion multiple defaultValue={['returns', 'payment']}>
             {QUESTIONS.map((item) => (
               <AccordionItem key={item.value} value={item.value}>
                 <AccordionTrigger>{t(item.question)}</AccordionTrigger>

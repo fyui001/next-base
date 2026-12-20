@@ -179,9 +179,15 @@ export const LongText: Story = {
     </Item>
   ),
   play: async ({ canvasElement }) => {
-    const title = canvasElement.querySelector('[data-slot=item-title]')!
     const item = canvasElement.querySelector('[data-slot=item]')!
-    await expect(title.scrollWidth).toBeLessThanOrEqual(
+    const description = canvasElement.querySelector(
+      '[data-slot=item-description]',
+    )!
+    const lineHeight = parseFloat(getComputedStyle(description).lineHeight)
+    await expect(
+      description.getBoundingClientRect().height,
+    ).toBeLessThanOrEqual(lineHeight * 2 + 1)
+    await expect(item.scrollWidth).toBeLessThanOrEqual(
       item.getBoundingClientRect().width,
     )
   },

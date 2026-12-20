@@ -43,38 +43,18 @@ const WHEN: Text[] = [
   },
 ]
 
-const COMPARE: { point: Text; pagination: Text; table: Text }[] = [
+const COMPARE: Text[] = [
   {
-    point: { ja: '置く場所', en: 'Where' },
-    pagination: {
-      ja: '表ではない一覧の下',
-      en: 'Below a collection that is not a table',
-    },
-    table: {
-      ja: 'DataTable の下の段(自動で出る)',
-      en: 'The DataTable footer (built in)',
-    },
+    ja: 'Pagination は表ではない一覧の下に置きます。DataTable の下の段は、DataTable に pagination と onPageChange を渡すと自動で出ます。',
+    en: 'Pagination goes below a collection that is not a table. The DataTable footer appears by itself when DataTable is given pagination and onPageChange.',
   },
   {
-    point: { ja: '動き', en: 'Behavior' },
-    pagination: {
-      ja: 'ページ番号のリンク。href で移る',
-      en: 'Links to page numbers; moves by href',
-    },
-    table: {
-      ja: '前後のボタン。onPageChange を呼ぶ',
-      en: 'Previous and next buttons; calls onPageChange',
-    },
+    ja: 'Pagination はページ番号のリンクで、href で移ります。DataTable の下の段は前後のボタンで、onPageChange を呼びます。',
+    en: 'Pagination is a row of links to page numbers and moves by href. The DataTable footer has previous and next buttons that call onPageChange.',
   },
   {
-    point: { ja: '番号へ飛ぶ', en: 'Jump to a number' },
-    pagination: { ja: 'できる', en: 'Yes' },
-    table: { ja: 'できない', en: 'No' },
-  },
-  {
-    point: { ja: '1 ページの件数', en: 'Rows per page' },
-    pagination: { ja: '持たない', en: 'Not included' },
-    table: { ja: 'Select で選べる', en: 'Chosen with a Select' },
+    ja: 'ページ番号へ直接飛べるのは Pagination だけです。1 ページの件数を選べるのは DataTable の下の段だけです。',
+    en: 'Only Pagination jumps straight to a page number. Only the DataTable footer lets people choose rows per page.',
   },
 ]
 
@@ -205,16 +185,18 @@ function Pages({
   current,
   pages,
   last,
+  label,
 }: {
   current: number
   pages: number[]
   last: number
+  label: Text
 }) {
   const t = useT()
   const previous = t({ ja: '前のページ', en: 'Previous page' })
   const next = t({ ja: '次のページ', en: 'Next page' })
   return (
-    <Pagination aria-label={t({ ja: 'ページ送り', en: 'Pagination' })}>
+    <Pagination aria-label={t(label)}>
       <PaginationContent>
         <PaginationItem>
           {current > 1 ? (
@@ -275,21 +257,15 @@ export function PaginationGuide() {
     >
       <DocSection title={{ ja: 'いつ使うか', en: 'When to use' }}>
         <Rules items={WHEN} />
-        <DocTable
-          head={[
-            { ja: '', en: '' },
-            { ja: 'Pagination', en: 'Pagination' },
-            { ja: 'DataTable の下の段', en: 'DataTable footer' },
-          ]}
-        >
-          {COMPARE.map((row) => (
-            <tr key={row.point.en}>
-              <td>{t(row.point)}</td>
-              <td>{t(row.pagination)}</td>
-              <td>{t(row.table)}</td>
-            </tr>
-          ))}
-        </DocTable>
+      </DocSection>
+
+      <DocSection
+        title={{
+          ja: 'DataTable の下の段との違い',
+          en: 'How it differs from the DataTable footer',
+        }}
+      >
+        <Rules items={COMPARE} />
       </DocSection>
 
       <DocSection title={{ ja: '部品', en: 'Parts' }}>
@@ -312,15 +288,35 @@ export function PaginationGuide() {
 
       <DocSection title={{ ja: '種類', en: 'Kinds' }}>
         <div className="flex flex-col items-start gap-6">
-          <Pages current={2} pages={[1, 2, 3]} last={3} />
-          <Pages current={5} pages={[1, 4, 5, 6, 10]} last={10} />
+          <Pages
+            current={2}
+            pages={[1, 2, 3]}
+            last={3}
+            label={{ ja: 'ページが少ないとき', en: 'Few pages' }}
+          />
+          <Pages
+            current={5}
+            pages={[1, 4, 5, 6, 10]}
+            last={10}
+            label={{ ja: 'ページが多いとき', en: 'Many pages' }}
+          />
         </div>
       </DocSection>
 
       <DocSection title={{ ja: '状態', en: 'States' }}>
         <div className="flex flex-col items-start gap-6">
-          <Pages current={1} pages={[1, 2, 10]} last={10} />
-          <Pages current={10} pages={[1, 9, 10]} last={10} />
+          <Pages
+            current={1}
+            pages={[1, 2, 10]}
+            last={10}
+            label={{ ja: '最初のページ', en: 'First page' }}
+          />
+          <Pages
+            current={10}
+            pages={[1, 9, 10]}
+            last={10}
+            label={{ ja: '最後のページ', en: 'Last page' }}
+          />
         </div>
         <DocTable
           head={[
@@ -348,7 +344,12 @@ export function PaginationGuide() {
               en: 'Show the first, the last, and the current page with its neighbours.',
             }}
           >
-            <Pages current={5} pages={[1, 4, 5, 6, 10]} last={10} />
+            <Pages
+              current={5}
+              pages={[1, 4, 5, 6, 10]}
+              last={10}
+              label={{ ja: 'よい例のページ送り', en: 'Pagination, do' }}
+            />
           </Example>
           <Example
             kind="dont"
@@ -357,7 +358,12 @@ export function PaginationGuide() {
               en: 'Listing every number wraps at phone width and hides the current page among the rest.',
             }}
           >
-            <Pagination aria-label={t({ ja: 'ページ送り', en: 'Pagination' })}>
+            <Pagination
+              aria-label={t({
+                ja: 'よくない例のページ送り',
+                en: 'Pagination, don’t',
+              })}
+            >
               <PaginationContent className="flex-wrap">
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((page) => (
                   <PaginationItem key={page}>
