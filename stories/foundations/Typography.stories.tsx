@@ -53,8 +53,8 @@ const WEIGHTS: { className: string; use: Text }[] = [
   {
     className: 'font-medium',
     use: {
-      ja: '見出し、ラベル、ボタン、表の見出し',
-      en: 'Headings, labels, buttons and table headers',
+      ja: '見出し、ラベル、ボタン、表の見出し。日本語は太い 700 で出ます',
+      en: 'Headings, labels, buttons and table headers. Japanese text renders in the 700 face',
     },
   },
 ]
@@ -69,8 +69,8 @@ const RULES: Text[] = [
     en: 'text-sm is the base for components and body text. Rhea is a compact style, so raising body text to text-base puts it out of balance with the components.',
   },
   {
-    ja: '強調は太さ 1 段(font-medium)で付けます。font-bold は使いません。',
-    en: 'Emphasize with one step of weight, font-medium. Do not use font-bold.',
+    ja: '強調は太さ 1 段(font-medium)で付けます。font-bold は使いません。LINE Seed JP には中間の太さが無いので、font-medium の日本語は太い 700 で、英数字は 500 で出ます。',
+    en: 'Emphasize with one step of weight, font-medium. Do not use font-bold. LINE Seed JP has no medium weight, so under font-medium Japanese text renders at 700 and Latin text at 500.',
   },
   {
     ja: '見出しは h1 から順に、飛ばさずに使います。見た目の大きさで見出しの段を選びません。',
@@ -92,8 +92,8 @@ function TypographyPage() {
     <DocPage
       title={{ ja: '字', en: 'Typography' }}
       lead={{
-        ja: 'フォントは Inter です。next/font で読み込み、font-sans と font-heading の両方に当てています。日本語の字には Inter の字形が無いので、いまは見ている端末の日本語フォントで出ます。',
-        en: 'The typeface is Inter, loaded with next/font and applied to both font-sans and font-heading. Inter has no Japanese glyphs, so Japanese text currently falls back to the device font.',
+        ja: '英数字は Inter、日本語は LINE Seed JP です。next/font で読み込み、font-sans と font-heading の両方に当てています。どの端末でも同じ字で出ます。',
+        en: 'Latin text is set in Inter and Japanese in LINE Seed JP, loaded with next/font and applied to both font-sans and font-heading. Every device shows the same typefaces.',
       }}
     >
       <DocSection title={{ ja: '決まり', en: 'Rules' }}>

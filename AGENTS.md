@@ -13,7 +13,8 @@ repository function + columns — not by re-deriving infrastructure.
 - **Framework**: Next.js 16 (App Router, RSC), React 19, TypeScript (strict).
 - **Styling**: Tailwind CSS v4 (CSS-first `@theme`), shadcn/ui (`base-rhea` style:
   Base UI primitives with the Rhea look, `neutral` base color, CSS variables,
-  Inter via `next/font`).
+  Inter for Latin and LINE Seed JP for Japanese via `next/font`, defined in
+  `lib/fonts.ts`).
 - **Theme**: custom light/dark/system (cookie + proxy header + no-flash
   inline script). No `next-themes`.
 - **Components**: shadcn/ui set, built on Base UI (`@base-ui/react`) + lucide
