@@ -1,6 +1,7 @@
 import type { Preview } from '@storybook/nextjs'
 import { useEffect } from 'react'
 import { fontVariables } from '../lib/fonts'
+import { COLOR_THEME } from '../lib/theme'
 import '../app/globals.css'
 import {
   ThemeProvider,
@@ -16,6 +17,7 @@ function WithTheme({
   children: React.ReactNode
 }) {
   useEffect(() => {
+    document.documentElement.dataset.colorTheme = COLOR_THEME
     document.documentElement.classList.toggle('dark', theme === 'dark')
     document.documentElement.classList.add(...fontVariables.split(' '))
   }, [theme])

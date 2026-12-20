@@ -84,6 +84,8 @@ the server; a no-flash inline script handles the `system` case before paint. Dro
 
 Tokens are standard shadcn `neutral` plus `success` / `warning` / `info` and
 `table-header`, exposed as Tailwind utilities (`bg-success`, `text-warning`, …).
+The main color is one of shadcn's themes, chosen by `COLOR_THEME` in
+`lib/theme.ts` (default `blue`); the values are in `app/color-themes.css`.
 
 ## Foundations
 

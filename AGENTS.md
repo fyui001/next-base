@@ -17,7 +17,8 @@ repository function + columns — not by re-deriving infrastructure.
   `lib/fonts.ts`).
 - **Theme**: custom light/dark/system (the root layout reads the cookie named
   in `lib/theme.ts`, plus a no-flash inline script for `system`). No
-  `next-themes`.
+  `next-themes`. The main color is one constant, `COLOR_THEME` in the same
+  file.
 - **Components**: shadcn/ui set, built on Base UI (`@base-ui/react`) + lucide
   icons. No Radix.
 - **Table**: `@tanstack/react-table` v9 via a generic `DataTable`.
@@ -149,8 +150,14 @@ rules for each. Follow them when writing screens:
 - `--font-weight-medium` is 501, not 500: LINE Seed JP has no 500 face and a
   weight above 500 falls to the next heavier one, so Japanese text gets the 700
   face while Inter, a variable font, stays visually at 500.
-- Color values are defined only in `app/globals.css`. Screen code uses the
-  token names (`bg-primary`, `text-muted-foreground`), never a raw value.
+- Color values are defined only in `app/globals.css` and
+  `app/color-themes.css`. Screen code uses the token names (`bg-primary`,
+  `text-muted-foreground`), never a raw value.
+- The main color (`primary`, `secondary`, `sidebar-primary` and their text
+  colors) is chosen by `COLOR_THEME` in `lib/theme.ts` (default `blue`); the
+  root layout puts it on `<html data-color-theme>`. `app/color-themes.css`
+  holds shadcn's theme values as shadcn generates them for `base-rhea` on
+  `neutral`; the chart colors are not taken from the theme.
 - Sizes, spacing, radii and durations come from the scales on those pages; no
   arbitrary values such as `text-[13px]` or `p-[13px]`.
 - The pages are stories in `stories/foundations/`, written with the helpers in
