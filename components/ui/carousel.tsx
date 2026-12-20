@@ -185,6 +185,135 @@ function Carousel({
     onSlideChange?.(slide)
   })
 
+  const scrollToPage = React.useCallback(
+    (target: number) => {
+      const viewport = viewportRef.current
+      const position = layout.positions[target]
+      if (!viewport || position === undefined) return
+      setPage(target)
+      const scroll = horizontal ? viewport.scrollLeft : viewport.scrollTop
+      if (Math.abs(position - scroll) < 1) return
+      pendingRef.current = target
+      viewport.scrollTo(horizontal ? { left: position } : { top: position })
+    },
+    [layout.positions, horizontal],
+  )
+
+  const goToPage = React.useEffectEvent((target: number) => {
+    scrollToPage(target)
+  })
+
+  const pageOfSlide = React.useEffectEvent((slide: number) => {
+    let found = 0
+    layout.pages.forEach((first, index) => {
+      if (first <= slide) found = index
+    })
+    return found
+  })
+
+  const pageAfterDrag = React.useEffectEvent((from: number, moved: number) => {
+    const viewport = viewportRef.current
+    if (!viewport) return from
+    const size = horizontal ? viewport.clientWidth : viewport.clientHeight
+    const nearest = nearestPage(layout.positions, readScroll(viewport))
+    if (nearest !== from || Math.abs(moved) < size * 0.15) return nearest
+    const step = moved < 0 ? 1 : -1
+    return Math.min(layout.positions.length - 1, Math.max(0, from + step))
+  })
+
+  React.useEffect(() => {
+    const viewport = viewportRef.current
+    if (!viewport) return
+
+    const vertical = orientation === 'vertical'
+    let drag: {
+      id: number
+      start: number
+      scroll: number
+      from: number
+      moved: number
+    } | null = null
+    let suppressClick = false
+
+    const pointAt = (event: PointerEvent) =>
+      vertical ? event.clientY : event.clientX
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return
+      const scroll = vertical ? viewport.scrollTop : viewport.scrollLeft
+      drag = {
+        id: event.pointerId,
+        start: pointAt(event),
+        scroll,
+        from: nearestPage(layout.positions, scroll),
+        moved: 0,
+      }
+    }
+
+    const handlePointerMove = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.id) return
+      drag.moved = pointAt(event) - drag.start
+      if (!viewport.hasAttribute('data-dragging')) {
+        if (Math.abs(drag.moved) < 5) return
+        viewport.setAttribute('data-dragging', '')
+        try {
+          viewport.setPointerCapture(event.pointerId)
+        } catch {}
+      }
+      event.preventDefault()
+      const next = drag.scroll - drag.moved
+      if (vertical) viewport.scrollTop = next
+      else viewport.scrollLeft = next
+    }
+
+    const handlePointerUp = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.id) return
+      const ended = drag
+      drag = null
+      if (!viewport.hasAttribute('data-dragging')) return
+      suppressClick = true
+      const target = pageAfterDrag(ended.from, ended.moved)
+      viewport.removeAttribute('data-dragging')
+      goToPage(target)
+    }
+
+    const handleClick = (event: MouseEvent) => {
+      if (suppressClick) {
+        suppressClick = false
+        event.preventDefault()
+        event.stopPropagation()
+        return
+      }
+      const slide = (event.target as HTMLElement).closest<HTMLElement>(
+        '[data-slot=carousel-slide]',
+      )
+      if (!slide || slide.parentElement !== viewport) return
+      const box = slide.getBoundingClientRect()
+      const frame = viewport.getBoundingClientRect()
+      const visible = vertical
+        ? box.top >= frame.top - 1 && box.bottom <= frame.bottom + 1
+        : box.left >= frame.left - 1 && box.right <= frame.right + 1
+      if (visible) return
+      event.preventDefault()
+      const index = Array.from(viewport.children).indexOf(slide)
+      goToPage(pageOfSlide(index))
+    }
+
+    viewport.addEventListener('pointerdown', handlePointerDown)
+    viewport.addEventListener('pointermove', handlePointerMove)
+    viewport.addEventListener('pointerup', handlePointerUp)
+    viewport.addEventListener('pointercancel', handlePointerUp)
+    viewport.addEventListener('click', handleClick, true)
+
+    return () => {
+      viewport.removeEventListener('pointerdown', handlePointerDown)
+      viewport.removeEventListener('pointermove', handlePointerMove)
+      viewport.removeEventListener('pointerup', handlePointerUp)
+      viewport.removeEventListener('pointercancel', handlePointerUp)
+      viewport.removeEventListener('click', handleClick, true)
+    }
+  }, [orientation, layout.positions])
+
   React.useEffect(() => {
     const viewport = viewportRef.current
     if (!viewport) return
@@ -234,20 +363,6 @@ function Carousel({
       viewport.removeEventListener('scrollend', handleScrollEnd)
     }
   }, [orientation, align])
-
-  const scrollToPage = React.useCallback(
-    (target: number) => {
-      const viewport = viewportRef.current
-      const position = layout.positions[target]
-      if (!viewport || position === undefined) return
-      setPage(target)
-      const scroll = horizontal ? viewport.scrollLeft : viewport.scrollTop
-      if (Math.abs(position - scroll) < 1) return
-      pendingRef.current = target
-      viewport.scrollTo(horizontal ? { left: position } : { top: position })
-    },
-    [layout.positions, horizontal],
-  )
 
   const pageCount = layout.positions.length
   const canScrollPrevious = pageCount > 1 && (loop || page > 0)
@@ -352,7 +467,7 @@ function CarouselContent({
       aria-label={labels.slides}
       tabIndex={0}
       className={cn(
-        'relative col-start-1 row-start-1 flex min-w-0 snap-mandatory gap-(--carousel-gap) rounded-2xl [--carousel-gap:--spacing(4)] no-scrollbar outline-none touch-manipulation group-data-horizontal/carousel:snap-x group-data-horizontal/carousel:overflow-x-auto group-data-horizontal/carousel:overscroll-x-contain group-data-vertical/carousel:snap-y group-data-vertical/carousel:flex-col group-data-vertical/carousel:overflow-y-auto group-data-vertical/carousel:overscroll-y-contain focus-visible:ring-3 focus-visible:ring-ring/30 motion-safe:scroll-smooth',
+        'relative col-start-1 row-start-1 flex min-w-0 snap-mandatory gap-(--carousel-gap) rounded-2xl [--carousel-gap:--spacing(4)] no-scrollbar outline-none touch-manipulation group-data-horizontal/carousel:snap-x group-data-horizontal/carousel:overflow-x-auto group-data-horizontal/carousel:overscroll-x-contain group-data-vertical/carousel:snap-y group-data-vertical/carousel:flex-col group-data-vertical/carousel:overflow-y-auto group-data-vertical/carousel:overscroll-y-contain focus-visible:ring-3 focus-visible:ring-ring/30 motion-safe:scroll-smooth pointer-fine:cursor-grab data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:scroll-auto data-dragging:select-none',
         className,
       )}
       {...props}

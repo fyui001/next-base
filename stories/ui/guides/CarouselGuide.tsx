@@ -57,8 +57,8 @@ const PARTS: { name: string; use: Text }[] = [
   {
     name: 'CarouselContent',
     use: {
-      ja: '横に流れる枠。指でもホイールでも矢印キーでも送れます',
-      en: 'The frame that scrolls. It moves by touch, wheel and arrow keys',
+      ja: '横に流れる枠。指でなぞる、マウスでつまんで動かす、ホイール、矢印キーのどれでも送れます。はみ出している隣のスライドを押すと、そこへ送ります',
+      en: 'The frame that scrolls. It moves by swiping, by dragging with the mouse, by the wheel and by the arrow keys. Pressing a slide that is partly out of view brings it in',
     },
   },
   {

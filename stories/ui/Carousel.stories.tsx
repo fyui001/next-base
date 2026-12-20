@@ -287,3 +287,56 @@ export const JapaneseLabels: Story = {
     )
   },
 }
+
+export const MouseDrag: Story = {
+  ...Default,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const slides = canvas.getByRole('group', { name: 'Slides' })
+    const status = canvas.getByRole('status')
+    await waitFor(() =>
+      expect(canvas.getByRole('button', { name: 'Next slide' })).toBeEnabled(),
+    )
+    const box = slides.getBoundingClientRect()
+    const y = box.top + box.height / 2
+    const startX = box.left + box.width * 0.7
+
+    await userEvent.pointer([
+      {
+        keys: '[MouseLeft>]',
+        target: slides,
+        coords: { clientX: startX, clientY: y },
+      },
+      { target: slides, coords: { clientX: startX - 40, clientY: y } },
+      { target: slides, coords: { clientX: startX - 120, clientY: y } },
+      {
+        keys: '[/MouseLeft]',
+        target: slides,
+        coords: { clientX: startX - 120, clientY: y },
+      },
+    ])
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 2 of 5'),
+      settled,
+    )
+    await expect(String(getSelection())).toBe('')
+  },
+}
+
+export const PressAPeekingSlide: Story = {
+  ...Peek,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const status = canvas.getByRole('status')
+    await waitFor(() =>
+      expect(canvas.getByRole('button', { name: 'Next slide' })).toBeEnabled(),
+    )
+    await userEvent.click(canvas.getByRole('group', { name: '2 of 5' }))
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 2 of 5'),
+      settled,
+    )
+    await userEvent.click(canvas.getByRole('group', { name: '2 of 5' }))
+    await expect(status).toHaveTextContent('Slide 2 of 5')
+  },
+}
