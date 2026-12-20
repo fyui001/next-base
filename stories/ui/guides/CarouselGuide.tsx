@@ -88,8 +88,8 @@ const OPTIONS: { name: string; use: Text }[] = [
   {
     name: 'loop',
     use: {
-      ja: '最後の次は最初へ、最初の前は最後へ巻き戻ります。付けないと、端でボタンが押せなくなります',
-      en: 'Next on the last slide rewinds to the first, and back on the first goes to the last. Without it the buttons turn off at the ends',
+      ja: '端が無くなり、同じ向きに送り続けると最初に戻ってきます。ボタンでもドラッグでも指でも同じです。付けないと、端でボタンが押せなくなります',
+      en: 'There are no ends: moving on in the same direction comes back round to the first slide, with the buttons, a drag or a swipe alike. Without it the buttons turn off at the ends',
     },
   },
   {
@@ -204,6 +204,33 @@ const ITEMS: Text[] = [
   { ja: '教育機関', en: 'Education' },
 ]
 
+const DECK: { kicker: Text; title: Text; body: Text }[] = [
+  {
+    kicker: { ja: '四半期の振り返り', en: 'Quarterly review' },
+    title: { ja: '2026 年 第 3 四半期の結果', en: 'Q3 2026 results' },
+    body: {
+      ja: '製品、伸び、次の四半期の計画',
+      en: 'Product, growth and the plan for next quarter',
+    },
+  },
+  {
+    kicker: { ja: '売上', en: 'Revenue' },
+    title: { ja: '前の四半期から 18% 増', en: '+18% from last quarter' },
+    body: {
+      ja: '新しい料金のプランが伸びを支えました',
+      en: 'The new pricing plans carried the growth',
+    },
+  },
+  {
+    kicker: { ja: '次の四半期', en: 'Next quarter' },
+    title: { ja: '第 4 四半期の計画', en: 'Plan for Q4' },
+    body: {
+      ja: '請求の作り直し、採用の遅れの解消、返答までの時間を半分に',
+      en: 'Ship the new billing, close the hiring gap, cut response time in half',
+    },
+  },
+]
+
 function Sample({
   name,
   count = ITEMS.length,
@@ -223,14 +250,14 @@ function Sample({
       <CarouselPrevious />
       <CarouselNext />
       <CarouselContent
-        className={props.orientation === 'vertical' ? 'h-32' : undefined}
+        className={props.orientation === 'vertical' ? 'h-40' : undefined}
       >
         {ITEMS.slice(0, count).map((item) => (
           <CarouselSlide
             key={item.en}
             className={props.align === 'center' ? 'basis-4/5' : undefined}
           >
-            <div className="flex h-32 items-center justify-center rounded-2xl bg-muted text-base font-medium">
+            <div className="flex h-40 items-center justify-center rounded-2xl bg-muted text-base font-medium">
               {t(item)}
             </div>
           </CarouselSlide>
@@ -280,6 +307,41 @@ export function CarouselGuide() {
       </DocSection>
 
       <DocSection title={{ ja: '種類', en: 'Kinds' }}>
+        <figure className="flex min-w-0 flex-col gap-2">
+          <Carousel
+            aria-label={t({ ja: '資料', en: 'Slide deck' })}
+            labels={t({ ja: 'ja', en: 'en' }) === 'ja' ? JA_LABELS : undefined}
+          >
+            <CarouselPrevious size="icon-lg" />
+            <CarouselNext size="icon-lg" />
+            <CarouselContent>
+              {DECK.map((slide) => (
+                <CarouselSlide key={slide.title.en}>
+                  <article className="flex min-h-64 flex-col justify-between gap-6 rounded-2xl border bg-card px-14 py-8 text-card-foreground sm:aspect-video sm:min-h-0 sm:p-16">
+                    <div className="flex flex-col gap-2">
+                      <p className="text-sm font-medium text-muted-foreground">
+                        {t(slide.kicker)}
+                      </p>
+                      <h3 className="font-heading text-2xl font-medium sm:text-4xl">
+                        {t(slide.title)}
+                      </h3>
+                    </div>
+                    <p className="text-base text-muted-foreground sm:text-lg">
+                      {t(slide.body)}
+                    </p>
+                  </article>
+                </CarouselSlide>
+              ))}
+            </CarouselContent>
+            <CarouselMarkers />
+          </Carousel>
+          <figcaption className="text-sm text-muted-foreground">
+            {t({
+              ja: '資料のように 1 枚を大きく見せる形。中身に aspect-video を付けて 16:9 にしています',
+              en: 'One large slide at a time, like a slide deck. The content has aspect-video for 16:9',
+            })}
+          </figcaption>
+        </figure>
         <div className="grid gap-8 sm:grid-cols-2">
           <figure className="flex min-w-0 flex-col gap-2">
             <Sample name={{ ja: '1 枚ずつ', en: 'One at a time' }} />
@@ -371,7 +433,7 @@ export function CarouselGuide() {
                 <CarouselContent>
                   {ITEMS.slice(0, 3).map((item) => (
                     <CarouselSlide key={item.en}>
-                      <div className="flex h-32 items-center justify-center rounded-2xl bg-muted text-base font-medium">
+                      <div className="flex h-40 items-center justify-center rounded-2xl bg-muted text-base font-medium">
                         {t(item)}
                       </div>
                     </CarouselSlide>

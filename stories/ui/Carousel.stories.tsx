@@ -13,7 +13,7 @@ import { CarouselGuide } from './guides/CarouselGuide'
 const meta = {
   title: 'UI/Carousel',
   component: Carousel,
-  parameters: { layout: 'centered' },
+  parameters: { layout: 'padded' },
 } satisfies Meta<typeof Carousel>
 
 export default meta
@@ -28,7 +28,7 @@ const PLANS = ['Starter', 'Team', 'Business', 'Enterprise', 'Education']
 
 function Panel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-40 items-center justify-center rounded-2xl bg-muted text-lg font-medium">
+    <div className="flex h-56 items-center justify-center rounded-2xl bg-muted text-lg font-medium">
       {children}
     </div>
   )
@@ -38,7 +38,7 @@ const settled = { timeout: 4000 }
 
 export const Default: Story = {
   render: () => (
-    <Carousel aria-label="Plans" className="w-80">
+    <Carousel aria-label="Plans" className="mx-auto w-full max-w-2xl">
       <CarouselPrevious />
       <CarouselNext />
       <CarouselContent>
@@ -116,7 +116,7 @@ export const FocusMovesWhenAButtonTurnsOff: Story = {
 
 export const Loop: Story = {
   render: () => (
-    <Carousel aria-label="Plans" loop className="w-80">
+    <Carousel aria-label="Plans" loop className="mx-auto w-full max-w-2xl">
       <CarouselPrevious />
       <CarouselNext />
       <CarouselContent>
@@ -132,17 +132,83 @@ export const Loop: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const previous = canvas.getByRole('button', { name: 'Previous slide' })
+    const next = canvas.getByRole('button', { name: 'Next slide' })
     const status = canvas.getByRole('status')
+    const slides = canvas.getByRole('group', { name: 'Slides' })
+    const left = (name: string) =>
+      canvas.getByRole('group', { name }).getBoundingClientRect().left
     await waitFor(() => expect(previous).toBeEnabled())
+    await expect(left('5 of 5')).toBeLessThan(left('1 of 5'))
 
     await userEvent.click(previous)
     await waitFor(
       () => expect(status).toHaveTextContent('Slide 5 of 5'),
       settled,
     )
-    await userEvent.click(canvas.getByRole('button', { name: 'Next slide' }))
+    await expect(left('1 of 5')).toBeGreaterThan(left('5 of 5'))
+
+    for (const expected of [1, 2, 3, 4, 5, 1]) {
+      const before = slides.scrollLeft
+      await userEvent.click(next)
+      await waitFor(
+        () => expect(status).toHaveTextContent(`Slide ${expected} of 5`),
+        settled,
+      )
+      await expect(
+        canvas
+          .getByRole('group', { name: `${expected} of 5` })
+          .getBoundingClientRect().left,
+      ).toBeGreaterThanOrEqual(slides.getBoundingClientRect().left - 1)
+      await expect(before).toBeGreaterThan(-1)
+    }
+  },
+}
+
+export const LoopByDragging: Story = {
+  ...Loop,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const slides = canvas.getByRole('group', { name: 'Slides' })
+    const status = canvas.getByRole('status')
+    await waitFor(() =>
+      expect(
+        canvas.getByRole('button', { name: 'Previous slide' }),
+      ).toBeEnabled(),
+    )
+    const box = slides.getBoundingClientRect()
+    const y = box.top + box.height / 2
+    const drag = async (from: number, to: number) => {
+      await userEvent.pointer([
+        {
+          keys: '[MouseLeft>]',
+          target: slides,
+          coords: { clientX: from, clientY: y },
+        },
+        { target: slides, coords: { clientX: (from + to) / 2, clientY: y } },
+        { target: slides, coords: { clientX: to, clientY: y } },
+        {
+          keys: '[/MouseLeft]',
+          target: slides,
+          coords: { clientX: to, clientY: y },
+        },
+      ])
+    }
+    const near = box.left + box.width * 0.2
+    const far = box.left + box.width * 0.8
+
+    await drag(near, far)
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 5 of 5'),
+      settled,
+    )
+    await drag(far, near)
     await waitFor(
       () => expect(status).toHaveTextContent('Slide 1 of 5'),
+      settled,
+    )
+    await drag(far, near)
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 2 of 5'),
       settled,
     )
   },
@@ -150,7 +216,11 @@ export const Loop: Story = {
 
 export const SeveralPerView: Story = {
   render: () => (
-    <Carousel aria-label="Plans" perView={3} className="w-xl">
+    <Carousel
+      aria-label="Plans"
+      perView={3}
+      className="mx-auto w-full max-w-4xl"
+    >
       <CarouselPrevious />
       <CarouselNext />
       <CarouselContent>
@@ -184,7 +254,11 @@ export const SeveralPerView: Story = {
 
 export const Peek: Story = {
   render: () => (
-    <Carousel aria-label="Plans" align="center" className="w-96">
+    <Carousel
+      aria-label="Plans"
+      align="center"
+      className="mx-auto w-full max-w-2xl"
+    >
       <CarouselPrevious />
       <CarouselNext />
       <CarouselContent>
@@ -201,10 +275,14 @@ export const Peek: Story = {
 
 export const Vertical: Story = {
   render: () => (
-    <Carousel aria-label="Plans" orientation="vertical" className="w-64">
+    <Carousel
+      aria-label="Plans"
+      orientation="vertical"
+      className="mx-auto w-full max-w-md"
+    >
       <CarouselPrevious />
       <CarouselNext />
-      <CarouselContent className="h-40">
+      <CarouselContent className="h-56">
         {PLANS.map((plan) => (
           <CarouselSlide key={plan}>
             <Panel>{plan}</Panel>
@@ -252,7 +330,7 @@ export const JapaneseLabels: Story = {
   render: () => (
     <Carousel
       aria-label="料金プラン"
-      className="w-80"
+      className="mx-auto w-full max-w-2xl"
       labels={{
         previous: '前へ',
         next: '次へ',
@@ -307,12 +385,12 @@ export const MouseDrag: Story = {
         target: slides,
         coords: { clientX: startX, clientY: y },
       },
-      { target: slides, coords: { clientX: startX - 40, clientY: y } },
-      { target: slides, coords: { clientX: startX - 120, clientY: y } },
+      { target: slides, coords: { clientX: startX - 80, clientY: y } },
+      { target: slides, coords: { clientX: startX - 240, clientY: y } },
       {
         keys: '[/MouseLeft]',
         target: slides,
-        coords: { clientX: startX - 120, clientY: y },
+        coords: { clientX: startX - 240, clientY: y },
       },
     ])
     await waitFor(
@@ -338,5 +416,108 @@ export const PressAPeekingSlide: Story = {
     )
     await userEvent.click(canvas.getByRole('group', { name: '2 of 5' }))
     await expect(status).toHaveTextContent('Slide 2 of 5')
+  },
+}
+
+const DECK = [
+  {
+    kicker: 'Quarterly review',
+    title: 'Q3 2026 results',
+    body: 'Product, growth and the plan for next quarter',
+  },
+  {
+    kicker: 'Agenda',
+    title: 'What we cover today',
+    points: ['Where revenue came from', 'What slowed us down', 'Next quarter'],
+  },
+  {
+    kicker: 'Revenue',
+    title: '+18% from last quarter',
+    bars: [40, 55, 62, 74, 88],
+  },
+  {
+    kicker: 'Risks',
+    title: 'What slowed us down',
+    points: ['Hiring took longer', 'Two launches moved', 'Support load grew'],
+  },
+  {
+    kicker: 'Next',
+    title: 'Plan for Q4',
+    body: 'Ship the new billing, close the hiring gap, cut response time in half',
+  },
+]
+
+function DeckSlide({ slide }: { slide: (typeof DECK)[number] }) {
+  return (
+    <article className="flex min-h-72 flex-col justify-between gap-6 rounded-2xl border bg-card px-14 py-8 text-card-foreground sm:aspect-video sm:min-h-0 sm:p-16">
+      <div className="flex flex-col gap-3">
+        <p className="text-sm font-medium text-muted-foreground sm:text-base">
+          {slide.kicker}
+        </p>
+        <h2 className="font-heading text-2xl font-medium sm:text-5xl">
+          {slide.title}
+        </h2>
+      </div>
+      {'body' in slide && slide.body ? (
+        <p className="text-base text-muted-foreground sm:text-xl">
+          {slide.body}
+        </p>
+      ) : null}
+      {'points' in slide && slide.points ? (
+        <ul className="flex flex-col gap-2 text-base sm:gap-4 sm:text-2xl">
+          {slide.points.map((point) => (
+            <li key={point} className="flex items-center gap-3">
+              <span className="size-2 shrink-0 rounded-full bg-primary" />
+              {point}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {'bars' in slide && slide.bars ? (
+        <div className="flex h-1/2 items-end gap-3 sm:gap-6">
+          {slide.bars.map((value, index) => (
+            <div
+              key={index}
+              style={{ height: `${value}%` }}
+              className="flex-1 rounded-t-lg bg-primary"
+            />
+          ))}
+        </div>
+      ) : null}
+    </article>
+  )
+}
+
+export const Presentation: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div className="p-4 sm:p-8">
+      <Carousel
+        aria-label="Q3 2026 results"
+        className="mx-auto w-full max-w-6xl"
+      >
+        <CarouselPrevious size="icon-lg" />
+        <CarouselNext size="icon-lg" />
+        <CarouselContent>
+          {DECK.map((slide) => (
+            <CarouselSlide key={slide.title}>
+              <DeckSlide slide={slide} />
+            </CarouselSlide>
+          ))}
+        </CarouselContent>
+        <CarouselMarkers />
+      </Carousel>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const next = canvas.getByRole('button', { name: 'Next slide' })
+    await waitFor(() => expect(next).toBeEnabled())
+    await userEvent.click(next)
+    await waitFor(
+      () =>
+        expect(canvas.getByRole('status')).toHaveTextContent('Slide 2 of 5'),
+      settled,
+    )
   },
 }
