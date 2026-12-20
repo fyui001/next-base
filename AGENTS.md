@@ -92,6 +92,23 @@ without touching repository signatures or UI.
   `data-invalid` on `Field` and `aria-invalid` on the control. See
   `components/forms/ExampleForm.tsx`.
 
+**Components the repository writes itself** live in `components/ui` next to
+the shadcn ones and are not overwritten by `shadcn add`: `slider.tsx` (look on
+top of Base UI's Slider) and `carousel.tsx` (native scrolling with CSS scroll
+snap, no library). A component of this kind is done when it has:
+
+- stories for every kind and state, in light and dark;
+- a `play` test that operates it with the keyboard;
+- a `Guidelines` story (`stories/ui/guides/<Name>Guide.tsx`) in the shape of
+  the other guideline pages, in Japanese and English;
+- no layout break at a phone width;
+- only tokens from the Foundations pages for color, size and motion, with
+  motion behind `motion-safe:`.
+
+Words a component speaks or shows by default are English; it takes them as
+props (`labels` on `Carousel`, `thumbLabels` on `SliderControl`, `closeLabel`
+on `DialogContent`) so that a screen can pass its own language.
+
 **Foundations** (color roles, type, spacing, radius and elevation, motion,
 icons, breakpoints) are documented under `Foundations/*` in Storybook, with the
 rules for each. Follow them when writing screens:
@@ -151,9 +168,9 @@ The design-system work continues in this order:
 4. Move the primitives to Base UI and the Rhea style (done).
 5. Foundations — color roles, type, spacing, radius, elevation, motion, icons,
    breakpoints — defined as tokens and documented in Storybook (done).
-6. Usage guidelines for every component, in Japanese and English.
+6. Usage guidelines for every component, in Japanese and English (done).
 7. Components the repository builds itself on Base UI primitives, starting with
-   a slider and a carousel.
+   a slider and a carousel (those two are done).
 8. Screen patterns (list, form, empty/loading/error) and wording rules.
 9. Enforcement in CI — a11y as errors, visual comparison, token lint.
 10. Distribution — a public Storybook, a shadcn registry, agent-facing docs.

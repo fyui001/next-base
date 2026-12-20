@@ -95,6 +95,21 @@ with the language button in the Storybook toolbar.
 
 Color values live in one place, `app/globals.css`. Screens use the token names.
 
+## Component guidelines
+
+Every component under `UI/*` in Storybook opens with a `Guidelines` page: when
+to use it, its kinds and states, do and don't examples, wording, accessibility
+and code. Like the Foundations pages, they are written in Japanese and English.
+
+Two components are written in this repository instead of coming from shadcn/ui:
+
+- `Slider` (`components/ui/slider.tsx`): one value or a range, with a label, a
+  formatted value, tick marks and a vertical layout. Behavior comes from Base
+  UI's Slider.
+- `Carousel` (`components/ui/carousel.tsx`): previous/next buttons, position
+  dots, several slides per view, looping and a vertical layout. It is built on
+  native scrolling with CSS scroll snap and uses no carousel library.
+
 ## Adding a component
 
 ```bash
