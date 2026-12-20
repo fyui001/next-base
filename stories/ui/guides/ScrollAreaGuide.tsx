@@ -139,8 +139,8 @@ export function ScrollAreaGuide() {
       </DocSection>
 
       <DocSection title={{ ja: '種類', en: 'Kinds' }}>
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-2">
             <p className="text-sm font-medium">
               {t({ ja: '縦', en: 'Vertical' })}
             </p>
@@ -152,7 +152,7 @@ export function ScrollAreaGuide() {
               <Lines count={20} label={notice} />
             </ScrollArea>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex min-w-0 flex-col gap-2">
             <p className="text-sm font-medium">
               {t({ ja: '横', en: 'Horizontal' })}
             </p>
