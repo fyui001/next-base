@@ -45,7 +45,6 @@ export const Default: Story = {
       </DialogContent>
     </Dialog>
   ),
-  // The dialog content is portaled to document.body, so query there.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }))

@@ -2,11 +2,6 @@ import type { Meta, StoryObj } from '@storybook/nextjs'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { ThemeToggle } from '@/components/theme/ThemeToggle'
 
-/**
- * The story is wrapped in the app ThemeProvider by the global preview
- * decorator, so the toggle is fully interactive here. Use the Storybook
- * toolbar "Theme" control to preview light vs. dark.
- */
 const meta = {
   title: 'Theme/ThemeToggle',
   component: ThemeToggle,

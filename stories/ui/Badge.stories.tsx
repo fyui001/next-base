@@ -36,10 +36,6 @@ export const Variants: Story = {
   ),
 }
 
-/**
- * Demonstrates the extended status tokens (success / warning / info) available
- * as Tailwind utilities, applied via className without a dedicated variant.
- */
 export const StatusColors: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-2">

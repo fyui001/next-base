@@ -44,7 +44,6 @@ export const Default: Story = {
       </SheetContent>
     </Sheet>
   ),
-  // The sheet content (a Dialog primitive) is portaled to document.body.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }))

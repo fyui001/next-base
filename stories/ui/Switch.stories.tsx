@@ -25,7 +25,6 @@ export const WithLabel: Story = {
       <Label htmlFor="airplane">Airplane mode</Label>
     </div>
   ),
-  // Verifies the switch role, label association, and toggle interaction.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const toggle = canvas.getByRole('switch', { name: 'Airplane mode' })

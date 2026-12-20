@@ -1,5 +1,11 @@
-import { useState } from 'react'
-import { FileText, Search, Settings, Users } from 'lucide-react'
+import { Fragment, useState } from 'react'
+import {
+  FileText,
+  Search,
+  Settings,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Command,
@@ -11,6 +17,8 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
+  type CommandEntry,
+  type CommandSection,
 } from '@/components/ui/command'
 import {
   Code,
@@ -48,8 +56,8 @@ const PARTS: { name: string; use: Text }[] = [
   {
     name: 'Command',
     use: {
-      ja: '全体の入れ物。label に、読み上げ用の名前を渡します',
-      en: 'The container. Pass a name for screen readers in label',
+      ja: '全体の入れ物。items に項目を渡します。まとまりに分けるときは { heading, items } の配列にします。項目は value・label を持ち、keywords に絞り込みで当てたい別の言葉を足せます',
+      en: 'The container. Pass the entries in items, or an array of { heading, items } to group them. Each entry has value and label, and keywords adds other words the filter should match',
     },
   },
   {
@@ -62,8 +70,8 @@ const PARTS: { name: string; use: Text }[] = [
   {
     name: 'CommandInput',
     use: {
-      ja: '絞り込みの入力欄。打った字に合う項目だけが残ります',
-      en: 'The filter input. Only the items that match the typed text remain',
+      ja: '絞り込みの入力欄。打った字に合う項目だけが残ります。aria-label に読み上げ用の名前を渡します',
+      en: 'The filter input. Only the items that match the typed text remain. Give it a name for screen readers in aria-label',
     },
   },
   {
@@ -76,15 +84,15 @@ const PARTS: { name: string; use: Text }[] = [
   {
     name: 'CommandGroup',
     use: {
-      ja: '項目のまとまり。heading に名前を渡します',
-      en: 'A group of items. Pass its name in heading',
+      ja: '項目のまとまり。CommandList の中で、items の 1 つを section に渡し、項目を描く関数を子に置きます',
+      en: 'A group of items. Inside CommandList, pass one of the sections as section, with a function that draws each entry as its child',
     },
   },
   {
     name: 'CommandItem',
     use: {
-      ja: '選べる項目。onSelect に選んだときの処理を渡します。keywords に、絞り込みで当てたい別の言葉を渡せます',
-      en: 'A selectable item. onSelect runs when it is chosen. keywords adds other words the filter should match',
+      ja: '選べる項目。value に項目を、onSelect に選んだときの処理を渡します。子を省くと label が出ます',
+      en: 'A selectable item. Pass the entry in value and what to do when it is chosen in onSelect. Without children it shows the label',
     },
   },
   {
@@ -117,16 +125,16 @@ const WORDING: Text[] = [
 
 const A11Y: Text[] = [
   {
-    ja: 'フォーカスは入力欄に置いたまま、上下の矢印キーで項目を移り、Enter で選びます。Home と End で先頭と末尾へ移ります。',
-    en: 'Focus stays in the input. The up and down arrow keys move between items and Enter chooses one. Home and End jump to the first and last.',
+    ja: 'フォーカスは入力欄に置いたまま、上下の矢印キーで項目を移り、Enter で選びます。初めから先頭の項目が選ばれた状態です。',
+    en: 'Focus stays in the input. The up and down arrow keys move between items and Enter chooses one. The first item is highlighted from the start.',
   },
   {
     ja: '読み上げには、入力欄が combobox、一覧が listbox、項目が option として伝わります。',
     en: 'The input is announced as a combobox, the list as a listbox and each item as an option.',
   },
   {
-    ja: 'Command には label を渡します。入力欄の読み上げ用の名前になります。',
-    en: 'Pass label to Command. It becomes the name of the input for screen readers.',
+    ja: 'CommandInput には aria-label を渡します。入力欄の読み上げ用の名前になります。',
+    en: 'Pass aria-label to CommandInput. It becomes the name of the input for screen readers.',
   },
   {
     ja: 'CommandDialog は Dialog と同じく、Esc か外側を押すと閉じます。右上の閉じるボタンは初めは付きません(showCloseButton で付けられます)。',
@@ -144,7 +152,18 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  type CommandSection,
 } from '@/components/ui/command'
+
+const sections: CommandSection[] = [
+  {
+    heading: 'Pages',
+    items: [
+      { value: 'users', label: 'Users', keywords: ['members'] },
+      { value: 'settings', label: 'Settings' },
+    ],
+  },
+]
 
 const [open, setOpen] = useState(false)
 
@@ -157,17 +176,32 @@ const [open, setOpen] = useState(false)
   title="Search"
   description="Search pages and actions"
 >
-  <Command label="Search">
-    <CommandInput placeholder="Search pages and actions" />
+  <Command items={sections}>
+    <CommandInput
+      aria-label="Search"
+      placeholder="Search pages and actions"
+    />
+    <CommandEmpty>No results found</CommandEmpty>
     <CommandList>
-      <CommandEmpty>No results found</CommandEmpty>
-      <CommandGroup heading="Pages">
-        <CommandItem onSelect={() => setOpen(false)}>Users</CommandItem>
-        <CommandItem onSelect={() => setOpen(false)}>Settings</CommandItem>
-      </CommandGroup>
+      {(section: CommandSection) => (
+        <CommandGroup key={section.heading} section={section}>
+          {(entry) => (
+            <CommandItem
+              key={entry.value}
+              value={entry}
+              onSelect={() => setOpen(false)}
+            />
+          )}
+        </CommandGroup>
+      )}
     </CommandList>
   </Command>
 </CommandDialog>`
+
+interface PaletteEntry extends CommandEntry {
+  icon?: LucideIcon
+  shortcut?: string
+}
 
 function PaletteExample() {
   const t = useT()
@@ -177,6 +211,42 @@ function PaletteExample() {
     ja: 'ページや操作を検索',
     en: 'Search pages and actions',
   })
+  const sections: CommandSection<PaletteEntry>[] = [
+    {
+      heading: t({ ja: 'ページ', en: 'Pages' }),
+      items: [
+        {
+          value: 'users',
+          label: t({ ja: 'ユーザー', en: 'Users' }),
+          keywords: ['users', 'members'],
+          icon: Users,
+        },
+        {
+          value: 'invoices',
+          label: t({ ja: '請求書', en: 'Invoices' }),
+          keywords: ['invoices'],
+          icon: FileText,
+        },
+        {
+          value: 'settings',
+          label: t({ ja: '設定', en: 'Settings' }),
+          keywords: ['settings'],
+          icon: Settings,
+        },
+      ],
+    },
+    {
+      heading: t({ ja: '操作', en: 'Actions' }),
+      items: [
+        {
+          value: 'add-user',
+          label: t({ ja: 'ユーザーを追加', en: 'Add user' }),
+          keywords: ['add user'],
+          shortcut: 'N',
+        },
+      ],
+    },
+  ]
   return (
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
@@ -189,37 +259,60 @@ function PaletteExample() {
         title={label}
         description={placeholder}
       >
-        <Command label={label}>
-          <CommandInput placeholder={placeholder} />
+        <Command items={sections}>
+          <CommandInput aria-label={label} placeholder={placeholder} />
+          <CommandEmpty>
+            {t({ ja: '見つかりませんでした', en: 'No results found' })}
+          </CommandEmpty>
           <CommandList>
-            <CommandEmpty>
-              {t({ ja: '見つかりませんでした', en: 'No results found' })}
-            </CommandEmpty>
-            <CommandGroup heading={t({ ja: 'ページ', en: 'Pages' })}>
-              <CommandItem onSelect={() => setOpen(false)}>
-                <Users />
-                {t({ ja: 'ユーザー', en: 'Users' })}
-              </CommandItem>
-              <CommandItem onSelect={() => setOpen(false)}>
-                <FileText />
-                {t({ ja: '請求書', en: 'Invoices' })}
-              </CommandItem>
-              <CommandItem onSelect={() => setOpen(false)}>
-                <Settings />
-                {t({ ja: '設定', en: 'Settings' })}
-              </CommandItem>
-            </CommandGroup>
-            <CommandSeparator />
-            <CommandGroup heading={t({ ja: '操作', en: 'Actions' })}>
-              <CommandItem onSelect={() => setOpen(false)}>
-                {t({ ja: 'ユーザーを追加', en: 'Add user' })}
-                <CommandShortcut>N</CommandShortcut>
-              </CommandItem>
-            </CommandGroup>
+            {(section: CommandSection<PaletteEntry>, index: number) => (
+              <Fragment key={section.heading}>
+                {index > 0 && <CommandSeparator />}
+                <CommandGroup section={section}>
+                  {(entry) => (
+                    <CommandItem
+                      key={entry.value}
+                      value={entry}
+                      onSelect={() => setOpen(false)}
+                    >
+                      {entry.icon && <entry.icon />}
+                      {entry.label}
+                      {entry.shortcut && (
+                        <CommandShortcut>{entry.shortcut}</CommandShortcut>
+                      )}
+                    </CommandItem>
+                  )}
+                </CommandGroup>
+              </Fragment>
+            )}
           </CommandList>
         </Command>
       </CommandDialog>
     </>
+  )
+}
+
+function ListExample({
+  label,
+  empty,
+  sections,
+}: {
+  label: string
+  empty: string
+  sections: CommandSection[]
+}) {
+  return (
+    <Command items={sections} className="h-auto w-64 border">
+      <CommandInput aria-label={label} placeholder={label} />
+      <CommandEmpty>{empty}</CommandEmpty>
+      <CommandList>
+        {(section: CommandSection) => (
+          <CommandGroup key={section.heading} section={section}>
+            {(entry) => <CommandItem key={entry.value} value={entry} />}
+          </CommandGroup>
+        )}
+      </CommandList>
+    </Command>
   )
 }
 
@@ -264,28 +357,29 @@ export function CommandGuide() {
               en: 'Name the groups and include the text for no matches.',
             }}
           >
-            <Command
+            <ListExample
               label={t({ ja: 'ページを検索', en: 'Search pages' })}
-              className="h-auto w-64 border"
-            >
-              <CommandInput
-                placeholder={t({ ja: 'ページを検索', en: 'Search pages' })}
-              />
-              <CommandList>
-                <CommandEmpty>
-                  {t({ ja: '見つかりませんでした', en: 'No results found' })}
-                </CommandEmpty>
-                <CommandGroup heading={t({ ja: 'ページ', en: 'Pages' })}>
-                  <CommandItem>
-                    {t({ ja: 'ユーザー', en: 'Users' })}
-                  </CommandItem>
-                  <CommandItem>
-                    {t({ ja: '請求書', en: 'Invoices' })}
-                  </CommandItem>
-                  <CommandItem>{t({ ja: '設定', en: 'Settings' })}</CommandItem>
-                </CommandGroup>
-              </CommandList>
-            </Command>
+              empty={t({ ja: '見つかりませんでした', en: 'No results found' })}
+              sections={[
+                {
+                  heading: t({ ja: 'ページ', en: 'Pages' }),
+                  items: [
+                    {
+                      value: 'users',
+                      label: t({ ja: 'ユーザー', en: 'Users' }),
+                    },
+                    {
+                      value: 'invoices',
+                      label: t({ ja: '請求書', en: 'Invoices' }),
+                    },
+                    {
+                      value: 'settings',
+                      label: t({ ja: '設定', en: 'Settings' }),
+                    },
+                  ],
+                },
+              ]}
+            />
           </Example>
           <Example
             kind="dont"
@@ -295,15 +389,20 @@ export function CommandGuide() {
             }}
           >
             <Command
-              label={t({ ja: '操作を検索', en: 'Search actions' })}
+              items={[
+                { value: 'edit', label: t({ ja: '編集', en: 'Edit' }) },
+                { value: 'delete', label: t({ ja: '削除', en: 'Delete' }) },
+              ]}
               className="h-auto w-64 border"
             >
               <CommandInput
+                aria-label={t({ ja: '操作を検索', en: 'Search actions' })}
                 placeholder={t({ ja: '操作を検索', en: 'Search actions' })}
               />
               <CommandList>
-                <CommandItem>{t({ ja: '編集', en: 'Edit' })}</CommandItem>
-                <CommandItem>{t({ ja: '削除', en: 'Delete' })}</CommandItem>
+                {(entry: CommandEntry) => (
+                  <CommandItem key={entry.value} value={entry} />
+                )}
               </CommandList>
             </Command>
           </Example>

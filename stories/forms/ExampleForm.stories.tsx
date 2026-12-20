@@ -14,7 +14,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const ShowsValidation: Story = {
-  // Submitting empty surfaces the zod validation messages.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Save' }))

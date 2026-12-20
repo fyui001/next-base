@@ -2,7 +2,6 @@ import type { SortState } from '@/types/dataTable'
 import type { DataSource, ListQuery, Page } from './types'
 
 export interface Collection<T> {
-  /** Field name used as the identity for `find()`. */
   idField: string
   records: T[]
 }
@@ -23,6 +22,13 @@ function matchesFilters(record: unknown, filters?: Record<string, string>) {
   })
 }
 
+function matchesExactly(record: unknown, where?: Record<string, string>) {
+  if (!where) return true
+  return Object.entries(where).every(
+    ([key, value]) => String(getField(record, key)) === value,
+  )
+}
+
 function compareBy(sort: SortState) {
   return (a: unknown, b: unknown): number => {
     const av = getField(a, sort.sortKey)
@@ -37,11 +43,6 @@ function compareBy(sort: SortState) {
   }
 }
 
-/**
- * In-memory `DataSource` backed by plain object collections. Filtering is a
- * case-insensitive substring match per field; sorting compares numbers
- * numerically and everything else lexically. Suitable as a mock/seed source.
- */
 export function createInMemoryDataSource(
   collections: CollectionMap,
 ): DataSource {
@@ -74,6 +75,12 @@ export function createInMemoryDataSource(
         (r) => String(getField(r, entry.idField)) === id,
       )
       return (found as T) ?? null
+    },
+
+    async count(collection: string, where?: Record<string, string>) {
+      return requireCollection(collection).records.filter((r) =>
+        matchesExactly(r, where),
+      ).length
     },
   }
 }

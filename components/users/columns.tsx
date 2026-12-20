@@ -1,6 +1,5 @@
 import { Badge } from '@/components/ui/badge'
 import type { DataTableColumnDef } from '@/components/common/DataTable'
-import type { ColumnVisibilityOption } from '@/types/dataTable'
 import type { User, UserStatus } from '@/repository/usersRepository'
 
 const STATUS_STYLES: Record<UserStatus, string> = {
@@ -16,7 +15,12 @@ export const userColumns: DataTableColumnDef<User>[] = [
     cell: ({ getValue }) => (
       <span className="font-medium">{String(getValue())}</span>
     ),
-    meta: { sticky: 'left', minWidthPx: 180, sortingField: 'name' },
+    meta: {
+      sticky: 'left',
+      minWidthPx: 180,
+      sortingField: 'name',
+      hideable: false,
+    },
   },
   {
     accessorKey: 'email',
@@ -42,12 +46,4 @@ export const userColumns: DataTableColumnDef<User>[] = [
     header: 'Created',
     meta: { minWidthPx: 140, sortingField: 'createdAt' },
   },
-]
-
-export const userColumnVisibilityOptions: ColumnVisibilityOption[] = [
-  { id: 'name', label: 'Name', alwaysVisible: true },
-  { id: 'email', label: 'Email' },
-  { id: 'role', label: 'Role' },
-  { id: 'status', label: 'Status' },
-  { id: 'createdAt', label: 'Created' },
 ]

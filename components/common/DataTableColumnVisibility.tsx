@@ -13,61 +13,53 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import type { ColumnVisibilityOption } from '@/types/dataTable'
 
 interface DataTableColumnVisibilityProps {
-  options: ColumnVisibilityOption[]
+  options: { id: string; label: string }[]
   columnVisibility: ColumnVisibilityState
   onColumnVisibilityChange: (next: ColumnVisibilityState) => void
   onReset: () => void
+  labels: { columns: string; toggleColumns: string; reset: string }
 }
 
-/**
- * Column picker: toggles per-column visibility. `alwaysVisible` columns are
- * excluded. A column counts as visible unless its id maps to `false`.
- */
 export default function DataTableColumnVisibility({
   options,
   columnVisibility,
   onColumnVisibilityChange,
   onReset,
+  labels,
 }: DataTableColumnVisibilityProps) {
-  const toggleable = options.filter((o) => !o.alwaysVisible)
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
           <Button variant="outline" size="sm">
             <SlidersHorizontal className="size-4" />
-            Columns
+            {labels.columns}
           </Button>
         }
       />
       <DropdownMenuContent align="end" className="w-48">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
+          <DropdownMenuLabel>{labels.toggleColumns}</DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        {toggleable.map((option) => {
-          const checked = columnVisibility[option.id] !== false
-          return (
-            <DropdownMenuCheckboxItem
-              key={option.id}
-              checked={checked}
-              onCheckedChange={(value) =>
-                onColumnVisibilityChange({
-                  ...columnVisibility,
-                  [option.id]: Boolean(value),
-                })
-              }
-            >
-              {option.label}
-            </DropdownMenuCheckboxItem>
-          )
-        })}
+        {options.map((option) => (
+          <DropdownMenuCheckboxItem
+            key={option.id}
+            checked={columnVisibility[option.id] !== false}
+            onCheckedChange={(value) =>
+              onColumnVisibilityChange({
+                ...columnVisibility,
+                [option.id]: Boolean(value),
+              })
+            }
+          >
+            {option.label}
+          </DropdownMenuCheckboxItem>
+        ))}
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={onReset}>Reset</DropdownMenuItem>
+        <DropdownMenuItem onClick={onReset}>{labels.reset}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

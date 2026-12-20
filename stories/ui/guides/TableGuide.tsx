@@ -154,16 +154,16 @@ const DATA_TABLE: Text[] = [
     en: 'DataTable does not sort or page the rows itself. Handle onSortChange and onPageChange, fetch the rows again and pass them as data.',
   },
   {
-    ja: '列の出し分け: columnVisibilityOptions を渡すと、列を選ぶメニューが出ます。storageKey も渡すと、選んだ結果が localStorage に残ります。',
-    en: 'Column visibility: columnVisibilityOptions adds a menu for choosing columns. With storageKey the choice is kept in localStorage.',
+    ja: '列の出し分け: columnPicker を付けると、列を選ぶメニューが出ます。メニューの名前は列の header です。外せない列には meta.hideable: false、初めは隠す列には meta.defaultHidden: true を付けます。storageKey も渡すと、選んだ結果が localStorage に残ります。',
+    en: 'Column visibility: columnPicker adds a menu for choosing columns, named by each column’s header. Give a column that must stay meta.hideable: false, and one hidden at first meta.defaultHidden: true. With storageKey the choice is kept in localStorage.',
   },
   {
-    ja: '行のクリック: onRowClick を渡すと、行を押せるようになります。行の中のボタンやリンクを押したときは呼ばれません。',
-    en: 'Row click: onRowClick makes each row pressable. It is not called when a button or link inside the row is pressed.',
+    ja: '行から詳しい画面へ移るときは、行そのものを押せるようにせず、名前などのセルに Link を置きます。行をボタンにすると、表の行として読まれなくなるためです。',
+    en: 'To open a detail screen from a row, put a Link in a cell such as the name, rather than making the row pressable. A row turned into a button is no longer read as a table row.',
   },
   {
-    ja: 'loading を true にすると行の代わりに読み込み中の行が出て、data が空のときは emptyText が出ます。',
-    en: 'loading shows a loading row in place of the rows, and emptyText is shown when data is empty.',
+    ja: 'loading を true にすると行の代わりに読み込み中の行が出て、data が空のときは labels.empty が出ます。',
+    en: 'loading shows a loading row in place of the rows, and labels.empty is shown when data is empty.',
   },
   {
     ja: 'title と headerActions は表の上の段に、trackBy は行の key に使われます。',
@@ -189,8 +189,12 @@ const WORDING: Text[] = [
     en: 'In TableCaption, say what the table is in one sentence.',
   },
   {
-    ja: 'DataTable の emptyText には、0 件であることを文で書きます。',
-    en: 'In DataTable’s emptyText, say in a sentence that there is nothing to show.',
+    ja: 'DataTable の labels.empty には、0 件であることを文で書きます。',
+    en: 'In DataTable’s labels.empty, say in a sentence that there is nothing to show.',
+  },
+  {
+    ja: 'DataTable が出す言葉(読み込み中、件数、ページ送り、列のメニュー)は初めは英語です。画面の言葉で labels に渡します。',
+    en: 'The words DataTable shows (loading, the count, paging, the column menu) are English by default. Pass the screen’s language in labels.',
   },
 ]
 
@@ -212,8 +216,8 @@ const A11Y: Text[] = [
     en: 'Give an icon-only button inside a row a name with aria-label.',
   },
   {
-    ja: 'DataTable で onRowClick を渡した行は、Tab で移れて、Enter か Space で押せます。',
-    en: 'In DataTable, a row with onRowClick is reached with Tab and pressed with Enter or Space.',
+    ja: 'DataTable の並べ替えられる見出しには aria-sort が付き、今の並びの向きが読まれます。',
+    en: 'In DataTable, sortable headers carry aria-sort, so the current direction is read out.',
   },
 ]
 
@@ -250,16 +254,14 @@ const CODE = `import {
 const DATA_TABLE_CODE = `import DataTable, {
   type DataTableColumnDef,
 } from '@/components/common/DataTable'
-import type { ColumnVisibilityOption } from '@/types/dataTable'
 
 const columns: DataTableColumnDef<User>[] = [
-  { accessorKey: 'name', header: 'Name', meta: { sortingField: 'name' } },
+  {
+    accessorKey: 'name',
+    header: 'Name',
+    meta: { sortingField: 'name', hideable: false },
+  },
   { accessorKey: 'email', header: 'Email', meta: { truncate: true } },
-]
-
-const columnVisibilityOptions: ColumnVisibilityOption[] = [
-  { id: 'name', label: 'Name', alwaysVisible: true },
-  { id: 'email', label: 'Email' },
 ]
 
 <DataTable
@@ -273,10 +275,9 @@ const columnVisibilityOptions: ColumnVisibilityOption[] = [
   pagination={pagination}
   onPageChange={onPageChange}
   onPageSizeChange={onPageSizeChange}
-  columnVisibilityOptions={columnVisibilityOptions}
+  columnPicker
   storageKey="users"
-  onRowClick={onRowClick}
-  emptyText="No users match your search."
+  labels={{ empty: 'No users match your search.' }}
 />`
 
 export function TableGuide() {

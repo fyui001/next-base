@@ -40,14 +40,12 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    // Sidebar nav + header controls render.
     await expect(
       canvas.getByRole('link', { name: 'Dashboard' }),
     ).toBeInTheDocument()
     await expect(
       canvas.getByRole('button', { name: 'Toggle sidebar' }),
     ).toBeInTheDocument()
-    // The page title is shown in the header (not the content area).
     await expect(
       canvas.getByRole('heading', { name: 'Dashboard' }),
     ).toBeInTheDocument()

@@ -25,7 +25,6 @@ export const WithLabel: Story = {
       <Label htmlFor="terms">Accept terms and conditions</Label>
     </div>
   ),
-  // Verifies label association (clicking the label toggles the box) and toggle.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const checkbox = canvas.getByRole('checkbox', {

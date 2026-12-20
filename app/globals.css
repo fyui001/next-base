@@ -5,25 +5,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-    border-color: var(--color-border);
-  }
-
   html,
   body {
     height: 100%;
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
     @apply bg-background text-foreground;
   }
 
@@ -38,13 +25,6 @@
     appearance: none;
   }
 
-  /*
-   * Design tokens. This is the only place color values are defined.
-   * The base set is the shadcn/ui neutral palette; success / warning / info,
-   * table-header and control-border are additions. control-border outlines
-   * form controls at 3:1 or more against the page (WCAG 1.4.11). --ring uses the primary color so focus
-   * rings keep at least 3:1 contrast against the page (WCAG 2.4.11).
-   */
   :root {
     color-scheme: light;
     --background: oklch(1 0 0);
@@ -178,11 +158,6 @@
   --radius-xl: calc(var(--radius) + 4px);
   --font-sans: var(--font-inter), var(--font-jp), sans-serif;
   --font-heading: var(--font-inter), var(--font-jp), sans-serif;
-  /*
-   * LINE Seed JP has no 500 weight. A requested weight above 500 falls to the
-   * next heavier face, so 501 gives Japanese text the 700 face while Inter,
-   * a variable font, stays at what is visually 500.
-   */
   --font-weight-medium: 501;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

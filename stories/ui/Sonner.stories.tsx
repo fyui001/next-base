@@ -35,8 +35,6 @@ export const Default: Story = {
       </Button>
     </div>
   ),
-  // The toast is portaled to document.body. Sonner renders the visible toast
-  // as `[data-sonner-toast]` and announces it via an `aria-live` region.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Show toast' }))

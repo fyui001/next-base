@@ -1,4 +1,5 @@
 import type { DataSource, ListQuery, Page } from '@/lib/data-source'
+import type { ListConfig } from '@/lib/listQuery'
 
 export type UserRole = 'Admin' | 'Editor' | 'Viewer'
 export type UserStatus = 'active' | 'invited' | 'suspended'
@@ -14,11 +15,12 @@ export interface User {
 
 const COLLECTION = 'users'
 
-/**
- * Typed repository functions. They take a `DataSource` (the seam) rather than
- * talking to a transport directly, so the same functions work against the
- * in-memory mock today and a real API/DB later.
- */
+export const USER_LIST: ListConfig = {
+  defaultSort: { sortKey: 'name', sortDirection: 'asc' },
+  sortFields: ['name', 'role', 'status', 'createdAt'],
+  filterKeys: ['name'],
+}
+
 export function listUsers(
   dataSource: DataSource,
   query: ListQuery,
@@ -31,4 +33,11 @@ export function getUser(
   id: string,
 ): Promise<User | null> {
   return dataSource.find<User>(COLLECTION, id)
+}
+
+export function countUsers(
+  dataSource: DataSource,
+  where?: Partial<Pick<User, 'role' | 'status'>>,
+): Promise<number> {
+  return dataSource.count(COLLECTION, where)
 }

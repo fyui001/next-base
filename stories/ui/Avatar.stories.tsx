@@ -25,7 +25,6 @@ export const WithImage: Story = {
   ),
 }
 
-/** No image src → the fallback initials render. */
 export const Fallback: Story = {
   render: () => (
     <Avatar>

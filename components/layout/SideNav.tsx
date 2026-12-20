@@ -12,9 +12,7 @@ import {
 import { NAV_ITEMS } from '@/components/layout/navConfig'
 
 interface SideNavProps {
-  /** Icon-only rail mode (labels hidden, shown via tooltip). */
   collapsed?: boolean
-  /** Called when a nav link is clicked (e.g. to close the mobile drawer). */
   onNavigate?: () => void
 }
 
@@ -44,7 +42,9 @@ export default function SideNav({ collapsed, onNavigate }: SideNavProps) {
               )}
             >
               <item.icon className="size-4 shrink-0" />
-              {!collapsed && <span className="truncate">{item.label}</span>}
+              <span className={collapsed ? 'sr-only' : 'truncate'}>
+                {item.label}
+              </span>
             </Link>
           )
 

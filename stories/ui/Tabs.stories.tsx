@@ -32,7 +32,6 @@ export const Default: Story = {
       </TabsContent>
     </Tabs>
   ),
-  // Verifies tab roles, the initially-selected tab, and selection switching.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const account = canvas.getByRole('tab', { name: 'Account' })

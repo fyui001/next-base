@@ -8,16 +8,6 @@ import {
 } from '../components/theme/ThemeProvider'
 import { LocaleProvider, type Locale } from '../stories/docs/DocKit'
 
-/**
- * Applies the `dark` class to the preview document based on the Storybook
- * toolbar `theme` global, then wraps the story in the app's ThemeProvider so
- * theme-aware components (e.g. ThemeToggle) have their context.
- *
- * ThemeProvider only toggles the class itself when the preference is `system`
- * (or on user selection); in the real app the SSR layout sets the initial
- * `dark` class on <html>. Storybook has no such SSR step, so we set it here.
- */
-
 function WithTheme({
   theme,
   children,
@@ -27,10 +17,7 @@ function WithTheme({
 }) {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
-    document.documentElement.classList.add(
-      'font-sans',
-      ...fontVariables.split(' '),
-    )
+    document.documentElement.classList.add(...fontVariables.split(' '))
   }, [theme])
 
   return <ThemeProvider initialPreference={theme}>{children}</ThemeProvider>
@@ -38,7 +25,6 @@ function WithTheme({
 
 const preview: Preview = {
   parameters: {
-    // Surface the composed screens and layout first; raw primitives last.
     options: {
       storySort: {
         order: [
@@ -71,7 +57,6 @@ const preview: Preview = {
       appDirectory: true,
     },
     a11y: {
-      // Surface a11y violations in the UI/CI without failing the run yet.
       test: 'todo',
     },
   },
