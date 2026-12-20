@@ -153,6 +153,14 @@ const WORDING: Text[] = [
     ja: '日本語の画面では labels を全部渡します。渡さないものは英語のまま読まれます。',
     en: 'On a screen in another language, pass every label. Any you leave out is read in English.',
   },
+  {
+    ja: '画像には、何が写っているかを alt に書きます。下に見出しを添えるときは figure と figcaption で包みます。画像は next/image で置き、縦横の大きさを持たせます。',
+    en: 'Give every image an alt that says what it shows. Wrap an image and its caption in figure and figcaption. Place images with next/image so they carry their width and height.',
+  },
+  {
+    ja: '文字だけのスライドは、長さが違っても同じ高さにそろいます。中身に h-full を付け、送るたびに枠の高さが変わらないようにします。',
+    en: 'Text-only slides line up at the same height even when their lengths differ. Give the content h-full so the frame does not change height as it moves.',
+  },
 ]
 
 const A11Y: Text[] = [

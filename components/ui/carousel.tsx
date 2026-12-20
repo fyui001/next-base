@@ -623,7 +623,7 @@ function CarouselContent({
       aria-label={labels.slides}
       tabIndex={0}
       className={cn(
-        'relative col-start-1 row-start-1 flex min-h-0 min-w-0 group-data-fullscreen/carousel:h-full snap-mandatory gap-(--carousel-gap) rounded-2xl [--carousel-gap:--spacing(4)] no-scrollbar outline-none touch-manipulation group-data-horizontal/carousel:snap-x group-data-horizontal/carousel:overflow-x-auto group-data-horizontal/carousel:overscroll-x-contain group-data-vertical/carousel:snap-y group-data-vertical/carousel:flex-col group-data-vertical/carousel:overflow-y-auto group-data-vertical/carousel:overscroll-y-contain focus-visible:ring-3 focus-visible:ring-ring/30 motion-safe:scroll-smooth pointer-fine:cursor-grab data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:scroll-auto data-dragging:select-none',
+        'relative col-start-1 row-start-1 flex min-h-0 min-w-0 group-data-fullscreen/carousel:h-full snap-mandatory gap-(--carousel-gap) [--carousel-gap:--spacing(4)] no-scrollbar outline-none touch-manipulation group-data-horizontal/carousel:snap-x group-data-horizontal/carousel:overflow-x-auto group-data-horizontal/carousel:overscroll-x-contain group-data-vertical/carousel:snap-y group-data-vertical/carousel:flex-col group-data-vertical/carousel:overflow-y-auto group-data-vertical/carousel:overscroll-y-contain focus-visible:ring-3 focus-visible:ring-ring/30 motion-safe:scroll-smooth pointer-fine:cursor-grab data-dragging:cursor-grabbing data-dragging:snap-none data-dragging:scroll-auto data-dragging:select-none',
         className,
       )}
       {...viewportProps}
@@ -703,7 +703,7 @@ function CarouselPrevious({
       disabled={!canScrollPrevious}
       onClick={scrollPrevious}
       className={cn(
-        'z-10 col-start-1 row-start-1 touch-manipulation rounded-full bg-background shadow-sm group-data-horizontal/carousel:ml-2 group-data-horizontal/carousel:self-center group-data-horizontal/carousel:justify-self-start group-data-vertical/carousel:mt-2 group-data-vertical/carousel:self-start group-data-vertical/carousel:justify-self-center',
+        'z-10 col-start-1 row-start-1 touch-manipulation rounded-full bg-background shadow-sm dark:bg-background dark:hover:bg-muted group-data-horizontal/carousel:ml-2 group-data-horizontal/carousel:self-center group-data-horizontal/carousel:justify-self-start group-data-vertical/carousel:mt-2 group-data-vertical/carousel:self-start group-data-vertical/carousel:justify-self-center',
         className,
       )}
       {...props}
@@ -732,7 +732,7 @@ function CarouselNext({
       disabled={!canScrollNext}
       onClick={scrollNext}
       className={cn(
-        'z-10 col-start-1 row-start-1 touch-manipulation rounded-full bg-background shadow-sm group-data-horizontal/carousel:mr-2 group-data-horizontal/carousel:self-center group-data-horizontal/carousel:justify-self-end group-data-vertical/carousel:mb-2 group-data-vertical/carousel:self-end group-data-vertical/carousel:justify-self-center',
+        'z-10 col-start-1 row-start-1 touch-manipulation rounded-full bg-background shadow-sm dark:bg-background dark:hover:bg-muted group-data-horizontal/carousel:mr-2 group-data-horizontal/carousel:self-center group-data-horizontal/carousel:justify-self-end group-data-vertical/carousel:mb-2 group-data-vertical/carousel:self-end group-data-vertical/carousel:justify-self-center',
         className,
       )}
       {...props}
@@ -762,7 +762,7 @@ function CarouselFullscreen({
       aria-label={fullscreen ? labels.exitFullscreen : labels.enterFullscreen}
       onClick={toggleFullscreen}
       className={cn(
-        'z-10 col-start-1 row-start-1 mt-2 mr-2 self-start justify-self-end rounded-full bg-background shadow-sm',
+        'z-10 col-start-1 row-start-1 mt-2 mr-2 self-start justify-self-end rounded-full bg-background shadow-sm dark:bg-background dark:hover:bg-muted',
         className,
       )}
       {...props}

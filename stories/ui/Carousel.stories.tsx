@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
+import Image from 'next/image'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import {
   Carousel,
@@ -9,6 +10,10 @@ import {
   CarouselPrevious,
   CarouselSlide,
 } from '@/components/ui/carousel'
+import dawnMountains from '../assets/carousel/dawn-mountains.svg'
+import forestPath from '../assets/carousel/forest-path.svg'
+import nightCity from '../assets/carousel/night-city.svg'
+import openSea from '../assets/carousel/open-sea.svg'
 import { CarouselGuide } from './guides/CarouselGuide'
 
 const meta = {
@@ -603,6 +608,142 @@ export const ArrowKeys: Story = {
     await userEvent.keyboard('{ArrowLeft}')
     await waitFor(
       () => expect(status).toHaveTextContent('Slide 2 of 5'),
+      settled,
+    )
+  },
+}
+
+const QUOTES = [
+  {
+    text: 'Setup took an afternoon.',
+    name: 'Aiko Tanaka',
+    role: 'Engineering manager',
+  },
+  {
+    text: 'We moved our whole admin screen to it in a week. The table, the forms and the dark theme all came ready, so the team spent the time on what our customers asked for instead of on buttons.',
+    name: 'Daniel Okafor',
+    role: 'Product lead',
+  },
+  {
+    text: 'The guidelines answered most of our review questions before anyone asked them.',
+    name: 'Mei Lin',
+    role: 'Designer',
+  },
+  {
+    text: 'Keyboard support worked on the first try, which almost never happens.',
+    name: 'Sven Larsson',
+    role: 'Accessibility tester',
+  },
+]
+
+export const TextOnly: Story = {
+  render: () => (
+    <Carousel aria-label="What teams say" className="mx-auto w-full max-w-3xl">
+      <CarouselPrevious />
+      <CarouselNext />
+      <CarouselContent>
+        {QUOTES.map((quote) => (
+          <CarouselSlide key={quote.name}>
+            <figure className="flex h-full flex-col justify-between gap-6 rounded-2xl border bg-card p-8 sm:p-10">
+              <blockquote className="text-lg leading-relaxed text-pretty sm:text-xl">
+                {quote.text}
+              </blockquote>
+              <figcaption className="text-sm">
+                <span className="font-semibold">{quote.name}</span>
+                <span className="text-muted-foreground"> · {quote.role}</span>
+              </figcaption>
+            </figure>
+          </CarouselSlide>
+        ))}
+      </CarouselContent>
+      <CarouselMarkers />
+    </Carousel>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const status = canvas.getByRole('status')
+    const next = canvas.getByRole('button', { name: 'Next slide' })
+    await waitFor(() => expect(next).toBeEnabled())
+    const heights = Array.from(
+      canvasElement.querySelectorAll('figure'),
+      (figure) => figure.getBoundingClientRect().height,
+    )
+    await expect(new Set(heights).size).toBe(1)
+
+    await userEvent.click(next)
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 2 of 4'),
+      settled,
+    )
+  },
+}
+
+const PHOTOS = [
+  {
+    image: dawnMountains,
+    alt: 'Purple mountain ridges under an orange dawn sky',
+    caption: 'Dawn over the ridges',
+  },
+  {
+    image: openSea,
+    alt: 'A small sailboat on a calm blue sea',
+    caption: 'A calm day at sea',
+  },
+  {
+    image: forestPath,
+    alt: 'A sandy path running between pine trees',
+    caption: 'The path through the pines',
+  },
+  {
+    image: nightCity,
+    alt: 'City buildings with lit windows under a crescent moon',
+    caption: 'The city after dark',
+  },
+]
+
+export const Images: Story = {
+  render: () => (
+    <Carousel aria-label="Trip photos" className="mx-auto w-full max-w-4xl">
+      <CarouselPrevious />
+      <CarouselNext />
+      <CarouselFullscreen />
+      <CarouselContent>
+        {PHOTOS.map((photo) => (
+          <CarouselSlide key={photo.caption}>
+            <figure className="grid gap-3">
+              <Image
+                src={photo.image}
+                alt={photo.alt}
+                sizes="(min-width: 56rem) 56rem, 100vw"
+                draggable={false}
+                className="aspect-video w-full rounded-2xl object-cover"
+              />
+              <figcaption className="text-sm text-muted-foreground">
+                {photo.caption}
+              </figcaption>
+            </figure>
+          </CarouselSlide>
+        ))}
+      </CarouselContent>
+      <CarouselMarkers />
+    </Carousel>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const status = canvas.getByRole('status')
+    const next = canvas.getByRole('button', { name: 'Next slide' })
+    await waitFor(() => expect(next).toBeEnabled())
+    const first = canvas.getByRole('img', { name: PHOTOS[0].alt })
+    await expect(first).toHaveAttribute('width')
+    await expect(first).toHaveAttribute('height')
+    await waitFor(() =>
+      expect((first as HTMLImageElement).naturalWidth).toBeGreaterThan(0),
+    )
+
+    canvas.getByRole('group', { name: 'Slides' }).focus()
+    await userEvent.keyboard('{ArrowRight}')
+    await waitFor(
+      () => expect(status).toHaveTextContent('Slide 2 of 4'),
       settled,
     )
   },
