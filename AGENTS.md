@@ -49,9 +49,12 @@ without touching repository signatures or UI.
 - Prettier: single quotes, no semicolons. Run `yarn prettier` after any
   `shadcn add` (generated code uses double-quote/semi and will fail lint).
 - `shadcn add` and `shadcn init --reinstall` overwrite files in `components/ui`.
-  Two of them carry local changes that must be put back afterwards:
-  `table.tsx` (`containerClassName`) and `sonner.tsx` (reads the theme from
-  `components/theme/ThemeProvider`, not `next-themes`).
+  These carry local changes that must be put back afterwards:
+  `table.tsx` (`containerClassName`), `sonner.tsx` (reads the theme from
+  `components/theme/ThemeProvider`, not `next-themes`), and the form controls
+  `input.tsx`, `input-group.tsx`, `select.tsx`, `textarea.tsx`, `checkbox.tsx`
+  and `radio-group.tsx` (`border-control-border` instead of
+  `border-transparent`, so their outline meets 3:1 contrast).
 
 **Working with Base UI components**:
 

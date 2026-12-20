@@ -146,8 +146,8 @@ const GROUPS: Group[] = [
   {
     title: { ja: '線', en: 'Lines' },
     lead: {
-      ja: '枠線と、フォーカスの輪の色です。',
-      en: 'Borders and the focus ring.',
+      ja: '区切りの線、入力の部品の枠、フォーカスの輪の色です。',
+      en: 'Dividers, control outlines and the focus ring.',
     },
     roles: [
       {
@@ -156,8 +156,15 @@ const GROUPS: Group[] = [
       },
       {
         token: 'input',
+        use: { ja: '入力欄の地', en: 'Input fills' },
+      },
+      {
+        token: 'control-border',
         need: 3,
-        use: { ja: '入力欄の枠と地', en: 'Input outlines and fills' },
+        use: {
+          ja: '入力欄・選択欄・チェックボックス・ラジオボタンの枠',
+          en: 'Outlines of inputs, selects, checkboxes and radio buttons',
+        },
       },
       {
         token: 'ring',
@@ -268,7 +275,7 @@ function Verdict({ ratio, need }: { ratio: number; need: number | null }) {
   if (need === null) {
     return (
       <span className="text-xs text-muted-foreground">
-        {t({ ja: '飾りの線(基準なし)', en: 'decorative, no minimum' })}
+        {t({ ja: '基準なし', en: 'no minimum' })}
       </span>
     )
   }

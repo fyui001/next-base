@@ -40,8 +40,9 @@
 
   /*
    * Design tokens. This is the only place color values are defined.
-   * The base set is the shadcn/ui neutral palette; success / warning / info
-   * and table-header are additions. --ring uses the primary color so focus
+   * The base set is the shadcn/ui neutral palette; success / warning / info,
+   * table-header and control-border are additions. control-border outlines
+   * form controls at 3:1 or more against the page (WCAG 1.4.11). --ring uses the primary color so focus
    * rings keep at least 3:1 contrast against the page (WCAG 2.4.11).
    */
   :root {
@@ -57,13 +58,14 @@
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
+    --muted-foreground: oklch(0.53 0 0);
     --accent: oklch(0.97 0 0);
     --accent-foreground: oklch(0.205 0 0);
     --destructive: oklch(0.577 0.245 27.325);
     --destructive-foreground: oklch(0.985 0 0);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
+    --control-border: oklch(0.64 0 0);
     --ring: oklch(0.205 0 0);
     --radius: 0.625rem;
     --success: oklch(0.448 0.119 151.328);
@@ -109,6 +111,7 @@
     --destructive-foreground: oklch(0.985 0 0);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
+    --control-border: oklch(0.5 0 0);
     --ring: oklch(0.922 0 0);
     --success: oklch(0.596 0.145 151.328);
     --success-foreground: oklch(0.145 0.03 151.328);
@@ -159,6 +162,7 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-control-border: var(--control-border);
   --color-ring: var(--ring);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
