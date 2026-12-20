@@ -100,8 +100,8 @@ const WORDING: Text[] = [
 
 const A11Y: Text[] = [
   {
-    ja: '入力欄は combobox として読まれ、タグがあると、何個あるかと ← でタグへ移れることが説明として読まれます。',
-    en: 'The input is read as a combobox. When tags exist, their count and the way to reach them with ← are read as its description.',
+    ja: '入力欄は combobox として読まれ、いくつ付いているか、Enter かカンマで足せること、先頭から ← でタグへ移れることが説明として読まれます(labels.inputHint)。',
+    en: 'The input is read as a combobox, with a description of how many tags there are, that Enter or a comma adds one, and that ← from the start reaches the tags (labels.inputHint).',
   },
   {
     ja: 'タグの外すボタンには「Remove タグ名」の名前が付きます。labels.remove で画面の言葉にします。',

@@ -65,6 +65,7 @@ function Tree({
   )
   const [focusedId, setFocusedId] = React.useState<string | null>(null)
   const items = React.useRef(new Map<string, HTMLLIElement>())
+  const baseId = React.useId()
 
   const visibleIds = visible.map((entry) => entry.node.id)
   const tabStop =
@@ -166,6 +167,7 @@ function Tree({
           }}
           role="treeitem"
           data-slot="tree-item"
+          aria-labelledby={`${baseId}-${node.id}`}
           aria-level={level}
           aria-setsize={nodes.length}
           aria-posinset={index + 1}
@@ -217,7 +219,9 @@ function Tree({
                 {node.icon}
               </span>
             )}
-            <span className="truncate">{node.label}</span>
+            <span id={`${baseId}-${node.id}`} className="truncate">
+              {node.label}
+            </span>
           </div>
           {open && (
             <ul

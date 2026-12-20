@@ -211,8 +211,14 @@ export function FileUploadGuide() {
 
       <DocSection title={{ ja: '状態', en: 'States' }}>
         <div className="grid gap-6 sm:grid-cols-2">
-          <FileUpload disabled />
-          <FileUpload aria-invalid />
+          <FileUpload
+            disabled
+            labels={{ prompt: t({ ja: '使えない', en: 'Disabled' }) }}
+          />
+          <FileUpload
+            aria-invalid
+            labels={{ prompt: t({ ja: 'エラー', en: 'Invalid' }) }}
+          />
         </div>
         <DocTable
           head={[

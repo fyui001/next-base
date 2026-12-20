@@ -107,9 +107,15 @@ before changing the URL. Settings the server needs to render the first paint
   `components/forms/ExampleForm.tsx`.
 
 **Components the repository writes itself** live in `components/ui` next to
-the shadcn ones and are not overwritten by `shadcn add`: `slider.tsx` (look on
-top of Base UI's Slider) and `carousel.tsx` (native scrolling with CSS scroll
-snap, no library). A component of this kind is done when it has:
+the shadcn ones and are not overwritten by `shadcn add`. They are `slider.tsx`
+(look on top of Base UI's Slider) and `carousel.tsx` (native scrolling with CSS
+scroll snap, no library). `number-field.tsx` puts the look on top of Base UI's NumberField.
+`file-upload.tsx` wraps a hidden `<input type="file">` in a label and takes
+dropped files. `tag-input.tsx` is Base UI's Combobox in multiple mode with free
+text. `stepper.tsx` is an `<ol>` of steps that become buttons with
+`onStepChange`. `time-picker.tsx` has hour and minute spinbuttons on a 24-hour
+clock. `tree.tsx` is a tree with one tab stop and arrow keys. A component of
+this kind is done when it has:
 
 - stories for every kind and state, in light and dark;
 - a `play` test that operates it with the keyboard;
