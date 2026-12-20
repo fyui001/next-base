@@ -128,3 +128,23 @@ export const LongLabel: Story = {
     ).toHaveAttribute('aria-valuenow', '55')
   },
 }
+
+export const Indeterminate: Story = {
+  args: { value: null },
+  render: (args) => (
+    <Progress {...args} className="w-72">
+      <ProgressLabel>Preparing</ProgressLabel>
+    </Progress>
+  ),
+  play: async ({ canvasElement }) => {
+    const bar = within(canvasElement).getByRole('progressbar', {
+      name: 'Preparing',
+    })
+    await expect(bar).toHaveAttribute('data-indeterminate')
+    await expect(bar).not.toHaveAttribute('aria-valuenow')
+    const indicator = canvasElement.querySelector(
+      '[data-slot=progress-indicator]',
+    )!
+    await expect(indicator.getBoundingClientRect().width).toBe(0)
+  },
+}

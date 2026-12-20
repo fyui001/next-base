@@ -66,8 +66,8 @@ const A11Y: Text[] = [
     en: 'Screen readers read a kbd element as ordinary text. Its text is all it says.',
   },
   {
-    ja: 'アイコンだけのキーには、アイコンに aria-hidden を付け、sr-only の文字でキーの名前を添えます。kbd に aria-label は付けません(役割の無い要素なので読まれません)。',
-    en: 'For a key shown only as an icon, hide the icon with aria-hidden and add the key name as sr-only text. Do not put aria-label on the kbd; it has no role, so the label is not read.',
+    ja: 'アイコンだけのキーには、アイコンに aria-hidden を付け、sr-only の文字でキーの名前を添えます。kbd に aria-label は付けません(役割の無い要素では、読まれないことがあります)。',
+    en: 'For a key shown only as an icon, hide the icon with aria-hidden and add the key name as sr-only text. Do not put aria-label on the kbd; on an element with no role, the label may not be read.',
   },
   {
     ja: '飾りの「+」には aria-hidden を付けると、「Ctrl K」と短く読まれます。',
