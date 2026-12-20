@@ -55,7 +55,8 @@ without touching repository signatures or UI.
   `components/theme/ThemeProvider`, not `next-themes`), and the form controls
   `input.tsx`, `input-group.tsx`, `select.tsx`, `textarea.tsx`, `checkbox.tsx`
   and `radio-group.tsx` (`border-control-border` instead of
-  `border-transparent`, so their outline meets 3:1 contrast).
+  `border-transparent`, so their outline meets 3:1 contrast), and `button.tsx`
+  (wider horizontal padding: `px-4` at the default size, `px-5` at `lg`).
 
 **Working with Base UI components**:
 
