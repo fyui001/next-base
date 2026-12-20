@@ -164,8 +164,8 @@ const WORDING: Text[] = [
     en: 'Label buttons with the verb for what they do (“Send invite”), not “OK”.',
   },
   {
-    ja: '主な操作を右に、「キャンセル」を左に置きます。',
-    en: 'Put the primary action on the right and “Cancel” on its left.',
+    ja: '主な操作を右に、「キャンセル」を左に置きます。狭い画面では縦に積み、主な操作を上にします(Button の「置き場所」を参照)。',
+    en: 'Put the primary action on the right and “Cancel” on its left. On narrow screens they stack with the primary action on top (see Placement in Button).',
   },
 ]
 

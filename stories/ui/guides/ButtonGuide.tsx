@@ -82,6 +82,57 @@ const WHEN: Text[] = [
   },
 ]
 
+const PLACEMENT: { where: Text; align: Text; order: Text }[] = [
+  {
+    where: {
+      ja: 'ページの中のフォーム(カードの中も含む)',
+      en: 'A form on the page, including one inside a card',
+    },
+    align: { ja: '左に揃える', en: 'Left-aligned' },
+    order: {
+      ja: '主な操作を左端に置き、キャンセルなどはその右に並べる',
+      en: 'The primary action first on the left, Cancel and others to its right',
+    },
+  },
+  {
+    where: {
+      ja: 'ダイアログ、手順を進めるウィザード',
+      en: 'A dialog, or a wizard that moves through steps',
+    },
+    align: { ja: '右に揃える', en: 'Right-aligned' },
+    order: {
+      ja: '主な操作を右端に置き、キャンセルはその左に並べる',
+      en: 'The primary action last on the right, Cancel to its left',
+    },
+  },
+  {
+    where: {
+      ja: '横から出る面(Sheet)、下から出る面(Drawer)、狭い画面で縦に積むとき',
+      en: 'A side panel (Sheet), a bottom panel (Drawer), or buttons stacked on a narrow screen',
+    },
+    align: { ja: '幅いっぱいに縦に積む', en: 'Full width, stacked' },
+    order: {
+      ja: '主な操作を上に置き、キャンセルはその下に置く',
+      en: 'The primary action on top, Cancel below it',
+    },
+  },
+]
+
+const SOURCES: { label: string; href: string }[] = [
+  {
+    label: 'Carbon Design System — Button usage',
+    href: 'https://carbondesignsystem.com/components/button/usage/',
+  },
+  {
+    label: 'Carbon Design System — Forms pattern',
+    href: 'https://carbondesignsystem.com/patterns/forms-pattern/',
+  },
+  {
+    label: 'GOV.UK Design System — Button',
+    href: 'https://design-system.service.gov.uk/components/button/',
+  },
+]
+
 const WORDING: Text[] = [
   {
     ja: 'ラベルは、押すと起きることを動詞で書きます。「保存」「削除」「ユーザーを追加」のように書き、「OK」「はい」「実行」は使いません。',
@@ -282,6 +333,49 @@ export function ButtonGuide() {
           >
             <Search />
           </Button>
+        </div>
+      </DocSection>
+
+      <DocSection
+        title={{ ja: '置き場所', en: 'Placement' }}
+        lead={{
+          ja: 'ボタンを置く場所で、揃える向きと並べる順が決まります。決まりは下の出典に従っています。',
+          en: 'Where the buttons sit decides their alignment and order. The rules follow the sources below.',
+        }}
+      >
+        <DocTable
+          head={[
+            { ja: '置く場所', en: 'Where' },
+            { ja: '揃え', en: 'Alignment' },
+            { ja: '並べる順', en: 'Order' },
+          ]}
+        >
+          {PLACEMENT.map((item) => (
+            <tr key={item.where.en}>
+              <td>{t(item.where)}</td>
+              <td>{t(item.align)}</td>
+              <td>{t(item.order)}</td>
+            </tr>
+          ))}
+        </DocTable>
+        <div className="flex flex-col gap-1 text-sm">
+          <p className="text-muted-foreground">
+            {t({ ja: '出典', en: 'Sources' })}
+          </p>
+          <ul className="flex list-disc flex-col gap-1 pl-5">
+            {SOURCES.map((source) => (
+              <li key={source.href}>
+                <a
+                  href={source.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </DocSection>
 

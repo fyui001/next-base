@@ -159,9 +159,9 @@ import {
     </CardAction>
   </CardHeader>
   <CardContent>…</CardContent>
-  <CardFooter className="justify-end gap-2">
-    <Button variant="outline">Cancel</Button>
+  <CardFooter className="gap-2">
     <Button>Save</Button>
+    <Button variant="outline">Cancel</Button>
   </CardFooter>
 </Card>
 
@@ -274,11 +274,11 @@ export function CardGuide() {
                   })}
                 </CardDescription>
               </CardHeader>
-              <CardFooter className="justify-end gap-2">
+              <CardFooter className="gap-2">
+                <Button size="sm">{t({ ja: '保存', en: 'Save' })}</Button>
                 <Button variant="outline" size="sm">
                   {t({ ja: 'キャンセル', en: 'Cancel' })}
                 </Button>
-                <Button size="sm">{t({ ja: '保存', en: 'Save' })}</Button>
               </CardFooter>
             </Card>
           </Example>
@@ -299,7 +299,7 @@ export function CardGuide() {
                   })}
                 </CardDescription>
               </CardHeader>
-              <CardFooter className="flex-wrap justify-end gap-2">
+              <CardFooter className="flex-wrap gap-2">
                 <Button size="sm">{t({ ja: '確認', en: 'Review' })}</Button>
                 <Button size="sm">{t({ ja: '適用', en: 'Apply' })}</Button>
                 <Button size="sm">{t({ ja: '更新', en: 'Update' })}</Button>

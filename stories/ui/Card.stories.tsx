@@ -42,9 +42,9 @@ export const Default: Story = {
           Your project will be created in the default workspace.
         </p>
       </CardContent>
-      <CardFooter className="justify-end gap-2">
-        <Button variant="outline">Cancel</Button>
+      <CardFooter className="gap-2">
         <Button>Deploy</Button>
+        <Button variant="outline">Cancel</Button>
       </CardFooter>
     </Card>
   ),
