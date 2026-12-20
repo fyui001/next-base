@@ -76,6 +76,18 @@ before changing the URL. Settings the server needs to render the first paint
   Base UI; the panel shows a focus ring), `skeleton.tsx`
   (`motion-safe:animate-pulse`), `dialog.tsx` and `sheet.tsx` (`closeLabel`),
   and `checkbox.tsx` (a minus icon and a filled box when `indeterminate`).
+  Fixes made after the second batch of components was added:
+  `pagination.tsx` (page links are plain links, `aria-disabled` fades them),
+  `toggle-group.tsx` (passes `orientation`), `accordion.tsx` (focus ring,
+  `data-disabled:`), `alert.tsx` (full-strength destructive description),
+  `native-select.tsx` (`border-control-border`), `spinner.tsx`,
+  `progress.tsx` and `accordion.tsx` (motion behind `motion-safe:`),
+  `resizable.tsx` (sizes from className), `combobox.tsx` (`clearLabel`,
+  `triggerLabel`, `removeLabel`), `calendar.tsx` (the day button's ref),
+  `sidebar.tsx` (`label`, `labels`), `code-block.tsx`, `message-scroller.tsx`
+  and `questionnaire.tsx` (words as props), `field.tsx` (only the label turns
+  red when invalid), `empty.tsx` (`EmptyTitle` is a heading), `item.tsx`
+  (no dead `line-clamp-1`) and `hooks/use-mobile.ts` (`useSyncExternalStore`).
   `command.tsx` is not the shadcn one: shadcn's uses `cmdk`, which pulls in
   Radix, so the repository writes it on Base UI's `Autocomplete` (`inline`,
   always open). Do not `shadcn add command` over it.
