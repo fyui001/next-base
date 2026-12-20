@@ -61,14 +61,13 @@ export default function DataTableColumnVisibility({
                   [option.id]: Boolean(value),
                 })
               }
-              onSelect={(e) => e.preventDefault()}
             >
               {option.label}
             </DropdownMenuCheckboxItem>
           )
         })}
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={onReset}>Reset</DropdownMenuItem>
+        <DropdownMenuItem onClick={onReset}>Reset</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

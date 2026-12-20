@@ -57,6 +57,8 @@ without touching repository signatures or UI.
   and `radio-group.tsx` (`border-control-border` instead of
   `border-transparent`, so their outline meets 3:1 contrast), and `button.tsx`
   (wider horizontal padding: `px-4` at the default size, `px-5` at `lg`).
+  `checkbox.tsx`, `radio-group.tsx` and `label.tsx` also use `data-disabled:`
+  where the generated code has `disabled:`.
 
 **Working with Base UI components**:
 
@@ -66,6 +68,11 @@ without touching repository signatures or UI.
   example) also takes `nativeButton={false}`.
 - `DropdownMenuLabel` goes inside a `DropdownMenuGroup`. Outside a group it
   throws when the menu opens, and the type checker does not catch it.
+- Menu items take `onClick`, not `onSelect`. Base UI has no `onSelect` on menu
+  items; the handler is silently never called. Checkbox items stay open on
+  click by default, so they need no `preventDefault`.
+- Base UI marks a disabled checkbox, radio or switch with `data-disabled`, not
+  the `disabled` attribute. Style it with `data-disabled:`, not `disabled:`.
 - `Select` shows the raw value in its trigger unless it is given
   `items={[{ value, label }]}`.
 - Overlays (dialog, sheet, tabs panels) animate in. In a `play` function wrap

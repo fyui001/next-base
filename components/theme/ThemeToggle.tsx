@@ -83,7 +83,7 @@ export function ThemeToggle({
           return (
             <DropdownMenuItem
               key={value}
-              onSelect={() => setPreference(value)}
+              onClick={() => setPreference(value)}
               className="flex items-center justify-between"
             >
               <span className="flex items-center gap-2">
