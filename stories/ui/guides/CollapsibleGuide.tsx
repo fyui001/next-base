@@ -160,7 +160,7 @@ export function CollapsibleGuide() {
           <Collapsible className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-4">
               <span className="text-sm font-medium">
-                {t({ ja: 'リポジトリ 3 件', en: '3 repositories' })}
+                {t({ ja: 'リポジトリ3件', en: '3 repositories' })}
               </span>
               <CollapsibleTrigger
                 render={<Button variant="ghost" size="icon-sm" />}

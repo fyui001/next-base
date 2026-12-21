@@ -208,7 +208,7 @@ export function PopoverGuide() {
                 </PopoverHeader>
                 <div className="grid gap-2">
                   <Label htmlFor="popover-guide-rows">
-                    {t({ ja: '1 ページの行数', en: 'Rows per page' })}
+                    {t({ ja: '1ページの行数', en: 'Rows per page' })}
                   </Label>
                   <Input
                     id="popover-guide-rows"

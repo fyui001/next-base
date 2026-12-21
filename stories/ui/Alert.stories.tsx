@@ -30,7 +30,7 @@ export const Default: Story = {
       <InfoIcon />
       <AlertTitle>Maintenance on Sunday</AlertTitle>
       <AlertDescription>
-        The service stops from 2:00 to 4:00. Saved work is kept.
+        The service stops from 2am to 4am. Saved work is kept.
       </AlertDescription>
     </Alert>
   ),

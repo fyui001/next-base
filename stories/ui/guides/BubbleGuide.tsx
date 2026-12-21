@@ -164,7 +164,7 @@ export function BubbleGuide() {
             </BubbleContent>
             <BubbleReactions
               role="img"
-              aria-label={t({ ja: 'いいね 3 件', en: 'Thumbs up, 3' })}
+              aria-label={t({ ja: 'いいね3件', en: 'Thumbs up, 3' })}
             >
               <ThumbsUpIcon aria-hidden className="size-3.5" />
               <span aria-hidden>3</span>

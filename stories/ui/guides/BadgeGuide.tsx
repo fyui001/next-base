@@ -27,7 +27,7 @@ const VARIANTS: { variant: Variant; label: Text; use: Text }[] = [
   },
   {
     variant: 'secondary',
-    label: { ja: '12 件', en: '12 items' },
+    label: { ja: '12件', en: '12 items' },
     use: {
       ja: '件数や種別など、ふつうのラベル。迷ったらこれです',
       en: 'Ordinary labels such as counts and categories. The default choice',

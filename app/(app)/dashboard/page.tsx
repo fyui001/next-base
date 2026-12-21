@@ -6,6 +6,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { dataSource } from '@/lib/dataSource'
+import { formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { countUsers } from '@/repository/usersRepository'
 
@@ -34,7 +35,7 @@ export default async function DashboardPage() {
             <CardHeader>
               <CardDescription>{stat.label}</CardDescription>
               <CardTitle className={cn('text-3xl', stat.accent)}>
-                {stat.value}
+                {formatNumber(stat.value)}
               </CardTitle>
             </CardHeader>
           </Card>

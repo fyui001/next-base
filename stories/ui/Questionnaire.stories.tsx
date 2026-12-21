@@ -135,7 +135,9 @@ export const Default: Story = {
     await userEvent.tab()
     await userEvent.tab()
     await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Submit' })).toHaveFocus()
+    await expect(
+      canvas.getByRole('button', { name: 'Send answers' }),
+    ).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     await waitFor(() =>
       expect(submitted).toHaveBeenCalledWith(
@@ -216,7 +218,7 @@ export const Japanese: Story = {
         <QuestionnairePrevious>戻る</QuestionnairePrevious>
         <QuestionnaireSkip>飛ばす</QuestionnaireSkip>
         <QuestionnaireNext>次へ</QuestionnaireNext>
-        <QuestionnaireSubmit>送る</QuestionnaireSubmit>
+        <QuestionnaireSubmit>回答を送る</QuestionnaireSubmit>
       </QuestionnaireActions>
     </Questionnaire>
   ),

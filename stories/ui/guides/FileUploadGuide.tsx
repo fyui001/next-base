@@ -200,7 +200,7 @@ export function FileUploadGuide() {
             accept="image/*"
             labels={{
               prompt: t({
-                ja: '写真を 1 枚選んでください',
+                ja: '写真を1枚選んでください',
                 en: 'Choose one photo',
               }),
               hint: t({ ja: '画像だけ', en: 'Images only' }),
@@ -255,8 +255,8 @@ export function FileUploadGuide() {
               maxSize={5 * 1024 * 1024}
               className="w-64"
               labels={{
-                prompt: t({ ja: 'PDF を選ぶ', en: 'Choose a PDF' }),
-                hint: t({ ja: '5 MB まで', en: 'Up to 5 MB' }),
+                prompt: t({ ja: 'PDFを選ぶ', en: 'Choose a PDF' }),
+                hint: t({ ja: '5MBまで', en: 'Up to 5 MB' }),
               }}
             />
           </Example>

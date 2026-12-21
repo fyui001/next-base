@@ -327,7 +327,7 @@ function QuestionnaireSubmit({
       )}
       {...props}
     >
-      {children ?? 'Submit'}
+      {children ?? 'Send answers'}
     </QuestionnairePrimitive.Submit>
   )
 }

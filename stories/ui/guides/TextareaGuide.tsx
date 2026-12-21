@@ -130,7 +130,7 @@ export function TextareaGuide() {
               <Textarea
                 aria-label={t({ ja: 'ふつうの状態', en: 'Default state' })}
                 placeholder={t({
-                  ja: '例: 納期を 1 日早めたい',
+                  ja: '例: 納期を1日早めたい',
                   en: 'Example: move the deadline up a day',
                 })}
               />
@@ -194,7 +194,7 @@ export function TextareaGuide() {
               </FieldLabel>
               <Textarea id="textarea-guide-comment-do" maxLength={500} />
               <FieldDescription>
-                {t({ ja: '500 字まで書けます。', en: 'Up to 500 characters.' })}
+                {t({ ja: '500字まで書けます。', en: 'Up to 500 characters.' })}
               </FieldDescription>
             </Field>
           </Example>
@@ -217,7 +217,7 @@ export function TextareaGuide() {
               <Textarea
                 id="textarea-guide-comment-dont"
                 placeholder={t({
-                  ja: '500 字まで。相手にも見えます。',
+                  ja: '500字まで。相手にも見えます。',
                   en: 'Up to 500 characters. The other person sees this.',
                 })}
               />

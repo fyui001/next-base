@@ -27,6 +27,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Spinner } from '@/components/ui/spinner'
 import { UserStatusBadge } from '@/components/users/UserStatusBadge'
+import { formatDate } from '@/lib/format'
 import type { User, UserStatus } from '@/repository/usersRepository'
 
 const FAILED = 'Sorry, the change could not be saved. Try again later.'
@@ -85,7 +86,7 @@ export default function UserDetailPage({
     { term: 'Email', value: user.email },
     { term: 'Role', value: user.role },
     { term: 'Status', value: <UserStatusBadge status={user.status} /> },
-    { term: 'Created', value: user.createdAt },
+    { term: 'Created', value: formatDate(user.createdAt) },
   ]
 
   return (

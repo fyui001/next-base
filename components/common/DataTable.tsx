@@ -24,6 +24,7 @@ import {
   ChevronUp,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { formatNumber } from '@/lib/format'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -87,7 +88,7 @@ export interface DataTableLabels {
 const DEFAULT_LABELS: DataTableLabels = {
   loading: 'Loading…',
   empty: 'No data',
-  total: (count) => `${count} total`,
+  total: (count) => `${formatNumber(count)} total`,
   perPage: 'Per page',
   pageSize: (size) => `${size} / page`,
   page: (current, last) => `${current} / ${last}`,
@@ -323,7 +324,7 @@ export default function DataTable<TData extends RowData>({
             {title}
             {pagination && (
               <Badge variant="secondary" className="text-xs font-normal">
-                {pagination.total}
+                {formatNumber(pagination.total)}
               </Badge>
             )}
           </CardTitle>

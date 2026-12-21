@@ -186,7 +186,7 @@ export function TimePickerGuide() {
         <div className="flex flex-wrap gap-8">
           <div className="grid gap-2">
             <Label id="guide-time-one">
-              {t({ ja: '1 分きざみ', en: 'Every minute' })}
+              {t({ ja: '1分きざみ', en: 'Every minute' })}
             </Label>
             <TimePicker
               aria-labelledby="guide-time-one"
@@ -196,7 +196,7 @@ export function TimePickerGuide() {
           </div>
           <div className="grid gap-2">
             <Label id="guide-time-fifteen">
-              {t({ ja: '15 分きざみ', en: 'Every 15 minutes' })}
+              {t({ ja: '15分きざみ', en: 'Every 15 minutes' })}
             </Label>
             <TimePicker
               aria-labelledby="guide-time-fifteen"

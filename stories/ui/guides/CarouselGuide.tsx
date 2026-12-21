@@ -239,7 +239,7 @@ const ITEMS: Text[] = [
 const DECK: { kicker: Text; title: Text; body: Text }[] = [
   {
     kicker: { ja: '四半期の振り返り', en: 'Quarterly review' },
-    title: { ja: '2026 年 第 3 四半期の結果', en: 'Q3 2026 results' },
+    title: { ja: '2026年第3四半期の結果', en: 'Q3 2026 results' },
     body: {
       ja: '製品、伸び、次の四半期の計画',
       en: 'Product, growth and the plan for next quarter',
@@ -247,7 +247,7 @@ const DECK: { kicker: Text; title: Text; body: Text }[] = [
   },
   {
     kicker: { ja: '売上', en: 'Revenue' },
-    title: { ja: '前の四半期から 18% 増', en: '+18% from last quarter' },
+    title: { ja: '前の四半期から18%増', en: '+18% from last quarter' },
     body: {
       ja: '新しい料金のプランが伸びを支えました',
       en: 'The new pricing plans carried the growth',
@@ -255,7 +255,7 @@ const DECK: { kicker: Text; title: Text; body: Text }[] = [
   },
   {
     kicker: { ja: '次の四半期', en: 'Next quarter' },
-    title: { ja: '第 4 四半期の計画', en: 'Plan for Q4' },
+    title: { ja: '第4四半期の計画', en: 'Plan for Q4' },
     body: {
       ja: '請求の作り直し、採用の遅れの解消、返答までの時間を半分に',
       en: 'Ship the new billing, close the hiring gap, cut response time in half',

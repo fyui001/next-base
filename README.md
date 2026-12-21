@@ -133,6 +133,10 @@ user) offers Undo instead of asking first, and an action that cannot be undone
 (deleting a user) asks in a dialog that names it. `/users/[id]` is the working
 example.
 
+`Patterns/Wording`: rules for the words on screens, with the date and number
+formats that `lib/format.ts` produces (`1 January 2026` in English,
+`2026/01/01` in Japanese).
+
 ## Adding a component
 
 ```bash

@@ -147,6 +147,11 @@ before changing the URL. Settings the server needs to render the first paint
   `notFound()` streamed inside one answers 200 instead of 404. Keep a list's
   `loading.tsx` in a route group with the list page
   (`app/(app)/users/(list)/`) so that it does not wrap `/users/[id]`.
+- Words on screens follow `Patterns/Wording` (SmartHR for Japanese; GOV.UK,
+  Carbon and NN/g for English): buttons say what they do, sentence case in
+  English, no space around digits and English words in Japanese. Dates,
+  ranges, numbers and times go through `lib/format.ts` (`formatDate`,
+  `formatDateRange`, `formatNumber`, `formatTime`), never a raw ISO string.
 - Storybook's preview page ships `<base target="_parent">`, which would open
   every link in a story in the whole Storybook window. `.storybook/preview.tsx`
   sets it to `_self`, so a placeholder `#` link stays inside the story.
