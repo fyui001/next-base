@@ -29,5 +29,3 @@ export const COLOR_THEMES = [
 ] as const
 
 export type ColorTheme = (typeof COLOR_THEMES)[number]
-
-export const COLOR_THEME: ColorTheme = 'blue'

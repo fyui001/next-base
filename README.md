@@ -88,7 +88,7 @@ the server; a no-flash inline script handles the `system` case before paint. Dro
 Tokens are standard shadcn `neutral` plus `success` / `warning` / `info` and
 `table-header`, exposed as Tailwind utilities (`bg-success`, `text-warning`, …).
 The main color is one of shadcn's themes, chosen by `COLOR_THEME` in
-`lib/theme.ts` (default `blue`); the values are in `app/color-themes.css`.
+`lib/color-theme.ts` (default `blue`); the values are in `app/color-themes.css`.
 
 ## Foundations
 
@@ -98,7 +98,7 @@ dark), type scale, spacing and component heights, radius and elevation, motion,
 icons, and breakpoints. Every page is written in Japanese and English; switch
 with the language button in the Storybook toolbar.
 
-Color values live in one place, `app/globals.css`. Screens use the token names.
+Color values live in one place, `app/foundations.css`. Screens use the token names.
 
 ## Component guidelines
 
@@ -154,6 +154,48 @@ screens.
 Then add a story under `stories/` (`title: 'UI/<Name>'`). For interaction or
 a11y assertions, use a `play` function with helpers from `storybook/test`. Run
 `task test:stories` to verify in a real browser.
+
+Then run `node scripts/registry.mjs` so that `registry.json` lists it (CI fails
+when it is out of date).
+
+## Using the components in another project
+
+The components are published as a [shadcn registry](https://ui.shadcn.com/docs/registry)
+next to the Storybook. Another Next.js project with Tailwind CSS v4 and the
+`base-rhea` style takes them with the shadcn CLI.
+
+Add the registry to its `components.json`:
+
+```json
+{
+  "registries": {
+    "@next-base": "https://fyui001.github.io/next-base/r/{name}.json"
+  }
+}
+```
+
+Take the foundations first. They are `app/foundations.css` (the tokens),
+`app/color-themes.css` (the main colors) and `lib/fonts.ts`:
+
+```bash
+npx shadcn add @next-base/foundations
+```
+
+Import `./foundations.css` from `app/globals.css` right after
+`@import 'tailwindcss'`, and in the root layout put `fontVariables` from
+`lib/fonts.ts` in the `<html>` class and the main color in
+`data-color-theme` (`blue`, for example).
+
+Then take any component by its name in Storybook. It brings the files it uses
+with it:
+
+```bash
+npx shadcn add @next-base/slider @next-base/data-table
+```
+
+To take a newer version later, run the same command with `--overwrite`. That
+replaces the files, so use them as they are and wrap them rather than editing
+them.
 
 ## Adding a list screen
 

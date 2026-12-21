@@ -5,7 +5,8 @@ import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { NO_FLASH_THEME_SCRIPT } from '@/components/theme/noFlashThemeScript'
 import { Toaster } from '@/components/ui/sonner'
 import { fontVariables } from '@/lib/fonts'
-import { COLOR_THEME, THEME_COOKIE, parseThemePreference } from '@/lib/theme'
+import { COLOR_THEME } from '@/lib/color-theme'
+import { THEME_COOKIE, parseThemePreference } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {

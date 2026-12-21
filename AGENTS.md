@@ -17,8 +17,8 @@ repository function + columns — not by re-deriving infrastructure.
   `lib/fonts.ts`).
 - **Theme**: custom light/dark/system (the root layout reads the cookie named
   in `lib/theme.ts`, plus a no-flash inline script for `system`). No
-  `next-themes`. The main color is one constant, `COLOR_THEME` in the same
-  file.
+  `next-themes`. The main color is one constant, `COLOR_THEME` in
+  `lib/color-theme.ts`.
 - **Components**: shadcn/ui set, built on Base UI (`@base-ui/react`) + lucide
   icons. No Radix.
 - **Table**: `@tanstack/react-table` v9 via a generic `DataTable`.
@@ -128,7 +128,7 @@ before changing the URL. Settings the server needs to render the first paint
   `Empty` in `DataTable`'s `empty` (a search with no results suggests changing
   it). `DataTable` turns its cells into skeletons one second after `loading`
   becomes true; anything else that shows a loading indicator wraps it in
-  `animate-appear-after-1s` (defined in `app/globals.css`) so that loads under
+  `animate-appear-after-1s` (defined in `app/foundations.css`) so that loads under
   a second show nothing. `app/(app)/error.tsx` shows `ServiceProblem` and
   `app/not-found.tsx` shows `PageNotFound` (`components/states/`), with the
   GOV.UK wording.
@@ -155,6 +155,18 @@ before changing the URL. Settings the server needs to render the first paint
 - Storybook's preview page ships `<base target="_parent">`, which would open
   every link in a story in the whole Storybook window. `.storybook/preview.tsx`
   sets it to `_self`, so a placeholder `#` link stays inside the story.
+
+**The registry**: `registry.json` lists every file under `components/ui`, the
+shared pieces (`DataTable`, the state pages, `lib/format.ts`,
+`hooks/useListUrlState.ts`, `lib/listQuery.ts`), everything they import, and a
+`foundations` item (`app/foundations.css`, `app/color-themes.css`,
+`lib/fonts.ts`). It is generated from the imports by `node scripts/registry.mjs`;
+never edit it by hand. Imports between these files use `@/`, not relative
+paths. `lib/color-theme.ts` is each project's own choice and is not
+distributed. The `Pages` workflow builds the items into
+https://fyui001.github.io/next-base/r/, and the `registry` CI job installs every
+item into an empty Next.js project and builds it
+(`scripts/check-registry-install.sh`).
 
 **Components the repository writes itself** live in `components/ui` next to
 the shadcn ones and are not overwritten by `shadcn add`. They are `slider.tsx`
@@ -189,11 +201,12 @@ rules for each. Follow them when writing screens:
 - `--font-weight-medium` is 501, not 500: LINE Seed JP has no 500 face and a
   weight above 500 falls to the next heavier one, so Japanese text gets the 700
   face while Inter, a variable font, stays visually at 500.
-- Color values are defined only in `app/globals.css` and
-  `app/color-themes.css`. Screen code uses the token names (`bg-primary`,
+- Color values are defined only in `app/foundations.css` and
+  `app/color-themes.css` (`app/globals.css` only imports Tailwind and
+  `foundations.css`). Screen code uses the token names (`bg-primary`,
   `text-muted-foreground`), never a raw value.
 - The main color (`primary`, `secondary`, `sidebar-primary` and their text
-  colors) is chosen by `COLOR_THEME` in `lib/theme.ts` (default `blue`); the
+  colors) is chosen by `COLOR_THEME` in `lib/color-theme.ts` (default `blue`); the
   root layout puts it on `<html data-color-theme>`. `app/color-themes.css`
   holds shadcn's theme values as shadcn generates them for `base-rhea` on
   `neutral`; the chart colors are not taken from the theme.

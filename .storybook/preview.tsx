@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/nextjs'
 import { useEffect } from 'react'
 import { fontVariables } from '../lib/fonts'
-import { COLOR_THEME } from '../lib/theme'
+import { COLOR_THEME } from '../lib/color-theme'
 import '../app/globals.css'
 import {
   ThemeProvider,

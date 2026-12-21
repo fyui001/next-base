@@ -41,3 +41,16 @@ jobs:
       - run: yarn playwright install --with-deps chromium
       - run: yarn build-storybook
       - run: yarn test-storybook:ci
+
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: 'yarn'
+      - run: yarn install --frozen-lockfile
+      - run: node scripts/registry.mjs --check
+      - run: npx shadcn build --output "$RUNNER_TEMP/registry"
+      - run: scripts/check-registry-install.sh "$RUNNER_TEMP/registry"
