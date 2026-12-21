@@ -384,10 +384,10 @@ export function ButtonGuide() {
           ))}
         </DocTable>
         <div className="flex flex-col gap-1 text-sm">
-          <p className="text-muted-foreground">
+          <p data-doc="p" className="text-muted-foreground">
             {t({ ja: '出典', en: 'Sources' })}
           </p>
-          <ul className="flex list-disc flex-col gap-1 pl-5">
+          <ul data-doc="list" className="flex list-disc flex-col gap-1 pl-5">
             {SOURCES.map((source) => (
               <li key={source.href}>
                 <a

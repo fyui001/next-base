@@ -21,6 +21,7 @@ import {
   DocSection,
   Example,
   Examples,
+  Note,
   SourcedRules,
   useT,
   type SourcedRule,
@@ -247,12 +248,12 @@ export function StatesGuide() {
             }}
           />
         </div>
-        <p className="text-sm text-muted-foreground">
-          {t({
+        <Note>
+          {{
             ja: '検索で 0 件のときの見本は、Pages/Users の NoResults にあります。',
             en: 'For a search that finds nothing, see NoResults under Pages/Users.',
-          })}
-        </p>
+          }}
+        </Note>
       </DocSection>
 
       <DocSection title={{ ja: '読み込み中', en: 'Loading' }}>

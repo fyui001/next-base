@@ -1199,6 +1199,409 @@
           "target": "~/types/dataTable.ts"
         }
       ]
+    },
+    {
+      "name": "rules",
+      "type": "registry:item",
+      "title": "Rules",
+      "description": "The foundations, screen patterns and component guidelines as Markdown, for people and coding agents.",
+      "files": [
+        {
+          "path": "storybook-static/rules/index.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/index.md"
+        },
+        {
+          "path": "storybook-static/rules/foundations-breakpoints.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/foundations-breakpoints.md"
+        },
+        {
+          "path": "storybook-static/rules/foundations-color.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/foundations-color.md"
+        },
+        {
+          "path": "storybook-static/rules/foundations-icons.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/foundations-icons.md"
+        },
+        {
+          "path": "storybook-static/rules/foundations-motion.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/foundations-motion.md"
+        },
+        {
+          "path": "storybook-static/rules/foundations-shape.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/foundations-shape.md"
+        },
+        {
+          "path": "storybook-static/rules/foundations-spacing.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/foundations-spacing.md"
+        },
+        {
+          "path": "storybook-static/rules/foundations-typography.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/foundations-typography.md"
+        },
+        {
+          "path": "storybook-static/rules/patterns-actions.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/patterns-actions.md"
+        },
+        {
+          "path": "storybook-static/rules/patterns-forms.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/patterns-forms.md"
+        },
+        {
+          "path": "storybook-static/rules/patterns-lists.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/patterns-lists.md"
+        },
+        {
+          "path": "storybook-static/rules/patterns-states.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/patterns-states.md"
+        },
+        {
+          "path": "storybook-static/rules/patterns-wording.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/patterns-wording.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-accordion.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-accordion.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-alert.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-alert.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-alertdialog.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-alertdialog.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-aspectratio.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-aspectratio.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-attachment.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-attachment.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-avatar.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-avatar.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-badge.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-badge.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-breadcrumb.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-breadcrumb.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-bubble.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-bubble.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-button.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-button.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-buttongroup.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-buttongroup.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-calendar.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-calendar.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-card.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-card.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-carousel.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-carousel.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-chart.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-chart.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-checkbox.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-checkbox.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-codeblock.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-codeblock.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-collapsible.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-collapsible.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-combobox.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-combobox.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-command.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-command.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-contextmenu.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-contextmenu.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-dialog.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-dialog.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-drawer.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-drawer.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-dropdownmenu.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-dropdownmenu.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-empty.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-empty.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-errorsummary.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-errorsummary.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-field.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-field.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-fileupload.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-fileupload.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-hovercard.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-hovercard.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-input.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-input.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-inputotp.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-inputotp.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-item.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-item.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-kbd.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-kbd.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-label.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-label.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-menubar.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-menubar.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-message.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-message.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-messagescroller.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-messagescroller.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-nativeselect.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-nativeselect.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-navigationmenu.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-navigationmenu.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-numberfield.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-numberfield.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-pagination.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-pagination.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-popover.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-popover.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-progress.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-progress.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-questionnaire.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-questionnaire.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-radiogroup.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-radiogroup.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-resizable.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-resizable.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-scrollarea.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-scrollarea.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-select.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-select.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-separator.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-separator.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-sheet.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-sheet.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-sidebar.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-sidebar.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-skeleton.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-skeleton.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-slider.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-slider.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-sonner.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-sonner.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-spinner.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-spinner.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-stepper.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-stepper.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-switch.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-switch.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-table.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-table.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-tabs.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-tabs.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-taginput.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-taginput.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-textarea.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-textarea.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-timepicker.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-timepicker.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-toggle.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-toggle.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-togglegroup.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-togglegroup.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-tooltip.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-tooltip.md"
+        },
+        {
+          "path": "storybook-static/rules/ui-tree.md",
+          "type": "registry:file",
+          "target": "~/docs/next-base/ui-tree.md"
+        }
+      ]
     }
   ]
 }

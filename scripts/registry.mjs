@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname } from 'node:path'
+import { rulePages } from './rule-pages.mjs'
 
 const NAMESPACE = '@next-base'
 const OUTPUT = 'registry.json'
@@ -119,7 +120,7 @@ function placement(path) {
 
 function nameItems(paths) {
   const names = new Map()
-  const taken = new Set([FOUNDATIONS.name])
+  const taken = new Set([FOUNDATIONS.name, 'rules'])
   for (const path of paths.filter((p) => p.startsWith('components/ui/'))) {
     const { name } = placement(path)
     names.set(path, name)
@@ -135,6 +136,19 @@ function nameItems(paths) {
     taken.add(unique)
   }
   return names
+}
+
+const RULES = {
+  name: 'rules',
+  type: 'registry:item',
+  title: 'Rules',
+  description:
+    'The foundations, screen patterns and component guidelines as Markdown, for people and coding agents.',
+  files: [{ file: 'index.md' }, ...rulePages()].map(({ file }) => ({
+    path: `storybook-static/rules/${file}`,
+    type: 'registry:file',
+    target: `~/docs/next-base/${file}`,
+  })),
 }
 
 function dependency(name) {
@@ -174,6 +188,7 @@ function build() {
         dependencies: FOUNDATIONS.dependencies.map(dependency),
       },
       ...items,
+      RULES,
     ],
   }
 }

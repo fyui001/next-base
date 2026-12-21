@@ -48,8 +48,12 @@ export function DocPage({
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-10 p-8 2xl:max-w-7xl">
       <header className="flex flex-col gap-2">
-        <h1 className="font-heading text-2xl font-medium">{t(title)}</h1>
-        <p className="text-base text-muted-foreground">{t(lead)}</p>
+        <h1 data-doc="h1" className="font-heading text-2xl font-medium">
+          {t(title)}
+        </h1>
+        <p data-doc="p" className="text-base text-muted-foreground">
+          {t(lead)}
+        </p>
       </header>
       {children}
     </main>
@@ -69,18 +73,29 @@ export function DocSection({
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h2 className="font-heading text-lg font-medium">{t(title)}</h2>
-        {lead && <p className="text-sm text-muted-foreground">{t(lead)}</p>}
+        <h2 data-doc="h2" className="font-heading text-lg font-medium">
+          {t(title)}
+        </h2>
+        {lead && <Note>{lead}</Note>}
       </div>
       {children}
     </section>
   )
 }
 
+export function Note({ children }: { children: Text }) {
+  const t = useT()
+  return (
+    <p data-doc="p" className="text-sm text-muted-foreground">
+      {t(children)}
+    </p>
+  )
+}
+
 export function Rules({ items }: { items: Text[] }) {
   const t = useT()
   return (
-    <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">
+    <ul data-doc="list" className="flex list-disc flex-col gap-2 pl-5 text-sm">
       {items.map((item) => (
         <li key={item.en}>{t(item)}</li>
       ))}
@@ -144,6 +159,7 @@ export function DocTable({
   return (
     <div className="overflow-x-auto rounded-xl border">
       <table
+        data-doc="table"
         className={cn(
           'w-full table-fixed text-left text-sm [&_th:first-child]:w-36 sm:[&_th:first-child]:w-44 [&_th:nth-child(2):not(:last-child)]:w-44',
           head.length > 2 && 'min-w-xl',
@@ -196,7 +212,7 @@ export interface SourcedRule {
 export function SourcedRules({ items }: { items: SourcedRule[] }) {
   const t = useT()
   return (
-    <ul className="flex list-disc flex-col gap-3 pl-5 text-sm">
+    <ul data-doc="list" className="flex list-disc flex-col gap-3 pl-5 text-sm">
       {items.map((item) => (
         <li key={item.text.en}>
           <span className="flex flex-col gap-0.5">
@@ -227,7 +243,10 @@ export function Example({
       <div className="flex min-h-28 flex-wrap items-center justify-center gap-2 bg-muted/40 p-6">
         {children}
       </div>
-      <figcaption className="flex flex-col gap-1 border-t p-3 text-sm">
+      <figcaption
+        data-doc="example"
+        className="flex flex-col gap-1 border-t p-3 text-sm"
+      >
         <span
           className={
             good ? 'font-medium text-success' : 'font-medium text-destructive'
@@ -251,6 +270,7 @@ export function Examples({ children }: { children: React.ReactNode }) {
 export function Code({ children }: { children: string }) {
   return (
     <pre
+      data-doc="code"
       tabIndex={0}
       className="overflow-x-auto rounded-xl border bg-muted/40 p-4 font-mono text-xs leading-5"
     >
