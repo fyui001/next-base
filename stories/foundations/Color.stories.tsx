@@ -180,12 +180,12 @@ const GROUPS: Group[] = [
 
 const RULES: Text[] = [
   {
-    ja: '色は名前で使います。bg-primary や text-muted-foreground のように書き、色の値を画面のコードに直に書きません。値は app/globals.css にあり、primary などの主な色だけは app/color-themes.css にあります。',
-    en: 'Use colors by name, such as bg-primary or text-muted-foreground. Never write a color value in screen code. Values live in app/globals.css, except the main colors such as primary, which live in app/color-themes.css.',
+    ja: '色は名前で使います。bg-primary や text-muted-foreground のように書き、色の値を画面のコードに直に書きません。値は app/foundations.css にあり、primary などの主な色だけは app/color-themes.css にあります。',
+    en: 'Use colors by name, such as bg-primary or text-muted-foreground. Never write a color value in screen code. Values live in app/foundations.css, except the main colors such as primary, which live in app/color-themes.css.',
   },
   {
-    ja: '主な色は lib/theme.ts の COLOR_THEME で選びます。既定は blue です。選べるのは shadcn のテーマと同じ名前と値で、替えるときはこの 1 語だけを書き換えます。',
-    en: 'Choose the main color with COLOR_THEME in lib/theme.ts. The default is blue. The choices are shadcn’s themes with the same names and values; to change it, edit that one word.',
+    ja: '主な色は lib/color-theme.ts の COLOR_THEME で選びます。既定は blue です。選べるのは shadcn のテーマと同じ名前と値で、替えるときはこの 1 語だけを書き換えます。',
+    en: 'Choose the main color with COLOR_THEME in lib/color-theme.ts. The default is blue. The choices are shadcn’s themes with the same names and values; to change it, edit that one word.',
   },
   {
     ja: '地と字は組で使います。bg-primary の上の字は text-primary-foreground です。別の組の字を載せると、ダークモードで読めなくなります。',

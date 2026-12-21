@@ -75,8 +75,8 @@ const SHADOWS: { className: string; use: Text }[] = [
 
 const RULES: Text[] = [
   {
-    ja: '角の丸みは rounded-lg から rounded-3xl の名前で選びます。もとの値は app/globals.css の --radius の 1 つで、ほかの段はそこから計算しています。',
-    en: 'Pick a radius by name, rounded-lg to rounded-3xl. They are all computed from one value, --radius in app/globals.css.',
+    ja: '角の丸みは rounded-lg から rounded-3xl の名前で選びます。もとの値は app/foundations.css の --radius の 1 つで、ほかの段はそこから計算しています。',
+    en: 'Pick a radius by name, rounded-lg to rounded-3xl. They are all computed from one value, --radius in app/foundations.css.',
   },
   {
     ja: '入れ子にするときは、内側の角を外側より 1 段小さくします。同じ丸みを重ねると、内側が太って見えます。',
