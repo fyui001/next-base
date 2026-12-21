@@ -299,7 +299,7 @@ function RoleTable({ group }: { group: Group }) {
 
   return (
     <div className="overflow-x-auto rounded-xl border">
-      <table className="w-full table-fixed text-left text-sm">
+      <table data-doc="table" className="w-full table-fixed text-left text-sm">
         <thead className="bg-table-header text-table-header-foreground">
           <tr>
             <th scope="col" className="w-32 px-3 py-2 font-medium">

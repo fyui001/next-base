@@ -197,6 +197,20 @@ To take a newer version later, run the same command with `--overwrite`. That
 replaces the files, so use them as they are and wrap them rather than editing
 them.
 
+The rules in Storybook (Foundations, Patterns and every component's
+Guidelines) are also published as Markdown in English, for coding agents:
+<https://fyui001.github.io/next-base/rules/index.md>, with
+<https://fyui001.github.io/next-base/llms.txt> listing them. To keep a copy in
+the project, take the `rules` item. It writes them to `docs/next-base/`:
+
+```bash
+npx shadcn add @next-base/rules --overwrite
+```
+
+Then point the project's `CLAUDE.md` or `AGENTS.md` at them, for example:
+"Build screens with the next-base components and follow
+`docs/next-base/index.md`."
+
 ## Adding a list screen
 
 The example `/users` screen shows the full flow. To add your own (e.g. `posts`):

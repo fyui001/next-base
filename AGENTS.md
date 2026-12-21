@@ -212,6 +212,15 @@ rules for each. Follow them when writing screens:
   `neutral`; the chart colors are not taken from the theme.
 - Sizes, spacing, radii and durations come from the scales on those pages; no
   arbitrary values such as `text-[13px]` or `p-[13px]`.
+- The rules are also published as Markdown in English at
+  https://fyui001.github.io/next-base/rules/index.md, and the registry item
+  `rules` copies them into another project's `docs/next-base/`.
+  `scripts/agent-rules.mjs` builds them from the built Storybook: it reads only
+  the elements DocKit marks with `data-doc` (headings, `Note`, `Rules`,
+  `SourcedRules`, `DocTable`, `Example` captions and `Code`), so prose written
+  outside those helpers does not reach the Markdown. The pages it reads are the
+  `Foundations/*` and `Patterns/*` stories and every `Guidelines` story
+  (`scripts/rule-pages.mjs`).
 - The pages are stories in `stories/foundations/`, written with the helpers in
   `stories/docs/DocKit.tsx`. Every text is given in Japanese and English
   (`{ ja, en }`); the Storybook toolbar switches the language.
