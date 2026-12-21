@@ -106,6 +106,7 @@ export interface DataTableProps<TData extends RowData> {
   empty?: ReactNode
   title?: string
   headerActions?: ReactNode
+  toolbar?: ReactNode
   sortState?: SortState
   onSortChange?: (sortKey: string, sortDirection: SortDirection) => void
   pagination?: PaginationState
@@ -250,6 +251,7 @@ export default function DataTable<TData extends RowData>({
   empty,
   title,
   headerActions,
+  toolbar,
   sortState,
   onSortChange,
   pagination,
@@ -341,6 +343,8 @@ export default function DataTable<TData extends RowData>({
           </CardAction>
         </CardHeader>
       )}
+
+      {toolbar && <CardContent>{toolbar}</CardContent>}
 
       <CardContent className="min-h-0 flex-1 p-0">
         <p role="status" className="sr-only">

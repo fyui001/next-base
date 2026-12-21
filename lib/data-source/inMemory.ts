@@ -52,6 +52,12 @@ export function createInMemoryDataSource(
     return entry
   }
 
+  function indexOf(entry: Collection<unknown>, id: string): number {
+    return entry.records.findIndex(
+      (r) => String(getField(r, entry.idField)) === id,
+    )
+  }
+
   return {
     async list<T>(collection: string, query: ListQuery): Promise<Page<T>> {
       const entry = requireCollection(collection)
@@ -70,16 +76,35 @@ export function createInMemoryDataSource(
 
     async find<T>(collection: string, id: string): Promise<T | null> {
       const entry = requireCollection(collection)
-      const found = entry.records.find(
-        (r) => String(getField(r, entry.idField)) === id,
-      )
-      return (found as T) ?? null
+      const index = indexOf(entry, id)
+      return index === -1 ? null : (entry.records[index] as T)
     },
 
     async count(collection: string, where?: Record<string, string>) {
       return requireCollection(collection).records.filter((r) =>
         matchesExactly(r, where),
       ).length
+    },
+
+    async update<T>(
+      collection: string,
+      id: string,
+      patch: Record<string, unknown>,
+    ): Promise<T | null> {
+      const entry = requireCollection(collection)
+      const index = indexOf(entry, id)
+      if (index === -1) return null
+      const updated = { ...(entry.records[index] as object), ...patch }
+      entry.records[index] = updated
+      return updated as T
+    },
+
+    async remove(collection: string, id: string): Promise<boolean> {
+      const entry = requireCollection(collection)
+      const index = indexOf(entry, id)
+      if (index === -1) return false
+      entry.records.splice(index, 1)
+      return true
     },
   }
 }

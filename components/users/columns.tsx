@@ -1,19 +1,19 @@
-import { Badge } from '@/components/ui/badge'
+import Link from 'next/link'
 import type { DataTableColumnDef } from '@/components/common/DataTable'
+import { UserStatusBadge } from '@/components/users/UserStatusBadge'
 import type { User, UserStatus } from '@/repository/usersRepository'
-
-const STATUS_STYLES: Record<UserStatus, string> = {
-  active: 'border-transparent bg-success text-success-foreground',
-  invited: 'border-transparent bg-info text-info-foreground',
-  suspended: 'border-transparent bg-warning text-warning-foreground',
-}
 
 export const userColumns: DataTableColumnDef<User>[] = [
   {
     accessorKey: 'name',
     header: 'Name',
-    cell: ({ getValue }) => (
-      <span className="font-medium">{String(getValue())}</span>
+    cell: ({ getValue, row }) => (
+      <Link
+        href={`/users/${row.original.id}`}
+        className="font-medium underline-offset-4 hover:underline"
+      >
+        {String(getValue())}
+      </Link>
     ),
     meta: {
       sticky: 'left',
@@ -35,10 +35,9 @@ export const userColumns: DataTableColumnDef<User>[] = [
   {
     accessorKey: 'status',
     header: 'Status',
-    cell: ({ getValue }) => {
-      const status = getValue() as UserStatus
-      return <Badge className={STATUS_STYLES[status]}>{status}</Badge>
-    },
+    cell: ({ getValue }) => (
+      <UserStatusBadge status={getValue() as UserStatus} />
+    ),
     meta: { minWidthPx: 130, sortingField: 'status' },
   },
   {

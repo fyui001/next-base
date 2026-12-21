@@ -132,6 +132,21 @@ before changing the URL. Settings the server needs to render the first paint
   a second show nothing. `app/(app)/error.tsx` shows `ServiceProblem` and
   `app/not-found.tsx` shows `PageNotFound` (`components/states/`), with the
   GOV.UK wording.
+- Lists and detail screens follow `Patterns/Lists`: the search goes in
+  `DataTable`'s `toolbar` (under the title, on the left), and one record's
+  details are a `dl` of name and value rows (`UserDetailPage`). Actions follow
+  `Patterns/Actions`: a reversible action runs at once and its toast offers
+  Undo and stays until closed (`duration: Infinity`, `closeButton`); an action
+  that cannot be undone asks first in an `AlertDialog` whose title and button
+  name it. Writes go through `DataSource.update` and `DataSource.remove`, and
+  the server actions are in `app/(app)/users/actions.ts`. A server action is
+  a public endpoint: next-base has no sign-in, so these check only their
+  input. A project that adds sign-in checks the caller's permission at the
+  top of every server action that changes data.
+- A `loading.tsx` wraps every route below it in a Suspense boundary, and a
+  `notFound()` streamed inside one answers 200 instead of 404. Keep a list's
+  `loading.tsx` in a route group with the list page
+  (`app/(app)/users/(list)/`) so that it does not wrap `/users/[id]`.
 - Storybook's preview page ships `<base target="_parent">`, which would open
   every link in a story in the whole Storybook window. `.storybook/preview.tsx`
   sets it to `_self`, so a placeholder `#` link stays inside the story.
