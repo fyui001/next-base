@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/nextjs-vite'
 import { useEffect } from 'react'
 import { fontVariables } from '../lib/fonts'
 import { COLOR_THEME } from '../lib/color-theme'
+import { a11yRules } from './a11y'
 import '../app/globals.css'
 import {
   ThemeProvider,
@@ -63,7 +64,8 @@ const preview: Preview = {
       appDirectory: true,
     },
     a11y: {
-      test: 'todo',
+      test: 'error',
+      config: { rules: a11yRules },
     },
   },
   globalTypes: {

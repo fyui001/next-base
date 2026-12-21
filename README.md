@@ -262,8 +262,9 @@ tables, and pages stay untouched.
 ## Verification
 
 Component verification is Storybook's Vitest addon: it renders every story in
-headless Chromium (via Playwright) and runs each story's `play` function and
-a11y checks. It runs in Docker:
+headless Chromium (via Playwright), once in light mode and once in dark mode,
+and runs each story's `play` function and the accessibility checks (axe). An
+accessibility violation fails the test. It runs in Docker:
 
 ```bash
 task test:stories

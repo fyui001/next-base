@@ -137,8 +137,8 @@ const WORDING: Text[] = [
 
 const A11Y: Text[] = [
   {
-    ja: 'FieldLabel の htmlFor と入力欄の id を合わせて、ラベルを読み上げの名前にします。',
-    en: 'Match htmlFor on FieldLabel with the input’s id so the label becomes the spoken name.',
+    ja: 'FieldLabel の htmlFor と入力欄の id を合わせて、ラベルを読み上げの名前にします。選択肢の一覧にも、同じ名前を ComboboxList の aria-label で渡します。',
+    en: 'Match htmlFor on FieldLabel with the input’s id so the label becomes the spoken name. Give the list of options the same name with aria-label on ComboboxList.',
   },
   {
     ja: '字を打つと一覧が開いて絞り込まれます。下の矢印キーでも開きます。上下の矢印キーで選択肢を移り、Enter で選びます。Esc で一覧を閉じます。',
@@ -174,7 +174,7 @@ import { Field, FieldLabel } from '@/components/ui/field'
     />
     <ComboboxContent>
       <ComboboxEmpty>見つかりませんでした</ComboboxEmpty>
-      <ComboboxList>
+      <ComboboxList aria-label="都道府県">
         {(item: string) => (
           <ComboboxItem key={item} value={item}>
             {item}
@@ -249,7 +249,7 @@ function SingleExample({
           <ComboboxEmpty>
             {t({ ja: '見つかりませんでした', en: 'No results found' })}
           </ComboboxEmpty>
-          <ComboboxList>
+          <ComboboxList aria-label={t(label)}>
             {(item: string) => (
               <ComboboxItem key={item} value={item}>
                 {item}
@@ -302,7 +302,7 @@ function MultipleExample({ items }: { items: string[] }) {
           <ComboboxEmpty>
             {t({ ja: '見つかりませんでした', en: 'No results found' })}
           </ComboboxEmpty>
-          <ComboboxList>
+          <ComboboxList aria-label={t({ ja: '配送先', en: 'Delivery areas' })}>
             {(item: string) => (
               <ComboboxItem key={item} value={item}>
                 {item}

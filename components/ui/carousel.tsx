@@ -778,11 +778,12 @@ function CarouselFullscreen({
   )
 }
 
-function CarouselMarkers({ className, ...props }: React.ComponentProps<'nav'>) {
+function CarouselMarkers({ className, ...props }: React.ComponentProps<'div'>) {
   const { labels, pages, page, scrollToPage } = useCarousel()
 
   return (
-    <nav
+    <div
+      role="group"
       data-slot="carousel-markers"
       aria-label={labels.markers}
       className={cn(
@@ -804,7 +805,7 @@ function CarouselMarkers({ className, ...props }: React.ComponentProps<'nav'>) {
           <span className="h-2 w-2 rounded-full bg-control-border group-aria-[current=true]/marker:w-5 group-aria-[current=true]/marker:bg-primary motion-safe:transition-all" />
         </button>
       ))}
-    </nav>
+    </div>
   )
 }
 

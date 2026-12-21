@@ -65,7 +65,7 @@ before changing the URL. Settings the server needs to render the first paint
   `shadcn add` (generated code uses double-quote/semi and will fail lint).
 - `shadcn add` and `shadcn init --reinstall` overwrite files in `components/ui`.
   These carry local changes that must be put back afterwards:
-  `table.tsx` (`containerClassName`), `sonner.tsx` (reads the theme from
+  `table.tsx` (`containerClassName`, `containerProps`), `sonner.tsx` (reads the theme from
   `components/theme/ThemeProvider`, not `next-themes`), and the form controls
   `input.tsx`, `input-group.tsx`, `select.tsx`, `textarea.tsx`, `checkbox.tsx`
   and `radio-group.tsx` (`border-control-border` instead of
@@ -153,6 +153,24 @@ before changing the URL. Settings the server needs to render the first paint
   English, no space around digits and English words in Japanese. Dates,
   ranges, numbers and times go through `lib/format.ts` (`formatDate`,
   `formatDateRange`, `formatNumber`, `formatTime`), never a raw ISO string.
+- Every story is a test twice, in light and dark (`vitest.config.ts` sets the
+  `theme` global per project), and an accessibility violation fails it
+  (`a11y: { test: 'error' }` in `.storybook/preview.tsx`). Fix the markup
+  rather than turning a rule off. `.storybook/a11y.ts` narrows two axe rules,
+  and a story that sets its own `a11y.config.rules` spreads `a11yRules` first:
+  `aria-hidden-focus` skips Base UI's focus guards and what Base UI hides while
+  a popup is open (`data-base-ui-inert`), and `label-content-name-mismatch`
+  skips an open tree item, whose children's text is not its own name.
+- Link text uses `text-link`, never `text-primary`: `primary` is a surface
+  color and too dark to read as text in dark mode. `--link` is the primary
+  color in light mode and the primary color mixed half with white in dark mode.
+- A scroll area with nothing focusable inside needs `tabIndex={0}`, a role and
+  a name so that the keyboard can scroll it. `DataTable` does this for its
+  table (named by `title`, or `labels.table`).
+- Name a combobox's list of options with `aria-label` on `ComboboxList`, the
+  same name as the field's label. Base UI does not name it.
+- A screen with two calendars passes each a different `labels.labelNav`, so
+  that their month navigation landmarks differ.
 - Storybook's preview page ships `<base target="_parent">`, which would open
   every link in a story in the whole Storybook window. `.storybook/preview.tsx`
   sets it to `_self`, so a placeholder `#` link stays inside the story.
@@ -280,5 +298,5 @@ The design-system work continues in this order:
 7. Components the repository builds itself on Base UI primitives, starting with
    a slider and a carousel (done).
 8. Screen patterns (list, form, empty/loading/error) and wording rules (done).
-9. Enforcement in CI — a11y as errors, visual comparison, token lint.
+9. Enforcement in CI — a11y as errors in light and dark (done), visual comparison, token lint.
 10. Distribution — a public Storybook, a shadcn registry, agent-facing docs (done).

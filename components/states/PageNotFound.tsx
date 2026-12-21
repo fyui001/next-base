@@ -20,7 +20,7 @@ export function PageNotFound({
       <p className="text-base">{labels.pasted}</p>
       <Link
         href={home}
-        className="text-base underline underline-offset-4 hover:text-primary"
+        className="text-base underline underline-offset-4 hover:text-link"
       >
         {labels.home}
       </Link>

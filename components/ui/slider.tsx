@@ -35,6 +35,7 @@ function Slider({
   return (
     <SliderContext value={context}>
       <SliderPrimitive.Root
+        aria-disabled={props.disabled || undefined}
         data-slot="slider"
         min={min}
         max={max}

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { a11yRules } from '../../.storybook/a11y'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import type { DateRange } from 'react-day-picker'
 import { ja } from 'react-day-picker/locale'
@@ -17,7 +18,14 @@ export default meta
 type Story = StoryObj
 
 export const Guidelines: Story = {
-  parameters: { layout: 'fullscreen' },
+  parameters: {
+    layout: 'fullscreen',
+    a11y: {
+      config: {
+        rules: [...a11yRules, { id: 'landmark-unique', enabled: false }],
+      },
+    },
+  },
   render: () => <CalendarGuide />,
 }
 

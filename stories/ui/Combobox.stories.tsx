@@ -66,7 +66,7 @@ function Single({
         />
         <ComboboxContent>
           <ComboboxEmpty>{empty}</ComboboxEmpty>
-          <ComboboxList>
+          <ComboboxList aria-label="Framework">
             {(item: string) => (
               <ComboboxItem key={item} value={item}>
                 {item}
@@ -217,7 +217,7 @@ function Multiple() {
         </ComboboxChips>
         <ComboboxContent anchor={anchor}>
           <ComboboxEmpty>No framework found.</ComboboxEmpty>
-          <ComboboxList>
+          <ComboboxList aria-label="Frameworks">
             {(item: string) => (
               <ComboboxItem key={item} value={item}>
                 {item}
@@ -277,7 +277,7 @@ export const Grouped: Story = {
         <ComboboxInput id="produce" placeholder="Select an item" />
         <ComboboxContent>
           <ComboboxEmpty>Nothing found.</ComboboxEmpty>
-          <ComboboxList>
+          <ComboboxList aria-label="Produce">
             {(group: (typeof GROUPS)[number], index: number) => (
               <Fragment key={group.value}>
                 {index > 0 && <ComboboxSeparator />}
