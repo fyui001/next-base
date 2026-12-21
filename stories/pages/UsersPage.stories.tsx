@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
+import { getRouter } from '@storybook/nextjs/navigation.mock'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import AppShell from '@/components/layout/AppShell'
 import UsersListPage from '@/components/page-component/UsersListPage'
 import { userSeed } from '@/repository/usersSeed'
@@ -32,4 +34,31 @@ export const Default: Story = {
       <UsersListPage data={data} />
     </AppShell>
   ),
+}
+
+export const SearchKeepsASortMadeWhileWaiting: Story = {
+  render: () => (
+    <AppShell>
+      <UsersListPage data={data} />
+    </AppShell>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const replace = getRouter().replace
+    await userEvent.type(
+      canvas.getByRole('searchbox', { name: /search users by name/i }),
+      'a',
+    )
+    await userEvent.click(canvas.getByRole('button', { name: 'Role' }))
+    await waitFor(() =>
+      expect(replace).toHaveBeenLastCalledWith(
+        expect.stringContaining('name=a'),
+        expect.anything(),
+      ),
+    )
+    expect(replace).toHaveBeenLastCalledWith(
+      expect.stringContaining('sort=role'),
+      expect.anything(),
+    )
+  },
 }

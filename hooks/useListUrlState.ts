@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useTransition } from 'react'
+import { useEffect, useMemo, useRef, useTransition } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import {
   PER_PAGE_COOKIE,
@@ -15,17 +15,23 @@ export function useListUrlState(config: ListConfig) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const [pending, startTransition] = useTransition()
+  const latestQuery = useRef(searchParams.toString())
   const { page, sort, filters } = useMemo(
     () => readListParams(searchParams, config),
     [searchParams, config],
   )
 
+  useEffect(() => {
+    latestQuery.current = searchParams.toString()
+  }, [searchParams])
+
   function navigate(mutate: (params: URLSearchParams) => void, push: boolean) {
-    const params = new URLSearchParams(searchParams.toString())
+    const current = latestQuery.current
+    const params = new URLSearchParams(current)
     mutate(params)
     const query = params.toString()
     const href = query ? `${pathname}?${query}` : pathname
-    const current = searchParams.toString()
+    latestQuery.current = query
     startTransition(() => {
       if (query === current) router.refresh()
       else if (push) router.push(href, { scroll: false })
