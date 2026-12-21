@@ -23,8 +23,9 @@ repository function + columns — not by re-deriving infrastructure.
   icons. No Radix.
 - **Table**: `@tanstack/react-table` v9 via a generic `DataTable`.
 - **Forms**: react-hook-form + zod + `@hookform/resolvers` (shadcn `field` with react-hook-form's `Controller`).
-- **Catalog & verification**: Storybook 10 (`@storybook/nextjs`, `addon-a11y`)
-  verified with `@storybook/test-runner` (Playwright-powered).
+- **Catalog & verification**: Storybook 10 (`@storybook/nextjs-vite`,
+  `addon-a11y`); every story runs as a test with `@storybook/addon-vitest` in
+  headless Chromium (`vitest.config.ts`).
 
 ## Architecture
 
@@ -235,17 +236,17 @@ docker compose exec app yarn typecheck   # tsc --noEmit
 docker compose exec app yarn build       # next build
 ```
 
-Component verification (Playwright-powered, via the Storybook test-runner):
+Component verification (every story as a Vitest test in headless Chromium):
 
 ```bash
-task test:stories                        # build-storybook + serve + test-storybook
+task test:stories                        # yarn test-storybook in the Playwright image
 ```
 
 The `Pages` workflow builds Storybook on every push to `master` and publishes
 it at https://fyui001.github.io/next-base/.
 
-GitHub Actions runs `lint`, `typecheck` and `stories` (build Storybook, then the
-test-runner) on push/PR to `master`.
+GitHub Actions runs `lint`, `typecheck` and `stories` (`yarn test-storybook`)
+on push/PR to `master`.
 
 ## Docker Config
 
@@ -263,7 +264,7 @@ http://localhost:8080
 ## Implementation Phases
 
 0. Walking skeleton — Docker/tsconfig pre-flight, Tailwind v4 + tokens, shadcn +
-   button, theme infra, Storybook + test-runner green (gate).
+   button, theme infra, Storybook + its tests green (gate).
 1. Component breadth — form controls, data display, overlays + menus (each with
    stories).
 2. Layer structure + generic DataTable + an example `/users` list page proving
@@ -280,4 +281,4 @@ The design-system work continues in this order:
    a slider and a carousel (done).
 8. Screen patterns (list, form, empty/loading/error) and wording rules (done).
 9. Enforcement in CI — a11y as errors, visual comparison, token lint.
-10. Distribution — a public Storybook, a shadcn registry, agent-facing docs.
+10. Distribution — a public Storybook, a shadcn registry, agent-facing docs (done).

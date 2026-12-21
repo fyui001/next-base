@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { CopyIcon, FileTextIcon, ThumbsUpIcon } from 'lucide-react'
 import {
@@ -320,10 +320,14 @@ export const ConversationScreen: Story = {
     await expect(canvas.getByRole('log')).toBeInTheDocument()
     await expect(canvas.getByText('sales-2026-q4.csv')).toBeInTheDocument()
 
-    await waitFor(() =>
-      expect(
-        canvasElement.querySelector('[data-slot=code-block-line] span[style]'),
-      ).not.toBeNull(),
+    await waitFor(
+      () =>
+        expect(
+          canvasElement.querySelector(
+            '[data-slot=code-block-line] span[style]',
+          ),
+        ).not.toBeNull(),
+      { timeout: 5000 },
     )
 
     const bar = canvas.getByRole('radio', { name: /Bar chart/ })

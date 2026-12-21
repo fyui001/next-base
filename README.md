@@ -20,8 +20,8 @@ The Storybook, with every component and the rules for using it, is published at
   `next-themes`)
 - **@tanstack/react-table v9** via a generic `DataTable`
 - **react-hook-form + zod** for forms
-- **Storybook 10** + `@storybook/test-runner` (Playwright-powered) for the
-  catalog and verification
+- **Storybook 10** for the catalog, with every story run as a test by
+  Storybook's Vitest addon in headless Chromium
 
 ## Getting started
 
@@ -41,7 +41,7 @@ docker compose exec app yarn lint        # eslint + prettier:check   (task lint)
 docker compose exec app yarn typecheck   # tsc --noEmit              (task typecheck)
 docker compose exec app yarn build       # next build
 docker compose exec app yarn storybook   # Storybook dev on :6006
-task test:stories                        # build + run the Storybook test-runner
+task test:stories                        # run every story as a test
 ```
 
 ## Project structure
@@ -261,9 +261,9 @@ tables, and pages stay untouched.
 
 ## Verification
 
-Component verification is the Storybook test-runner: it renders every story in a
-real browser (via Playwright) and runs each story's `play`/a11y checks. It runs
-in Docker against a built, statically-served Storybook:
+Component verification is Storybook's Vitest addon: it renders every story in
+headless Chromium (via Playwright) and runs each story's `play` function and
+a11y checks. It runs in Docker:
 
 ```bash
 task test:stories

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { BoldIcon, BookmarkIcon, ItalicIcon } from 'lucide-react'
 import { expect, userEvent, within } from 'storybook/test'
 import { Toggle } from '@/components/ui/toggle'

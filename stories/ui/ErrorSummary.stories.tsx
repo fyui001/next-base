@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { ErrorSummary } from '@/components/ui/error-summary'
 import { Field, FieldLabel } from '@/components/ui/field'

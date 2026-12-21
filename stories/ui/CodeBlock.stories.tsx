@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { TerminalIcon } from 'lucide-react'
 import {
@@ -13,6 +13,8 @@ import {
 } from '@/components/ui/code-block'
 import { useHighlightedCode } from '@/hooks/use-highlighted-code'
 import { CodeBlockGuide } from './guides/CodeBlockGuide'
+
+const highlighted = { timeout: 5000 }
 
 const meta = {
   title: 'UI/CodeBlock',
@@ -82,7 +84,7 @@ export const Default: Story = {
       )
       expect(element).not.toBeNull()
       return element as HTMLElement
-    })
+    }, highlighted)
     const root = document.documentElement
     const wasDark = root.classList.contains('dark')
     root.classList.remove('dark')

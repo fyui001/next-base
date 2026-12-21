@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { ExampleForm } from '@/components/forms/ExampleForm'
 import type { SaveProfileResult } from '@/lib/profile'

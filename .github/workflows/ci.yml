@@ -39,8 +39,7 @@ jobs:
           cache: 'yarn'
       - run: yarn install --frozen-lockfile
       - run: yarn playwright install --with-deps chromium
-      - run: yarn build-storybook
-      - run: yarn test-storybook:ci
+      - run: yarn test-storybook
 
   registry:
     runs-on: ubuntu-latest
