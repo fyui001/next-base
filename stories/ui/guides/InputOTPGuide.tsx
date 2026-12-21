@@ -267,7 +267,7 @@ export function InputOTPGuide() {
               id="guide-otp-do"
               label={label}
               hint={t({
-                ja: '携帯電話に届いた 6 桁のコード',
+                ja: '携帯電話に届いた6桁のコード',
                 en: 'The 6-digit code sent to your phone',
               })}
               split

@@ -298,7 +298,7 @@ export function FieldGuide() {
               </FieldDescription>
               <FieldError>
                 {t({
-                  ja: '2 字以上で入力してください。',
+                  ja: '2字以上で入力してください。',
                   en: 'Use at least 2 characters.',
                 })}
               </FieldError>

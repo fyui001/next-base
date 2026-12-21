@@ -195,8 +195,8 @@ export function AlertGuide() {
             </AlertTitle>
             <AlertDescription>
               {t({
-                ja: '2 時から 4 時まで止まります。保存した内容は消えません。',
-                en: 'The service stops from 2:00 to 4:00. Saved work is kept.',
+                ja: '2:00〜4:00は止まります。保存した内容は消えません。',
+                en: 'The service stops from 2am to 4am. Saved work is kept.',
               })}
             </AlertDescription>
           </Alert>

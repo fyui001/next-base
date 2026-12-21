@@ -101,7 +101,7 @@ export function HoverCardGuide() {
   const t = useT()
   const name = t({ ja: '佐藤 花', en: 'Hana Sato' })
   const role = t({
-    ja: 'デザインの担当。2024 年 3 月から。',
+    ja: 'デザインの担当。2024年3月から。',
     en: 'Design lead. Joined in March 2024.',
   })
   return (
@@ -189,7 +189,7 @@ export function HoverCardGuide() {
                 <div className="flex flex-col gap-3">
                   <p className="font-medium">{name}</p>
                   <Button size="sm">
-                    {t({ ja: 'フォローする', en: 'Follow' })}
+                    {t({ ja: 'フォロー', en: 'Follow' })}
                   </Button>
                 </div>
               </HoverCardContent>

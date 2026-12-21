@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { DataTableColumnDef } from '@/components/common/DataTable'
 import { UserStatusBadge } from '@/components/users/UserStatusBadge'
+import { formatDate } from '@/lib/format'
 import type { User, UserStatus } from '@/repository/usersRepository'
 
 export const userColumns: DataTableColumnDef<User>[] = [
@@ -43,6 +44,7 @@ export const userColumns: DataTableColumnDef<User>[] = [
   {
     accessorKey: 'createdAt',
     header: 'Created',
+    cell: ({ getValue }) => formatDate(String(getValue())),
     meta: { minWidthPx: 140, sortingField: 'createdAt' },
   },
 ]

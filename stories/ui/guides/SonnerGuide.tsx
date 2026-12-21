@@ -293,7 +293,7 @@ export function SonnerGuide() {
                     }),
                     {
                       description: t({
-                        ja: '7 日以内にカードの情報を更新しないと、アカウントが止まります。設定の「お支払い」から更新してください。',
+                        ja: '7日以内にカードの情報を更新しないと、アカウントが止まります。設定の「お支払い」から更新してください。',
                         en: 'Your account will be suspended unless you update your card within seven days. Update it under Billing in settings.',
                       }),
                     },

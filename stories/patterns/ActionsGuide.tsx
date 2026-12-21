@@ -135,7 +135,7 @@ function ToastSketch({ message }: { message: Text }) {
 
 const DELETE_TITLE: Text = { ja: 'ユーザーの削除', en: 'Delete user' }
 const DELETE_BODY: Text = {
-  ja: 'Avery Adams を削除します。この操作は元に戻せません。',
+  ja: 'Avery Adamsを削除します。この操作は元に戻せません。',
   en: 'Avery Adams will be deleted. This cannot be undone.',
 }
 
@@ -233,7 +233,7 @@ export function ActionsGuide() {
           >
             <ToastSketch
               message={{
-                ja: 'Avery Adams を停止しました',
+                ja: 'Avery Adamsを停止しました',
                 en: 'Avery Adams was suspended',
               }}
             />
@@ -249,7 +249,7 @@ export function ActionsGuide() {
             <DialogSketch
               title={{ ja: '完了しました', en: 'Done' }}
               body={{
-                ja: 'Avery Adams を停止しました。',
+                ja: 'Avery Adamsを停止しました。',
                 en: 'Avery Adams was suspended.',
               }}
             >

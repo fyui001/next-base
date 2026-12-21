@@ -187,7 +187,7 @@ export function MessageGuide() {
               <Bubble variant="muted">
                 <BubbleContent>
                   {t({
-                    ja: '金曜にベータ版を出し、2 週間意見を集めることに決まりました。',
+                    ja: '金曜にベータ版を出し、2週間意見を集めることに決まりました。',
                     en: 'The team agreed to ship the beta on Friday and collect feedback for two weeks.',
                   })}
                 </BubbleContent>

@@ -161,7 +161,7 @@ function LoadingDemo() {
   return (
     <div className="flex flex-col items-start gap-3">
       <Button variant="outline" onClick={load} disabled={loading}>
-        {t({ ja: '3 秒かけて読み込む', en: 'Load for 3 seconds' })}
+        {t({ ja: '3秒かけて読み込む', en: 'Load for 3 seconds' })}
       </Button>
       <div className="flex h-64 w-full flex-col">
         <DataTable

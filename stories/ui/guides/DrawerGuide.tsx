@@ -178,10 +178,10 @@ function GoalDrawer({
       <DrawerTrigger render={<Button variant="outline">{trigger}</Button>} />
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>{t({ ja: '1 日の目標', en: 'Daily goal' })}</DrawerTitle>
+          <DrawerTitle>{t({ ja: '1日の目標', en: 'Daily goal' })}</DrawerTitle>
           <DrawerDescription>
             {t({
-              ja: '1 日に歩く歩数を決めます。',
+              ja: '1日に歩く歩数を決めます。',
               en: 'Set how many steps to walk a day.',
             })}
           </DrawerDescription>

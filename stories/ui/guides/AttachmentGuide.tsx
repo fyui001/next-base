@@ -284,7 +284,7 @@ export function AttachmentGuide() {
                 <AttachmentTitle>report.xlsx</AttachmentTitle>
                 <AttachmentDescription>
                   {t({
-                    ja: '10 MB 以下のファイルにしてください',
+                    ja: '10MB以下のファイルにしてください',
                     en: 'Choose a file of 10 MB or less',
                   })}
                 </AttachmentDescription>

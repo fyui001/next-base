@@ -247,7 +247,7 @@ export function ItemGuide() {
               <ItemTitle>{t({ ja: 'セキュリティ', en: 'Security' })}</ItemTitle>
               <ItemDescription>
                 {t({
-                  ja: 'パスワード、2 段階のサインイン、ログイン中の端末',
+                  ja: 'パスワード、2段階のサインイン、ログイン中の端末',
                   en: 'Password, two-factor sign-in, sessions',
                 })}
               </ItemDescription>
