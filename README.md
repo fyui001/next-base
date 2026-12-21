@@ -46,7 +46,7 @@ task test:stories                        # build + run the Storybook test-runner
 ```
 app/(app)/layout.tsx                      Wraps the app routes in the AppShell
 app/(app)/{module}/page.tsx               Server Component: reads the URL and cookies, calls a repository
-components/layout/{AppShell,SideNav}.tsx  Sidebar + header chrome; navConfig.tsx lists nav items
+components/layout/AppShell.tsx           shadcn Sidebar + header chrome; navConfig.tsx lists nav items
 components/page-component/{Module}*.tsx   Client: renders the data it is given; changes the URL
 components/{feature}/columns.tsx          ColumnDef[] for DataTable
 components/common/DataTable.tsx           Generic table (sticky header, relative widths, fill&scroll)
@@ -64,7 +64,7 @@ The `@/*` import alias maps to the repo root (`@/components/ui/button`, …).
 
 ## App shell
 
-Routes under `app/(app)/` render inside `AppShell` (collapsible sidebar +
+Routes under `app/(app)/` render inside `AppShell` (the shadcn `Sidebar`, collapsible to icons +
 header + a fill main area). The example screens — `/dashboard`, `/users`,
 `/settings` — all live there; list pages fill the viewport and scroll
 internally. The header shows the page title, derived from the active item in

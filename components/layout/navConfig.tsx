@@ -13,5 +13,3 @@ export const NAV_ITEMS: NavItem[] = [
 ]
 
 export const APP_NAME = 'next-base'
-
-export const SIDEBAR_COOKIE = 'next-base-sidebar-collapsed'

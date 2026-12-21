@@ -85,7 +85,7 @@ before changing the URL. Settings the server needs to render the first paint
   `progress.tsx` and `accordion.tsx` (motion behind `motion-safe:`),
   `resizable.tsx` (sizes from className), `combobox.tsx` (`clearLabel`,
   `triggerLabel`, `removeLabel`), `calendar.tsx` (the day button's ref),
-  `sidebar.tsx` (`label`, `labels`), `code-block.tsx`, `message-scroller.tsx`
+  `sidebar.tsx` (`label`, `labels`, reads the cookie name from `lib/sidebar.ts` so the server can read it too, writes the cookie through `lib/cookie.ts`), `code-block.tsx`, `message-scroller.tsx`
   and `questionnaire.tsx` (words as props), `field.tsx` (only the label turns
   red when invalid), `empty.tsx` (`EmptyTitle` is a heading), `item.tsx`
   (no dead `line-clamp-1`) and `hooks/use-mobile.ts` (`useSyncExternalStore`).

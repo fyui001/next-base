@@ -7,6 +7,7 @@ import {
   readListParams,
   type ListConfig,
 } from '@/lib/listQuery'
+import { writeCookie } from '@/lib/cookie'
 import type { SortDirection } from '@/types/dataTable'
 
 export function useListUrlState(config: ListConfig) {
@@ -58,7 +59,7 @@ export function useListUrlState(config: ListConfig) {
   }
 
   function onPerPageChange(perPage: number) {
-    document.cookie = `${PER_PAGE_COOKIE}=${perPage}; path=/; max-age=31536000; SameSite=Lax`
+    writeCookie(PER_PAGE_COOKIE, String(perPage))
     navigate((params) => params.delete('page'), false)
   }
 

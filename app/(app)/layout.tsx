@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers'
 import AppShell from '@/components/layout/AppShell'
-import { SIDEBAR_COOKIE } from '@/components/layout/navConfig'
+import { SIDEBAR_COOKIE_NAME } from '@/lib/sidebar'
 
 export default async function AppLayout({
   children,
@@ -9,7 +9,9 @@ export default async function AppLayout({
 }) {
   const cookieStore = await cookies()
   return (
-    <AppShell defaultCollapsed={cookieStore.get(SIDEBAR_COOKIE)?.value === '1'}>
+    <AppShell
+      defaultOpen={cookieStore.get(SIDEBAR_COOKIE_NAME)?.value !== 'false'}
+    >
       {children}
     </AppShell>
   )

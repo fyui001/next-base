@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { writeCookie } from '@/lib/cookie'
 import { THEME_COOKIE, type ThemeMode, type ThemePreference } from '@/lib/theme'
 
 export type { ThemePreference } from '@/lib/theme'
@@ -61,7 +62,7 @@ export function ThemeProvider({
       mode,
       preference,
       setPreference: (next) => {
-        document.cookie = `${THEME_COOKIE}=${next};path=/;max-age=31536000;SameSite=Lax`
+        writeCookie(THEME_COOKIE, next)
         const nextMode = resolveMode(next)
         setPreferenceState(next)
         setMode(nextMode)
