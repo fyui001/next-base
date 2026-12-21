@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
+import { fn } from 'storybook/test'
 import AppShell from '@/components/layout/AppShell'
 import {
   Card,
@@ -32,7 +33,7 @@ export const Default: Story = {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ExampleForm />
+            <ExampleForm onSave={fn(async () => ({ ok: true as const }))} />
           </CardContent>
         </Card>
       </div>

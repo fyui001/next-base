@@ -7,6 +7,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { ExampleForm } from '@/components/forms/ExampleForm'
+import { saveProfile } from './actions'
 
 export const metadata: Metadata = { title: 'Settings' }
 
@@ -19,7 +20,7 @@ export default function SettingsPage() {
           <CardDescription>Update your public profile details.</CardDescription>
         </CardHeader>
         <CardContent>
-          <ExampleForm />
+          <ExampleForm onSave={saveProfile} />
         </CardContent>
       </Card>
     </div>

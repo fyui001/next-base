@@ -40,6 +40,8 @@ const preview: Preview = {
             'Icons',
             'Breakpoints',
           ],
+          'Patterns',
+          ['Forms'],
           'Pages',
           'Layout',
           'Common',

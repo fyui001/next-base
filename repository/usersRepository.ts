@@ -41,3 +41,10 @@ export function countUsers(
 ): Promise<number> {
   return dataSource.count(COLLECTION, where)
 }
+
+export async function isEmailInUse(
+  dataSource: DataSource,
+  email: string,
+): Promise<boolean> {
+  return (await dataSource.count(COLLECTION, { email })) > 0
+}
