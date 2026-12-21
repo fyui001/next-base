@@ -236,8 +236,12 @@ export function SwitchGuide() {
           <Example
             kind="do"
             caption={{
-              ja: 'ラベルは名詞で書き、オンにすると起きることを下に書きます。',
-              en: 'A noun for the label, and what turning it on does below.',
+              ja: 'オンにすると何が起きるかを書きます。',
+              en: 'Say what turning it on does.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Toggle-Switch Guidelines',
+              href: 'https://www.nngroup.com/articles/toggle-switch-guidelines/',
             }}
           >
             <div className="w-72">
@@ -260,8 +264,12 @@ export function SwitchGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: 'ラベルに「オフにする」と書くと、いまオンなのかオフなのかを読み違えます。',
-              en: 'A label that says “turn off” makes people misread whether it is on or off.',
+              ja: 'ラベルに「オフにする」のような動詞を使いません。',
+              en: 'Do not use a verb such as “Turn off” in the label.',
+            }}
+            source={{
+              label: 'Carbon Design System — Toggle usage',
+              href: 'https://carbondesignsystem.com/components/toggle/usage/',
             }}
           >
             <div className="w-72">
@@ -281,6 +289,10 @@ export function SwitchGuide() {
             caption={{
               ja: 'ボタンを押して保存するフォームでは Checkbox を使います。',
               en: 'In a form saved with a button, use Checkbox.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Toggle-Switch Guidelines',
+              href: 'https://www.nngroup.com/articles/toggle-switch-guidelines/',
             }}
           >
             <div className="flex w-72 flex-col gap-4">
@@ -303,6 +315,10 @@ export function SwitchGuide() {
             caption={{
               ja: '保存のボタンがあるフォームに Switch を置くと、切り替えただけで反映されたように見えます。',
               en: 'A switch in a form with a save button looks as if flipping it already applied the change.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Toggle-Switch Guidelines',
+              href: 'https://www.nngroup.com/articles/toggle-switch-guidelines/',
             }}
           >
             <div className="flex w-72 flex-col gap-4">

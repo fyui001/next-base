@@ -20,11 +20,18 @@ export const SwitchesTheme: Story = {
     const root = canvasElement.ownerDocument.documentElement
 
     await userEvent.click(canvas.getByRole('button', { name: /toggle theme/i }))
-    await userEvent.click(await body.findByRole('menuitem', { name: /dark/i }))
+    await userEvent.click(
+      await body.findByRole('menuitemradio', { name: /dark/i }),
+    )
     await waitFor(() => expect(root).toHaveClass('dark'))
 
     await userEvent.click(canvas.getByRole('button', { name: /toggle theme/i }))
-    await userEvent.click(await body.findByRole('menuitem', { name: /light/i }))
+    await expect(
+      await body.findByRole('menuitemradio', { name: /dark/i }),
+    ).toHaveAttribute('aria-checked', 'true')
+    await userEvent.click(
+      await body.findByRole('menuitemradio', { name: /light/i }),
+    )
     await waitFor(() => expect(root).not.toHaveClass('dark'))
   },
 }

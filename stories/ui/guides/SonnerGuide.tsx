@@ -206,6 +206,10 @@ export function SonnerGuide() {
                 ja: '何が起きたかを短く伝えます。',
                 en: 'Say briefly what happened.',
               }}
+              source={{
+                label: 'Carbon Design System — Notification usage',
+                href: 'https://carbondesignsystem.com/components/notification/usage/',
+              }}
             >
               <Button
                 variant="outline"
@@ -224,6 +228,10 @@ export function SonnerGuide() {
                 ja: '「エラーが発生しました」だけでは、何が失敗して次に何をすればよいか分かりません。',
                 en: '“An error occurred” does not say what failed or what to do next.',
               }}
+              source={{
+                label: 'Nielsen Norman Group — Error-Message Guidelines',
+                href: 'https://www.nngroup.com/articles/error-message-guidelines/',
+              }}
             >
               <Button
                 variant="outline"
@@ -241,6 +249,10 @@ export function SonnerGuide() {
               caption={{
                 ja: '取り消せる操作は確認を挟まずに実行し、「元に戻す」を付けます。',
                 en: 'Do a reversible action without confirming, and offer “Undo”.',
+              }}
+              source={{
+                label: 'Nielsen Norman Group — Confirmation Dialogs',
+                href: 'https://www.nngroup.com/articles/confirmation-dialog/',
               }}
             >
               <Button
@@ -263,8 +275,12 @@ export function SonnerGuide() {
             <Example
               kind="dont"
               caption={{
-                ja: '読んでから対応してほしい長い内容を入れません。読み終わる前に消えます。',
-                en: 'Do not put in long text that needs a response. It disappears before it is read.',
+                ja: 'トーストの文は 2 行までにします。トーストは数秒で消えます。',
+                en: 'Keep toast text to two lines. A toast disappears after a few seconds.',
+              }}
+              source={{
+                label: 'Carbon Design System — Notification usage',
+                href: 'https://carbondesignsystem.com/components/notification/usage/',
               }}
             >
               <Button
@@ -292,6 +308,10 @@ export function SonnerGuide() {
               caption={{
                 ja: '時間のかかる処理は toast.promise で、途中と結果を 1 つのトーストで伝えます。',
                 en: 'For a long task, toast.promise reports progress and the result in one toast.',
+              }}
+              source={{
+                label: 'shadcn/ui — Sonner',
+                href: 'https://ui.shadcn.com/docs/components/sonner',
               }}
             >
               <Button

@@ -136,6 +136,10 @@ export function AspectRatioGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'MDN — Understanding aspect ratios',
+              href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_sizing/Understanding_aspect-ratio',
+            }}
             caption={{
               ja: '動画の枠を先に取っておき、読み込みで画面がずれないようにします。',
               en: 'Reserve the video frame first, so loading does not shift the layout.',
@@ -147,25 +151,6 @@ export function AspectRatioGuide() {
                 className="flex items-center justify-center rounded-xl bg-muted text-sm text-muted-foreground"
               >
                 16 / 9
-              </AspectRatio>
-            </div>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '文章を入れると、幅が狭いときにはみ出します。',
-              en: 'Text inside overflows when the width is narrow.',
-            }}
-          >
-            <div className="w-40">
-              <AspectRatio
-                ratio={16 / 9}
-                className="overflow-hidden rounded-xl bg-muted p-2 text-sm"
-              >
-                {t({
-                  ja: 'この説明は枠より長いので、下が切れて読めなくなります。',
-                  en: 'This text is longer than the frame, so its end is cut off and cannot be read.',
-                })}
               </AspectRatio>
             </div>
           </Example>

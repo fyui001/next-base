@@ -180,30 +180,14 @@ export function ScrollAreaGuide() {
       <DocSection title={{ ja: 'よい例とよくない例', en: 'Do and don’t' }}>
         <Examples>
           <Example
-            kind="do"
-            caption={{
-              ja: '見出しを枠の外に置き、枠の高さを決めて、一覧だけをスクロールさせます。',
-              en: 'Keep the heading outside the box, fix the height, and let only the list scroll.',
-            }}
-          >
-            <div className="flex w-56 flex-col gap-2">
-              <p className="text-sm font-medium">
-                {t({ ja: '通知', en: 'Notifications' })}
-              </p>
-              <ScrollArea
-                role="region"
-                aria-label={t({ ja: '通知', en: 'Notifications' })}
-                className="h-40 rounded-md border"
-              >
-                <Lines count={12} label={notice} />
-              </ScrollArea>
-            </div>
-          </Example>
-          <Example
             kind="dont"
             caption={{
               ja: '枠の中に枠を入れると、どちらがスクロールするのか分からなくなります。',
               en: 'A box inside a box makes it unclear which one scrolls.',
+            }}
+            source={{
+              label: 'Apple Human Interface Guidelines — Scroll views',
+              href: 'https://developer.apple.com/design/human-interface-guidelines/scroll-views',
             }}
           >
             <ScrollArea

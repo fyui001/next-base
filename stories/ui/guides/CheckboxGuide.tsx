@@ -199,6 +199,10 @@ export function CheckboxGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Nielsen Norman Group — Checkboxes vs. Radio Buttons',
+              href: 'https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/',
+            }}
             caption={{
               ja: 'ラベルは、チェックを入れると起きることを肯定の形で書きます。',
               en: 'The label states, positively, what a tick means.',
@@ -218,6 +222,10 @@ export function CheckboxGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Nielsen Norman Group — Checkboxes vs. Radio Buttons',
+              href: 'https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/',
+            }}
             caption={{
               ja: '否定の形のラベルは、チェックを入れるとどうなるのかを読み違えます。',
               en: 'A negative label makes people misread what a tick does.',
@@ -237,6 +245,10 @@ export function CheckboxGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'GOV.UK Design System — Checkboxes',
+              href: 'https://design-system.service.gov.uk/components/checkboxes/',
+            }}
             caption={{
               ja: 'いくつか並べるときは、何について選ぶのかを見出しにします。',
               en: 'A list of checkboxes gets a heading that says what they are about.',
@@ -270,6 +282,10 @@ export function CheckboxGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'GOV.UK Design System — Checkboxes',
+              href: 'https://design-system.service.gov.uk/components/checkboxes/',
+            }}
             caption={{
               ja: '1 つしか選べないものを Checkbox で並べません。RadioGroup を使います。',
               en: 'Do not list options that allow only one choice as checkboxes. Use RadioGroup.',
@@ -297,6 +313,10 @@ export function CheckboxGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'shadcn/ui — Field',
+              href: 'https://ui.shadcn.com/docs/components/field',
+            }}
             caption={{
               ja: '補足は FieldContent の中で、ラベルの下に FieldDescription で書きます。',
               en: 'Extra detail goes below the label, as FieldDescription inside FieldContent.',
@@ -324,6 +344,10 @@ export function CheckboxGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'WCAG 2.2 — Understanding 3.3.2 Labels or Instructions',
+              href: 'https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html',
+            }}
             caption={{
               ja: '見えるラベルのない Checkbox は、何を選ぶのかが分かりません。',
               en: 'A checkbox with no visible label does not say what it selects.',

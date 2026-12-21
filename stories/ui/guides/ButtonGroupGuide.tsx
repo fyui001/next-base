@@ -262,6 +262,10 @@ export function ButtonGroupGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Atlassian Design — Button group',
+              href: 'https://atlassian.design/components/button/button-group/usage',
+            }}
             caption={{
               ja: '同じメッセージに対する操作をつなぎます。',
               en: 'Join actions on the same message.',
@@ -275,20 +279,6 @@ export function ButtonGroupGuide() {
               </Button>
               <Button variant="outline">
                 {t({ ja: '後で', en: 'Snooze' })}
-              </Button>
-            </ButtonGroup>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '削除と保存のように重さの違う操作をつなぐと、押し間違えやすくなります。',
-              en: 'Joining actions of different weight, such as delete and save, invites the wrong press.',
-            }}
-          >
-            <ButtonGroup>
-              <Button variant="outline">{t({ ja: '保存', en: 'Save' })}</Button>
-              <Button variant="outline">
-                {t({ ja: '削除', en: 'Delete' })}
               </Button>
             </ButtonGroup>
           </Example>

@@ -444,6 +444,10 @@ export function CarouselGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Nielsen Norman Group — Designing Effective Carousels',
+              href: 'https://www.nngroup.com/articles/designing-effective-carousels/',
+            }}
             caption={{
               ja: '前後のボタンと点の両方を出し、あと何枚あるかが分かるようにします。',
               en: 'Show both the buttons and the dots, so that people can tell how many slides there are.',
@@ -455,6 +459,10 @@ export function CarouselGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Nielsen Norman Group — Designing Effective Carousels',
+              href: 'https://www.nngroup.com/articles/designing-effective-carousels/',
+            }}
             caption={{
               ja: 'ボタンも点も無いと、続きがあることに気づけません。',
               en: 'With neither buttons nor dots, nobody notices that there is more.',

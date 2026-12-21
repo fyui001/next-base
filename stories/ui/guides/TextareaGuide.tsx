@@ -1,9 +1,4 @@
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from '@/components/ui/field'
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
 import {
   Code,
@@ -188,6 +183,10 @@ export function TextareaGuide() {
               ja: '字数の上限は、入力欄の下に書いておきます。',
               en: 'State the length limit below the box.',
             }}
+            source={{
+              label: 'GOV.UK Design System — Character count',
+              href: 'https://design-system.service.gov.uk/components/character-count/',
+            }}
           >
             <Field className="w-64">
               <FieldLabel htmlFor="textarea-guide-comment-do">
@@ -204,6 +203,11 @@ export function TextareaGuide() {
             caption={{
               ja: '注意書きを placeholder に書くと、書き始めたときに読めなくなります。',
               en: 'Instructions in the placeholder cannot be read once typing starts.',
+            }}
+            source={{
+              label:
+                'Nielsen Norman Group — Placeholders in Form Fields Are Harmful',
+              href: 'https://www.nngroup.com/articles/form-design-placeholders/',
             }}
           >
             <Field className="w-64">
@@ -225,6 +229,10 @@ export function TextareaGuide() {
               ja: '長い文には Textarea を使います。',
               en: 'Use Textarea for long text.',
             }}
+            source={{
+              label: 'GOV.UK Design System — Textarea',
+              href: 'https://design-system.service.gov.uk/components/textarea/',
+            }}
           >
             <Field className="w-64">
               <FieldLabel htmlFor="textarea-guide-reason-do">
@@ -245,18 +253,16 @@ export function TextareaGuide() {
               ja: '1 行で済む内容に Textarea を使うと、長い文を求められているように見えます。',
               en: 'A textarea for one-line content looks like a request for a long answer.',
             }}
+            source={{
+              label: 'GOV.UK Design System — Textarea',
+              href: 'https://design-system.service.gov.uk/components/textarea/',
+            }}
           >
-            <Field data-invalid className="w-64">
+            <Field className="w-64">
               <FieldLabel htmlFor="textarea-guide-name-dont">
                 {t({ ja: '表示名', en: 'Display name' })}
               </FieldLabel>
-              <Textarea id="textarea-guide-name-dont" aria-invalid />
-              <FieldError>
-                {t({
-                  ja: '表示名を入力してください。',
-                  en: 'Enter a display name.',
-                })}
-              </FieldError>
+              <Textarea id="textarea-guide-name-dont" />
             </Field>
           </Example>
         </Examples>

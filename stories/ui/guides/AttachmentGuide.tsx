@@ -267,9 +267,13 @@ export function AttachmentGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Carbon Design System — File uploader',
+              href: 'https://carbondesignsystem.com/components/file-uploader/usage/',
+            }}
             caption={{
-              ja: '失敗したら、理由とやり直すボタンを出します。',
-              en: 'On failure, show the reason and a button to try again.',
+              ja: '失敗したら、どうすれば直るかを書きます。',
+              en: 'On failure, say how to fix it.',
             }}
           >
             <Attachment state="error">
@@ -279,7 +283,10 @@ export function AttachmentGuide() {
               <AttachmentContent>
                 <AttachmentTitle>report.xlsx</AttachmentTitle>
                 <AttachmentDescription>
-                  {t({ ja: '10 MB を超えています', en: 'Larger than 10 MB' })}
+                  {t({
+                    ja: '10 MB 以下のファイルにしてください',
+                    en: 'Choose a file of 10 MB or less',
+                  })}
                 </AttachmentDescription>
               </AttachmentContent>
               <AttachmentActions>
@@ -293,6 +300,10 @@ export function AttachmentGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'WCAG 2.2 — Understanding Use of Color',
+              href: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
+            }}
             caption={{
               ja: '色だけ変えて理由を書かないと、何が起きたか分かりません。',
               en: 'Changing only the color, without a reason, leaves people guessing.',

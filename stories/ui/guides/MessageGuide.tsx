@@ -15,8 +15,6 @@ import {
   DocPage,
   DocSection,
   DocTable,
-  Example,
-  Examples,
   Rules,
   TokenName,
   useT,
@@ -209,67 +207,6 @@ export function MessageGuide() {
             </MessageContent>
           </Message>
         </MessageGroup>
-      </DocSection>
-
-      <DocSection title={{ ja: 'よい例とよくない例', en: 'Do and don’t' }}>
-        <Examples>
-          <Example
-            kind="do"
-            caption={{
-              ja: '自分の発言は右、相手の発言は左に寄せ、色も変えます。',
-              en: 'Put one’s own turns on the right and the other side’s on the left, in different colors.',
-            }}
-          >
-            <MessageGroup className="w-64">
-              <Message align="end">
-                <MessageContent>
-                  <Bubble>
-                    <BubbleContent>
-                      {t({ ja: '届いた?', en: 'Got it?' })}
-                    </BubbleContent>
-                  </Bubble>
-                </MessageContent>
-              </Message>
-              <Message>
-                <MessageContent>
-                  <Bubble variant="muted">
-                    <BubbleContent>
-                      {t({ ja: '届きました', en: 'Yes, got it' })}
-                    </BubbleContent>
-                  </Bubble>
-                </MessageContent>
-              </Message>
-            </MessageGroup>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '両方を同じ側、同じ色にすると、だれの発言か分かりません。',
-              en: 'With both on the same side in the same color, nobody can tell who said what.',
-            }}
-          >
-            <MessageGroup className="w-64">
-              <Message>
-                <MessageContent>
-                  <Bubble variant="muted">
-                    <BubbleContent>
-                      {t({ ja: '届いた?', en: 'Got it?' })}
-                    </BubbleContent>
-                  </Bubble>
-                </MessageContent>
-              </Message>
-              <Message>
-                <MessageContent>
-                  <Bubble variant="muted">
-                    <BubbleContent>
-                      {t({ ja: '届きました', en: 'Yes, got it' })}
-                    </BubbleContent>
-                  </Bubble>
-                </MessageContent>
-              </Message>
-            </MessageGroup>
-          </Example>
-        </Examples>
       </DocSection>
 
       <DocSection title={{ ja: '文言', en: 'Wording' }}>

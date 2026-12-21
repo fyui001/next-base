@@ -229,24 +229,31 @@ export function CalendarGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'MDN — lang',
+              href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang',
+            }}
             caption={{
-              ja: '画面の言葉に合わせて locale を渡し、選べない日を外します。',
-              en: 'Pass the locale of the screen and rule out days that cannot be picked.',
+              ja: '画面の言葉に合わせて locale を渡します。カレンダーの lang がそろい、読み上げが正しく発音されます。',
+              en: 'Pass the locale of the screen. It sets the calendar’s lang, so screen readers pronounce it correctly.',
             }}
           >
             <Calendar
               mode="single"
               locale={ja}
               defaultMonth={EXAMPLE_DAY}
-              disabled={{ dayOfWeek: [0, 6] }}
               className="rounded-lg border"
             />
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'MDN — lang',
+              href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang',
+            }}
             caption={{
-              ja: '日本語の画面で locale を渡さないと、月の名前も曜日も読み上げも英語のままです。',
-              en: 'Without a locale on a Japanese screen, the month, the weekdays and the spoken words all stay in English.',
+              ja: '日本語の画面で locale を渡さないと、カレンダーの lang が英語のままで、読み上げの発音が合いません。',
+              en: 'Without a locale on a Japanese screen, the calendar’s lang stays English and screen readers pronounce it wrongly.',
             }}
           >
             <Calendar

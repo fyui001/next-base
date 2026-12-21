@@ -236,6 +236,10 @@ export function ButtonGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Carbon Design System — Button',
+              href: 'https://carbondesignsystem.com/components/button/usage/',
+            }}
             caption={{
               ja: '主な操作は 1 つだけにし、ほかは outline にします。',
               en: 'One primary action; the rest are outline.',
@@ -248,6 +252,10 @@ export function ButtonGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Carbon Design System — Button',
+              href: 'https://carbondesignsystem.com/components/button/usage/',
+            }}
             caption={{
               ja: '主な操作をいくつも並べると、どれを押せばよいか分かりません。',
               en: 'Several primary buttons hide which one to press.',
@@ -259,6 +267,10 @@ export function ButtonGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'Carbon Design System — Button',
+              href: 'https://carbondesignsystem.com/components/button/usage/',
+            }}
             caption={{
               ja: 'ラベルは、押すと起きることを書きます。',
               en: 'The label says what pressing it does.',
@@ -274,6 +286,11 @@ export function ButtonGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label:
+                'Nielsen Norman Group — Confirmation Dialogs Can Prevent User Errors',
+              href: 'https://www.nngroup.com/articles/confirmation-dialog/',
+            }}
             caption={{
               ja: '「はい」「いいえ」では、問いを読み直さないと何が起きるか分かりません。',
               en: '“Yes” and “No” force people to re-read the question.',
@@ -286,9 +303,13 @@ export function ButtonGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'Carbon Design System — Button',
+              href: 'https://carbondesignsystem.com/components/button/usage/',
+            }}
             caption={{
-              ja: 'アイコンは字の前に 1 つ。意味を補うときだけ付けます。',
-              en: 'One icon before the label, only when it adds meaning.',
+              ja: 'アイコンは、操作に直接関わるときだけ付けます。',
+              en: 'Add an icon only when it relates directly to the action.',
             }}
           >
             <Button>
@@ -302,6 +323,10 @@ export function ButtonGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Carbon Design System — Button',
+              href: 'https://carbondesignsystem.com/components/button/usage/',
+            }}
             caption={{
               ja: '目立たせるために destructive を使いません。赤は消す操作だけです。',
               en: 'Do not use destructive to draw attention. Red is for deleting only.',

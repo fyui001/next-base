@@ -138,6 +138,10 @@ export function HoverCardGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Base UI — Preview Card',
+              href: 'https://base-ui.com/react/components/preview-card',
+            }}
             caption={{
               ja: '人の名前のリンクに、その人の短い紹介を出します。紹介はリンク先のページにもあります。',
               en: 'Show a short profile on a person’s name. The profile page has the same facts.',
@@ -165,6 +169,10 @@ export function HoverCardGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Base UI — Preview Card',
+              href: 'https://base-ui.com/react/components/preview-card',
+            }}
             caption={{
               ja: 'カードにボタンを置いても、キーボードでは押せません。Popover にします。',
               en: 'A button in the card cannot be reached with the keyboard. Use Popover.',

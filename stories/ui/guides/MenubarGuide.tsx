@@ -178,8 +178,12 @@ export function MenubarGuide() {
           <Example
             kind="do"
             caption={{
-              ja: 'よく知られた並びと名前を使い、ショートカットを右に出します。',
-              en: 'Use the familiar order and names, and show shortcuts on the right.',
+              ja: 'メニューは見慣れた順(ファイル、編集、表示)に並べ、決まったショートカットを使えるようにします。',
+              en: 'Keep the standard menus in their familiar order (File, Edit, View), and support the standard shortcuts.',
+            }}
+            source={{
+              label: 'Apple Human Interface Guidelines — The menu bar',
+              href: 'https://developer.apple.com/design/human-interface-guidelines/the-menu-bar',
             }}
           >
             <Menubar aria-label={t({ ja: 'エディタ', en: 'Editor' })}>
@@ -212,35 +216,6 @@ export function MenubarGuide() {
                 <MenubarContent>
                   <MenubarItem>{t({ ja: '拡大', en: 'Zoom in' })}</MenubarItem>
                   <MenubarItem>{t({ ja: '縮小', en: 'Zoom out' })}</MenubarItem>
-                </MenubarContent>
-              </MenubarMenu>
-            </Menubar>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: 'ページを移るリンクをメニューバーに入れません。NavigationMenu にします。',
-              en: 'Do not put links to pages in a menubar. Use NavigationMenu.',
-            }}
-          >
-            <Menubar aria-label={t({ ja: 'サイト', en: 'Site' })}>
-              <MenubarMenu>
-                <MenubarTrigger>
-                  {t({ ja: '製品', en: 'Products' })}
-                </MenubarTrigger>
-                <MenubarContent>
-                  <MenubarItem>{t({ ja: '料金', en: 'Pricing' })}</MenubarItem>
-                  <MenubarItem>
-                    {t({ ja: '事例', en: 'Customers' })}
-                  </MenubarItem>
-                </MenubarContent>
-              </MenubarMenu>
-              <MenubarMenu>
-                <MenubarTrigger>
-                  {t({ ja: '会社', en: 'Company' })}
-                </MenubarTrigger>
-                <MenubarContent>
-                  <MenubarItem>{t({ ja: '採用', en: 'Careers' })}</MenubarItem>
                 </MenubarContent>
               </MenubarMenu>
             </Menubar>

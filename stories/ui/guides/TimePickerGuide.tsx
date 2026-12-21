@@ -260,29 +260,14 @@ export function TimePickerGuide() {
       <DocSection title={{ ja: 'よい例とよくない例', en: 'Do and don’t' }}>
         <Examples>
           <Example
-            kind="do"
-            caption={{
-              ja: '予約の枠が 15 分ごとなら、minuteStep を 15 にします。',
-              en: 'If bookings start every 15 minutes, set minuteStep to 15.',
-            }}
-          >
-            <div className="grid gap-2">
-              <Label id="guide-time-do">
-                {t({ ja: '予約の時刻', en: 'Booking time' })}
-              </Label>
-              <TimePicker
-                aria-labelledby="guide-time-do"
-                defaultValue="10:15"
-                minuteStep={15}
-                labels={labels}
-              />
-            </div>
-          </Example>
-          <Example
             kind="dont"
             caption={{
               ja: 'ラベルが無いと、何の時刻か分かりません。',
               en: 'Without a label, nobody knows what the time is for.',
+            }}
+            source={{
+              label: 'WCAG 2.2 — Understanding SC 3.3.2 Labels or Instructions',
+              href: 'https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html',
             }}
           >
             <TimePicker

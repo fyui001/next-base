@@ -131,17 +131,12 @@ const CODE = `import {
   </NavigationMenuList>
 </NavigationMenu>`
 
-function Links({ items }: { items: { title: string; text?: string }[] }) {
+function Links({ items }: { items: { title: string }[] }) {
   return (
     <ul className="grid w-64 gap-1">
       {items.map((item) => (
         <li key={item.title}>
-          <NavigationMenuLink href="#" className="flex-col items-start gap-1">
-            <span className="font-medium">{item.title}</span>
-            {item.text && (
-              <span className="text-muted-foreground">{item.text}</span>
-            )}
-          </NavigationMenuLink>
+          <NavigationMenuLink href="#">{item.title}</NavigationMenuLink>
         </li>
       ))}
     </ul>
@@ -185,8 +180,12 @@ export function NavigationMenuGuide() {
           <Example
             kind="do"
             caption={{
-              ja: 'リンクに 1 行の説明を添え、いまのページに印を付けます。',
-              en: 'Add a one-line description to each link and mark the current page.',
+              ja: '今いるページに印を付けます。',
+              en: 'Mark the current page.',
+            }}
+            source={{
+              label: 'MDN — aria-current',
+              href: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current',
             }}
           >
             <NavigationMenu aria-label={t({ ja: 'サイト', en: 'Site' })}>
@@ -198,20 +197,8 @@ export function NavigationMenuGuide() {
                   <NavigationMenuContent>
                     <Links
                       items={[
-                        {
-                          title: t({ ja: '分析', en: 'Analytics' }),
-                          text: t({
-                            ja: '使われ方を数字で見る',
-                            en: 'See how people use your product',
-                          }),
-                        },
-                        {
-                          title: t({ ja: '請求', en: 'Billing' }),
-                          text: t({
-                            ja: '請求書を送り、支払いを受ける',
-                            en: 'Send invoices and take payments',
-                          }),
-                        },
+                        { title: t({ ja: '分析', en: 'Analytics' }) },
+                        { title: t({ ja: '請求', en: 'Billing' }) },
                       ]}
                     />
                   </NavigationMenuContent>
@@ -220,28 +207,6 @@ export function NavigationMenuGuide() {
                   <NavigationMenuLink href="#" active>
                     {t({ ja: '料金', en: 'Pricing' })}
                   </NavigationMenuLink>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: 'リンクが 1 つしか無い分類は開く意味がありません。そのままリンクにします。',
-              en: 'A category with a single link is not worth opening. Make it a plain link.',
-            }}
-          >
-            <NavigationMenu aria-label={t({ ja: 'サイト', en: 'Site' })}>
-              <NavigationMenuList>
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger>
-                    {t({ ja: '料金', en: 'Pricing' })}
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <Links
-                      items={[{ title: t({ ja: '料金', en: 'Pricing' }) }]}
-                    />
-                  </NavigationMenuContent>
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>

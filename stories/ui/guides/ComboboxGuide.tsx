@@ -384,9 +384,13 @@ export function ComboboxGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Carbon Design System — Dropdown',
+              href: 'https://carbondesignsystem.com/components/dropdown/usage/',
+            }}
             caption={{
-              ja: '選択肢が多いときに使い、見つからないときの文も入れます。',
-              en: 'Use it when there are many options, and include the text for no matches.',
+              ja: '選択肢がとても多いときに使います。',
+              en: 'Use it when the list of options is very long.',
             }}
           >
             <SingleExample
@@ -398,19 +402,22 @@ export function ComboboxGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Carbon Design System — Dropdown',
+              href: 'https://carbondesignsystem.com/components/dropdown/usage/',
+            }}
             caption={{
-              ja: '選択肢が 3 つなら、絞り込みは要りません。RadioGroup か Select にします。',
-              en: 'Three options need no filter. Use RadioGroup or Select.',
+              ja: '選択肢が 2 つなら、Combobox にせず RadioGroup にします。',
+              en: 'With two options, use RadioGroup, not a combobox.',
             }}
           >
             <SingleExample
               id="guide-combobox-dont"
-              label={{ ja: 'サイズ', en: 'Size' }}
-              placeholder={{ ja: 'サイズを選ぶ', en: 'Select a size' }}
+              label={{ ja: '配送', en: 'Delivery' }}
+              placeholder={{ ja: '配送を選ぶ', en: 'Select delivery' }}
               items={[
-                t({ ja: '小', en: 'Small' }),
-                t({ ja: '中', en: 'Medium' }),
-                t({ ja: '大', en: 'Large' }),
+                t({ ja: '通常', en: 'Standard' }),
+                t({ ja: '速達', en: 'Express' }),
               ]}
             />
           </Example>

@@ -228,14 +228,22 @@ export function TabsGuide() {
               ja: 'タブは数個までにします。',
               en: 'Keep to a few tabs.',
             }}
+            source={{
+              label: 'Nielsen Norman Group — Tabs, Used Right',
+              href: 'https://www.nngroup.com/articles/tabs-used-right/',
+            }}
           >
             <Sample tabs={SHORT} />
           </Example>
           <Example
             kind="dont"
             caption={{
-              ja: 'タブが多いと入りきらず、選びにくくなります。内容をまとめ直すか、ページを分けます。',
-              en: 'Too many tabs do not fit and are hard to choose from. Regroup the content or split it into pages.',
+              ja: 'タブが多すぎると、タブの列に入りきりません。',
+              en: 'Too many tabs overflow the tab list.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Tabs, Used Right',
+              href: 'https://www.nngroup.com/articles/tabs-used-right/',
             }}
           >
             <Sample tabs={MANY} />
@@ -243,8 +251,12 @@ export function TabsGuide() {
           <Example
             kind="do"
             caption={{
-              ja: 'ラベルは短い名詞にします。',
-              en: 'Label tabs with short nouns.',
+              ja: 'タブの名前は 1〜2 語にします。',
+              en: 'Keep tab labels to one or two words.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Tabs, Used Right',
+              href: 'https://www.nngroup.com/articles/tabs-used-right/',
             }}
           >
             <Sample tabs={NOUNS} />
@@ -252,8 +264,12 @@ export function TabsGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: '文にすると長くなり、ボタンのように見えます。',
-              en: 'Sentences are long and make tabs look like buttons.',
+              ja: '長い名前は、ひと目で読み取れません。',
+              en: 'Long labels are hard to scan.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Tabs, Used Right',
+              href: 'https://www.nngroup.com/articles/tabs-used-right/',
             }}
           >
             <Sample tabs={SENTENCES} />

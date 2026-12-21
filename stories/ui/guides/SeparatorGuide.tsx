@@ -143,6 +143,10 @@ export function SeparatorGuide() {
               ja: '線は、まとまりとまとまりのあいだに 1 本だけ引きます。',
               en: 'One line, between one group and the next.',
             }}
+            source={{
+              label: 'Fluent 2 — Divider',
+              href: 'https://fluent2.microsoft.design/components/web/react/core/divider/usage',
+            }}
           >
             <div className="flex w-full flex-col gap-3 text-sm">
               <div className="flex flex-col gap-1">
@@ -157,27 +161,14 @@ export function SeparatorGuide() {
             </div>
           </Example>
           <Example
-            kind="dont"
-            caption={{
-              ja: '項目ごとに線を引くと、まとまりが見えなくなります。',
-              en: 'A line after every item hides the groups.',
-            }}
-          >
-            <div className="flex w-full flex-col gap-2 text-sm">
-              <span>{t({ ja: '氏名', en: 'Full name' })}</span>
-              <Separator />
-              <span>{t({ ja: '住所', en: 'Address' })}</span>
-              <Separator />
-              <span>{t({ ja: '電話', en: 'Phone' })}</span>
-              <Separator />
-              <span>{t({ ja: '地域', en: 'Region' })}</span>
-            </div>
-          </Example>
-          <Example
             kind="do"
             caption={{
-              ja: '縦の線は、高さのある flex の入れ物の中に置きます。',
-              en: 'A vertical line goes inside a flex row that has a height.',
+              ja: '縦の線は orientation="vertical" で出します。',
+              en: 'Use orientation="vertical" for a vertical line.',
+            }}
+            source={{
+              label: 'shadcn/ui — Separator',
+              href: 'https://ui.shadcn.com/docs/components/base/separator',
             }}
           >
             <div className="flex h-5 items-center gap-4 text-sm">
@@ -186,23 +177,6 @@ export function SeparatorGuide() {
               <span>{t({ ja: '履歴', en: 'History' })}</span>
               <Separator orientation="vertical" />
               <span>{t({ ja: '設定', en: 'Settings' })}</span>
-            </div>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '枠で囲んだものをさらに線で分けると、線が重なって見えます。',
-              en: 'Adding lines between things that already have a frame doubles the lines.',
-            }}
-          >
-            <div className="flex w-full flex-col gap-2 text-sm">
-              <div className="rounded-md border p-2">
-                {t({ ja: '下書き', en: 'Drafts' })}
-              </div>
-              <Separator />
-              <div className="rounded-md border p-2">
-                {t({ ja: '公開済み', en: 'Published' })}
-              </div>
             </div>
           </Example>
         </Examples>

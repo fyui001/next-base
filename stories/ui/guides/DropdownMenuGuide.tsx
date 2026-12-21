@@ -329,6 +329,10 @@ export function DropdownMenuGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Fluent 2 — Menu',
+              href: 'https://fluent2.microsoft.design/components/web/react/core/menu/usage',
+            }}
             caption={{
               ja: '動詞で書き、消す操作は線で分けていちばん下に置きます。',
               en: 'Verbs for labels, and the deleting action last, below a separator.',
@@ -338,6 +342,10 @@ export function DropdownMenuGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Fluent 2 — Menu',
+              href: 'https://fluent2.microsoft.design/components/web/react/core/menu/usage',
+            }}
             caption={{
               ja: '消す操作を先頭に置いたり、「OK」のような何が起きるか分からない項目を混ぜたりしません。',
               en: 'Do not put the deleting action first, or mix in items such as “OK” that do not say what happens.',
@@ -347,6 +355,10 @@ export function DropdownMenuGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'Base UI — Menu',
+              href: 'https://base-ui.com/react/components/menu',
+            }}
             caption={{
               ja: 'オンとオフの切り替えには、チェックの項目を使います。続けて切り替えられるよう、押しても閉じません。',
               en: 'Use checkbox items for things that turn on and off. The menu stays open so several can be changed.',
@@ -356,6 +368,10 @@ export function DropdownMenuGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'Base UI — Menu',
+              href: 'https://base-ui.com/react/components/menu',
+            }}
             caption={{
               ja: '1 つだけ選ぶものは DropdownMenuRadioGroup にまとめ、名前を付けます。',
               en: 'Group a pick-one choice in DropdownMenuRadioGroup and give it a label.',

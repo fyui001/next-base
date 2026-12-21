@@ -227,6 +227,10 @@ export function CollapsibleGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'WCAG 2.2 — Understanding 2.4.6 Headings and Labels',
+              href: 'https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html',
+            }}
             caption={{
               ja: 'ボタンの文字で、開くと何が出るかが分かります。',
               en: 'The button says what opening it will show.',
@@ -243,6 +247,10 @@ export function CollapsibleGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'WCAG 2.2 — Understanding 2.4.6 Headings and Labels',
+              href: 'https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html',
+            }}
             caption={{
               ja: '名前の無い矢印だけでは、何が開くのか分かりません。',
               en: 'An arrow with no name does not say what will open.',

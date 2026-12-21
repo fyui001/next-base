@@ -246,6 +246,10 @@ export function ToggleGuide() {
               ja: '名前は状態の名前のまま変えず、オンとオフは見た目と aria-pressed で伝えます。',
               en: 'Keep the name of the state fixed; show on and off through the look and aria-pressed.',
             }}
+            source={{
+              label: 'WAI-ARIA APG — Button pattern',
+              href: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/',
+            }}
           >
             <Toggle variant="outline" defaultPressed>
               <BookmarkIcon data-icon="inline-start" />
@@ -258,9 +262,16 @@ export function ToggleGuide() {
               ja: '押すと名前が「付ける」「外す」と入れ替わると、いまの状態なのか次の操作なのか分からなくなります。',
               en: 'If the label flips between “Add” and “Remove”, nobody can tell whether it shows the state or the next action.',
             }}
+            source={{
+              label: 'WAI-ARIA APG — Button pattern',
+              href: 'https://www.w3.org/WAI/ARIA/apg/patterns/button/',
+            }}
           >
             <Toggle variant="outline">
               {t({ ja: 'ブックマークを付ける', en: 'Add bookmark' })}
+            </Toggle>
+            <Toggle variant="outline" defaultPressed>
+              {t({ ja: 'ブックマークを外す', en: 'Remove bookmark' })}
             </Toggle>
           </Example>
         </Examples>

@@ -153,6 +153,10 @@ export function KbdGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Microsoft Style Guide — Keys and keyboard shortcuts',
+              href: 'https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/keys-keyboard-shortcuts',
+            }}
             caption={{
               ja: 'キーの名前を、キーボードの刻印のとおりに書きます。',
               en: 'Write key names as printed on the keyboard.',
@@ -163,15 +167,6 @@ export function KbdGuide() {
               <span aria-hidden>+</span>
               <Kbd>Enter</Kbd>
             </KbdGroup>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '文や言葉を Kbd に入れません。キーではないものがキーに見えます。',
-              en: 'Do not put sentences or words in a Kbd. Things that are not keys start to look like keys.',
-            }}
-          >
-            <Kbd>{t({ ja: '保存する', en: 'Save the file' })}</Kbd>
           </Example>
         </Examples>
       </DocSection>

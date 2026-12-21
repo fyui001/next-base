@@ -126,8 +126,12 @@ export function LabelGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '入れるものの名前を、短い名詞で書きます。',
-              en: 'A short noun for what goes in the field.',
+              ja: '入れるものの名前を、短く簡潔に書きます。',
+              en: 'Keep the label short and concise.',
+            }}
+            source={{
+              label: 'Carbon — Text input',
+              href: 'https://carbondesignsystem.com/components/text-input/usage/',
             }}
           >
             <Field className="w-64">
@@ -140,8 +144,12 @@ export function LabelGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: '文にしたり「:」を付けたりすると、読むのに時間がかかります。',
-              en: 'A sentence or a trailing colon takes longer to read.',
+              ja: 'ラベルの後ろに「:」を付けず、文にもしません。',
+              en: 'Do not put a colon after the label, and do not make it a sentence.',
+            }}
+            source={{
+              label: 'Carbon — Text input',
+              href: 'https://carbondesignsystem.com/components/text-input/usage/',
             }}
           >
             <Field className="w-64">
@@ -160,6 +168,10 @@ export function LabelGuide() {
               ja: 'Field を使わない場所では、Label と部品を htmlFor と id で結びます。',
               en: 'Outside Field, tie Label to the control with htmlFor and id.',
             }}
+            source={{
+              label: 'MDN — <label>',
+              href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label',
+            }}
           >
             <div className="flex w-64 items-center gap-2">
               <Label htmlFor="label-guide-keyword-do" className="shrink-0">
@@ -173,6 +185,10 @@ export function LabelGuide() {
             caption={{
               ja: 'Label を見出しの代わりに使いません。結び付く部品がないラベルは、押しても何も起きません。',
               en: 'Do not use Label as a heading. A label tied to no control does nothing when pressed.',
+            }}
+            source={{
+              label: 'MDN — <label>',
+              href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label',
             }}
           >
             <div className="flex w-64 flex-col gap-3">

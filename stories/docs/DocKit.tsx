@@ -166,13 +166,20 @@ export function DocTable({
   )
 }
 
+export interface Source {
+  label: string
+  href: string
+}
+
 export function Example({
   kind,
   caption,
+  source,
   children,
 }: {
   kind: 'do' | 'dont'
   caption: Text
+  source: Source
   children: React.ReactNode
 }) {
   const t = useT()
@@ -193,6 +200,17 @@ export function Example({
             : t({ ja: '✗ よくない例', en: '✗ Don’t' })}
         </span>
         <span>{t(caption)}</span>
+        <span className="text-xs text-muted-foreground">
+          {t({ ja: '出典: ', en: 'Source: ' })}
+          <a
+            href={source.href}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-4"
+          >
+            {source.label}
+          </a>
+        </span>
       </figcaption>
     </figure>
   )

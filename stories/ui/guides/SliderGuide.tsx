@@ -294,8 +294,12 @@ export function SliderGuide() {
           <Example
             kind="do"
             caption={{
-              ja: 'ラベルと、単位の付いた値を一緒に出します。',
-              en: 'Show the label together with the value and its unit.',
+              ja: 'ラベルと、いまの値を一緒に出します。',
+              en: 'Show the label together with the current value.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Slider Design',
+              href: 'https://www.nngroup.com/articles/gui-slider-controls/',
             }}
           >
             <Slider
@@ -316,6 +320,10 @@ export function SliderGuide() {
               ja: 'ラベルも値も無いと、何をどこまで動かしたのかが分かりません。',
               en: 'Without a label or a value, nobody can tell what was moved or how far.',
             }}
+            source={{
+              label: 'Carbon Design System — Slider usage',
+              href: 'https://carbondesignsystem.com/components/slider/usage/',
+            }}
           >
             <Slider defaultValue={40} className="w-64">
               <SliderControl
@@ -328,6 +336,10 @@ export function SliderGuide() {
             caption={{
               ja: '正確な数が要るときは Input を並べます。',
               en: 'When the exact number matters, put an Input beside it.',
+            }}
+            source={{
+              label: 'Carbon Design System — Slider usage',
+              href: 'https://carbondesignsystem.com/components/slider/usage/',
             }}
           >
             <div className="flex w-72 items-end gap-3">
@@ -346,8 +358,12 @@ export function SliderGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: '選べる値が 3 つしか無いなら、RadioGroup のほうが一目で選べます。',
-              en: 'With only three possible values, a RadioGroup is quicker to read and choose from.',
+              ja: '1〜3 のような小さすぎる範囲には Slider を使いません。',
+              en: 'Do not use a slider for a range that is too small, such as 1 to 3.',
+            }}
+            source={{
+              label: 'Carbon Design System — Slider usage',
+              href: 'https://carbondesignsystem.com/components/slider/usage/',
             }}
           >
             <Slider defaultValue={1} max={2} className="w-64">

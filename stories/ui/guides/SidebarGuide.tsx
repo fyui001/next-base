@@ -27,16 +27,16 @@ import {
 
 const WHEN: Text[] = [
   {
-    ja: 'next-base のアプリの画面は、すでに components/layout/AppShell.tsx の枠(横のナビゲーション、上の帯、電話の幅で開く Sheet)に入っています。アプリの画面のナビゲーションには AppShell を使い、Sidebar は使いません。',
-    en: 'Screens in the next-base app already sit inside the frame of components/layout/AppShell.tsx: the side navigation, the top bar, and a Sheet that opens on phones. Use AppShell for the app’s navigation, not Sidebar.',
+    ja: 'next-base のアプリの画面は、components/layout/AppShell.tsx の枠に入っています。AppShell はこの Sidebar(collapsible="icon")で横のナビゲーションを組み、上の帯を足したものです。画面の項目は components/layout/navConfig.tsx に足します。',
+    en: 'Screens in the next-base app sit inside the frame of components/layout/AppShell.tsx. AppShell builds its side navigation from this Sidebar (collapsible="icon") and adds the top bar. Add the screen’s entry to components/layout/navConfig.tsx.',
   },
   {
-    ja: 'Sidebar は、AppShell の外で別の枠を組むときに使います。たとえば、ヘルプの中の章立てや、設定の中だけの二段目のナビゲーション、AppShell を使わない別のアプリです。',
-    en: 'Use Sidebar to build a different frame outside AppShell: chapters inside a help section, a second level of navigation inside settings, or another app that does not use AppShell.',
+    ja: 'Sidebar を直に使うのは、AppShell の外で別の枠を組むときです。たとえば、AppShell を使わない別のアプリです。',
+    en: 'Use Sidebar directly only to build a frame outside AppShell, such as another app that does not use AppShell.',
   },
   {
-    ja: '1 つの画面に AppShell の横のナビゲーションと Sidebar を並べて、左に帯を 2 本作らないようにします。',
-    en: 'Do not put AppShell’s side navigation and a Sidebar on the same screen, making two bars on the left.',
+    ja: 'AppShell の中の画面に、もう 1 つ SidebarProvider を置きません。どちらも同じ Cookie(sidebar_state)に書き、同じ Ctrl+B で開け閉めするので、片方を動かすともう片方の状態も変わります。',
+    en: 'Do not put another SidebarProvider inside an AppShell screen. Both write the same cookie (sidebar_state) and answer the same Ctrl+B, so moving one changes the other.',
   },
 ]
 
@@ -162,8 +162,8 @@ const A11Y: Text[] = [
     en: 'When folded to icons, the item names are still announced. Sighted people see them in the tooltip.',
   },
   {
-    ja: '開け閉めの状態は sidebar_state という Cookie に 7 日間残ります。AppShell は別の Cookie を使うので、互いに影響しません。',
-    en: 'The open state is kept for 7 days in a cookie named sidebar_state. AppShell uses its own cookie, so the two do not affect each other.',
+    ja: '開け閉めの状態は sidebar_state という Cookie に 1 年残ります(名前は lib/sidebar.ts)。ルートの layout がこれを読み、最初の描画から畳んだ形で出します。',
+    en: 'The open state is kept for a year in a cookie named sidebar_state (its name is in lib/sidebar.ts). The root layout reads it, so the first paint already shows the collapsed bar.',
   },
 ]
 
@@ -333,28 +333,15 @@ export function SidebarGuide() {
           <Example
             kind="do"
             caption={{
-              ja: 'アイコンだけに畳めるようにし、畳んでも名前を tooltip で出します。',
-              en: 'Let it fold to icons, and keep the names available in tooltips.',
+              ja: 'アイコンだけに畳めるようにします。',
+              en: 'Let it fold to icons.',
+            }}
+            source={{
+              label: 'shadcn/ui — Sidebar',
+              href: 'https://ui.shadcn.com/docs/components/sidebar',
             }}
           >
             <Frame collapsible="icon" defaultOpen={false} />
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: 'AppShell の画面の中に、さらに同じ形の帯を置くと、左に帯が 2 本並びます。',
-              en: 'Another bar of the same shape inside an AppShell screen puts two bars side by side on the left.',
-            }}
-          >
-            <div className="flex w-full">
-              <div className="flex w-10 shrink-0 flex-col items-center gap-3 rounded-l-xl border border-r-0 bg-muted/30 py-3">
-                <Home className="size-4" aria-hidden />
-                <Inbox className="size-4" aria-hidden />
-              </div>
-              <div className="min-w-0 flex-1">
-                <Frame collapsible="offcanvas" defaultOpen />
-              </div>
-            </div>
           </Example>
         </Examples>
       </DocSection>

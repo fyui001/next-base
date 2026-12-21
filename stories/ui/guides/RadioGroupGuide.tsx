@@ -164,43 +164,14 @@ export function RadioGroupGuide() {
       <DocSection title={{ ja: 'よい例とよくない例', en: 'Do and don’t' }}>
         <Examples>
           <Example
-            kind="do"
-            caption={{
-              ja: '見出しで何を選ぶのかを伝え、よく選ばれるものを先に選んでおきます。',
-              en: 'A heading says what is chosen, and the common option is selected in advance.',
-            }}
-          >
-            <FieldSet className="w-64">
-              <FieldLegend id="radio-guide-density-legend" variant="label">
-                {t({ ja: '表示の密度', en: 'Density' })}
-              </FieldLegend>
-              <RadioGroup
-                aria-labelledby="radio-guide-density-legend"
-                defaultValue="comfortable"
-              >
-                <Field orientation="horizontal">
-                  <RadioGroupItem
-                    id="radio-guide-comfortable-do"
-                    value="comfortable"
-                  />
-                  <FieldLabel htmlFor="radio-guide-comfortable-do">
-                    {t({ ja: 'ゆったり', en: 'Comfortable' })}
-                  </FieldLabel>
-                </Field>
-                <Field orientation="horizontal">
-                  <RadioGroupItem id="radio-guide-compact-do" value="compact" />
-                  <FieldLabel htmlFor="radio-guide-compact-do">
-                    {t({ ja: '詰める', en: 'Compact' })}
-                  </FieldLabel>
-                </Field>
-              </RadioGroup>
-            </FieldSet>
-          </Example>
-          <Example
             kind="dont"
             caption={{
               ja: '見出しがないと、何について選んでいるのかが分かりません。',
               en: 'Without a heading, nothing says what the choice is about.',
+            }}
+            source={{
+              label: 'Carbon — Radio button',
+              href: 'https://carbondesignsystem.com/components/radio-button/usage/',
             }}
           >
             <RadioGroup
@@ -227,8 +198,12 @@ export function RadioGroupGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '名前だけで違いが伝わらないときは、1 行の説明を足します。',
-              en: 'When the names alone do not show the difference, add one line of description.',
+              ja: '選択肢に説明を付けるときは、短い 1 文にします。',
+              en: 'When an option needs a description, keep it to one short sentence.',
+            }}
+            source={{
+              label: 'GOV.UK Design System — Radios',
+              href: 'https://design-system.service.gov.uk/components/radios/',
             }}
           >
             <FieldSet className="w-64">
@@ -275,6 +250,10 @@ export function RadioGroupGuide() {
             caption={{
               ja: '選択肢が 1 つだけの RadioGroup は、選び直せません。同意を取るなら Checkbox を使います。',
               en: 'A radio group with one option cannot be undone. Use Checkbox to ask for agreement.',
+            }}
+            source={{
+              label: 'Microsoft — Radio buttons',
+              href: 'https://learn.microsoft.com/en-us/windows/apps/design/controls/radio-button',
             }}
           >
             <RadioGroup

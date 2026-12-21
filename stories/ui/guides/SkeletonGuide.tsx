@@ -112,6 +112,10 @@ export function SkeletonGuide() {
               ja: '読み込んだあとの内容と同じ形に並べます。',
               en: 'Lay it out in the same shape as the loaded content.',
             }}
+            source={{
+              label: 'Nielsen Norman Group — Skeleton Screens 101',
+              href: 'https://www.nngroup.com/articles/skeleton-screens/',
+            }}
           >
             <Frame>
               <div className="flex items-center gap-3">
@@ -126,8 +130,12 @@ export function SkeletonGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: '大きな箱 1 つでは、何が出てくるのかが分からず、出たときに画面が大きく変わります。',
-              en: 'One large box says nothing about what will appear, and the screen changes a lot when it does.',
+              ja: '大きな箱 1 つでは、出てくる内容がどんな形に並ぶのかが分かりません。',
+              en: 'One large box does not show how the content that will appear is laid out.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Skeleton Screens 101',
+              href: 'https://www.nngroup.com/articles/skeleton-screens/',
             }}
           >
             <Frame>
@@ -137,26 +145,18 @@ export function SkeletonGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '分かっている見出しは出し、待っている値だけを Skeleton にします。',
-              en: 'Show the headings you already know; only the values being loaded are skeletons.',
+              ja: 'データから作る文字だけを Skeleton にし、データに依らない文字は先に出します。',
+              en: 'Only text that comes from data is a skeleton; text that does not depend on data is shown first.',
+            }}
+            source={{
+              label: 'Carbon Design System — Loading pattern',
+              href: 'https://carbondesignsystem.com/patterns/loading-pattern/',
             }}
           >
             <Frame>
               <div className="font-medium">
                 {t({ ja: '今月の売上', en: 'Sales this month' })}
               </div>
-              <Skeleton className="h-6 w-28" />
-            </Frame>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '見出しまで Skeleton にすると、何を待っているのかが分かりません。',
-              en: 'When the heading is a skeleton too, nothing says what is loading.',
-            }}
-          >
-            <Frame>
-              <Skeleton className="h-4 w-24" />
               <Skeleton className="h-6 w-28" />
             </Frame>
           </Example>

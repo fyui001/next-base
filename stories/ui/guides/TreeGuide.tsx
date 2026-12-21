@@ -292,25 +292,14 @@ export function TreeGuide() {
       <DocSection title={{ ja: 'よい例とよくない例', en: 'Do and don’t' }}>
         <Examples>
           <Example
-            kind="do"
-            caption={{
-              ja: '選んだ項目までの枝を開いた状態で見せます。',
-              en: 'Show the branches open down to the selected item.',
-            }}
-          >
-            <Tree
-              aria-label={t({ ja: 'ファイル', en: 'Files' })}
-              data={files}
-              defaultExpanded={['docs', 'invoices']}
-              defaultSelected="nov"
-              className="w-56"
-            />
-          </Example>
-          <Example
             kind="dont"
             caption={{
-              ja: '入れ子が無いものを木にしても、矢印が無い行が並ぶだけです。一覧で足ります。',
-              en: 'A tree of flat items is just rows without chevrons; a list is enough.',
+              ja: 'Tree は階層のある一覧を出すものです。入れ子の無い項目には、出す階層がありません。',
+              en: 'A tree view presents a hierarchical list. Flat items have no hierarchy to show.',
+            }}
+            source={{
+              label: 'WAI-ARIA APG — Tree View pattern',
+              href: 'https://www.w3.org/WAI/ARIA/apg/patterns/treeview/',
             }}
           >
             <Tree

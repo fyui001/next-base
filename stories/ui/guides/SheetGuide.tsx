@@ -1,6 +1,4 @@
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import {
   Sheet,
   SheetClose,
@@ -193,56 +191,14 @@ export function SheetGuide() {
       <DocSection title={{ ja: 'よい例とよくない例', en: 'Do and don’t' }}>
         <Examples>
           <Example
-            kind="do"
-            caption={{
-              ja: '見出し、中身、下のボタンの 3 つに分けます。中身には px-6 を付けて、見出しと左右をそろえます。',
-              en: 'Split it into a header, a body and buttons at the bottom. Give the body px-6 so it lines up with the header.',
-            }}
-          >
-            <Sheet>
-              <SheetTrigger render={<Button variant="outline" />}>
-                {t({ ja: 'ユーザーを編集', en: 'Edit user' })}
-              </SheetTrigger>
-              <SheetContent>
-                <SheetHeader>
-                  <SheetTitle>
-                    {t({ ja: 'ユーザーを編集', en: 'Edit user' })}
-                  </SheetTitle>
-                  <SheetDescription>
-                    {t({
-                      ja: '保存すると変更が反映されます。',
-                      en: 'Changes apply when you save.',
-                    })}
-                  </SheetDescription>
-                </SheetHeader>
-                <div className="grid gap-4 px-6">
-                  <div className="grid gap-2">
-                    <Label htmlFor="sheet-guide-name">
-                      {t({ ja: '名前', en: 'Name' })}
-                    </Label>
-                    <Input id="sheet-guide-name" />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="sheet-guide-email">
-                      {t({ ja: 'メールアドレス', en: 'Email' })}
-                    </Label>
-                    <Input id="sheet-guide-email" type="email" />
-                  </div>
-                </div>
-                <SheetFooter>
-                  <Button>{t({ ja: '保存', en: 'Save' })}</Button>
-                  <SheetClose render={<Button variant="outline" />}>
-                    {t({ ja: 'キャンセル', en: 'Cancel' })}
-                  </SheetClose>
-                </SheetFooter>
-              </SheetContent>
-            </Sheet>
-          </Example>
-          <Example
             kind="dont"
             caption={{
-              ja: '短い確認にシートを使いません。端まで目を動かすことになります。AlertDialog を使います。',
-              en: 'Do not use a sheet for a short confirmation. It sends the eye to the edge. Use AlertDialog.',
+              ja: '取り消せない操作の確認は、シートではなく AlertDialog で行います。',
+              en: 'Confirm an irreversible action in AlertDialog, not in a sheet.',
+            }}
+            source={{
+              label: 'Carbon — Modal',
+              href: 'https://carbondesignsystem.com/components/modal/usage/',
             }}
           >
             <Sheet>
@@ -266,8 +222,12 @@ export function SheetGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '指で押す画面の少ない選択肢は、下から出します。',
-              en: 'On touch screens, bring a few choices up from the bottom.',
+              ja: '始めた操作に関わる選択肢は、アクションシートで出します。',
+              en: 'Offer choices about an action someone started in an action sheet.',
+            }}
+            source={{
+              label: 'Apple Human Interface Guidelines — Action sheets',
+              href: 'https://developer.apple.com/design/human-interface-guidelines/action-sheets',
             }}
           >
             <Sheet>
@@ -294,6 +254,10 @@ export function SheetGuide() {
             caption={{
               ja: '見出しのないシートは、読み上げで名前が伝わりません。',
               en: 'A sheet without a title has no name for screen readers.',
+            }}
+            source={{
+              label: 'WAI-ARIA APG — Dialog (Modal) pattern',
+              href: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/',
             }}
           >
             <div className="flex w-56 flex-col gap-2 rounded-xl border bg-popover p-4 text-sm text-popover-foreground shadow-lg">

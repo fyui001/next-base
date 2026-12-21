@@ -299,8 +299,12 @@ export function NativeSelectGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '国のように選択肢が多い一覧は、電話で OS の選び方が使える NativeSelect が向きます。',
-              en: 'A long list such as countries suits NativeSelect, which uses the system picker on phones.',
+              ja: 'NativeSelect はブラウザの選択欄そのものなので、電話でもそのまま使いやすい形で開きます。',
+              en: 'NativeSelect uses the browser’s own select, which is optimized for phones.',
+            }}
+            source={{
+              label: 'shadcn/ui — Native Select',
+              href: 'https://ui.shadcn.com/docs/components/native-select',
             }}
           >
             <Field className="w-56">
@@ -326,6 +330,10 @@ export function NativeSelectGuide() {
             caption={{
               ja: 'はい・いいえの 2 つだけなら、押す回数が増えるだけです。Switch か RadioGroup を使います。',
               en: 'For just yes and no, it only adds a step. Use Switch or RadioGroup.',
+            }}
+            source={{
+              label: 'Microsoft — Radio buttons',
+              href: 'https://learn.microsoft.com/en-us/windows/apps/design/controls/radio-button',
             }}
           >
             <Field className="w-56">

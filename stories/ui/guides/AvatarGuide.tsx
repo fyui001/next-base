@@ -270,33 +270,10 @@ export function AvatarGuide() {
         <Examples>
           <Example
             kind="do"
-            caption={{
-              ja: '頭文字は 2 字までにします。',
-              en: 'Keep initials to two characters.',
+            source={{
+              label: 'Atlassian Design — Avatar group',
+              href: 'https://atlassian.design/components/avatar-group/usage',
             }}
-          >
-            <Avatar>
-              <AvatarFallback>YT</AvatarFallback>
-            </Avatar>
-            <Avatar>
-              <AvatarFallback>KS</AvatarFallback>
-            </Avatar>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '名前をそのまま入れると、丸からはみ出します。',
-              en: 'A whole name does not fit in the circle.',
-            }}
-          >
-            <Avatar>
-              <AvatarFallback>
-                {t({ ja: '山田太郎', en: 'Yamada' })}
-              </AvatarFallback>
-            </Avatar>
-          </Example>
-          <Example
-            kind="do"
             caption={{
               ja: '人数が多いときは数人だけ見せ、残りは数字にします。',
               en: 'With many people, show a few and give the rest as a number.',
@@ -313,9 +290,13 @@ export function AvatarGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Atlassian Design — Avatar group',
+              href: 'https://atlassian.design/components/avatar-group/usage',
+            }}
             caption={{
-              ja: '全員を並べると場所を取り、何人いるのかも数えにくくなります。',
-              en: 'Showing everyone takes space and makes the total hard to count.',
+              ja: '人数が多いときに、全員を並べません。',
+              en: 'With many people, do not show every avatar.',
             }}
           >
             <AvatarGroup>
@@ -324,44 +305,6 @@ export function AvatarGuide() {
                   <AvatarFallback>{initials}</AvatarFallback>
                 </Avatar>
               ))}
-            </AvatarGroup>
-          </Example>
-          <Example
-            kind="do"
-            caption={{
-              ja: '1 つの並びの中では、大きさをそろえます。',
-              en: 'Keep one size within a single row.',
-            }}
-          >
-            <AvatarGroup>
-              <Avatar size="sm">
-                <AvatarFallback>YT</AvatarFallback>
-              </Avatar>
-              <Avatar size="sm">
-                <AvatarFallback>KS</AvatarFallback>
-              </Avatar>
-              <Avatar size="sm">
-                <AvatarFallback>MN</AvatarFallback>
-              </Avatar>
-            </AvatarGroup>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '大きさを混ぜると、大きい人が特別に見えます。',
-              en: 'Mixed sizes make the larger person look special.',
-            }}
-          >
-            <AvatarGroup className="items-center">
-              <Avatar size="sm">
-                <AvatarFallback>YT</AvatarFallback>
-              </Avatar>
-              <Avatar size="lg">
-                <AvatarFallback>KS</AvatarFallback>
-              </Avatar>
-              <Avatar>
-                <AvatarFallback>MN</AvatarFallback>
-              </Avatar>
             </AvatarGroup>
           </Example>
         </Examples>

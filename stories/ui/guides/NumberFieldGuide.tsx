@@ -267,29 +267,19 @@ export function NumberFieldGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '数えるものをラベルに書き、範囲を min と max で決めます。',
-              en: 'Name what is counted in the label and set the range with min and max.',
+              ja: 'ラベルで、何の数かを書きます。',
+              en: 'Say in the label what is counted.',
+            }}
+            source={{
+              label: 'Microsoft — Number box',
+              href: 'https://learn.microsoft.com/en-us/windows/apps/design/controls/number-box',
             }}
           >
             <div className="grid w-48 gap-2">
               <Label htmlFor="guide-nf-do">
                 {t({ ja: '人数', en: 'Guests' })}
               </Label>
-              <NumberField id="guide-nf-do" defaultValue={2} min={1} max={8} />
-            </div>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '大きく変わる値を 1 ずつしか変えられないと、何十回も押すことになります。step を合わせるか Slider を使います。',
-              en: 'If a value that moves a lot only changes by one, people press dozens of times. Set step to fit, or use Slider.',
-            }}
-          >
-            <div className="grid w-48 gap-2">
-              <Label htmlFor="guide-nf-dont">
-                {t({ ja: '予算', en: 'Budget' })}
-              </Label>
-              <NumberField id="guide-nf-dont" defaultValue={50000} />
+              <NumberField id="guide-nf-do" defaultValue={2} />
             </div>
           </Example>
           <Example
@@ -297,6 +287,10 @@ export function NumberFieldGuide() {
             caption={{
               ja: 'だいたいでよい値は Slider のほうが速く選べます。',
               en: 'For a value that only needs to be rough, Slider is quicker.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Slider design',
+              href: 'https://www.nngroup.com/articles/gui-slider-controls/',
             }}
           >
             <Slider defaultValue={60} className="w-56">
@@ -309,6 +303,10 @@ export function NumberFieldGuide() {
             caption={{
               ja: '郵便番号は計算する数ではないので、増減のボタンは要りません。',
               en: 'A postal code is not a quantity, so it needs no step buttons.',
+            }}
+            source={{
+              label: 'MDN — <input type="number">',
+              href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number',
             }}
           >
             <div className="grid w-48 gap-2">

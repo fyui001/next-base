@@ -309,6 +309,10 @@ export function AccordionGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'GOV.UK Design System — Accordion',
+              href: 'https://design-system.service.gov.uk/components/accordion/',
+            }}
             caption={{
               ja: '見出しだけで中身が分かります。',
               en: 'The headings say what is inside.',
@@ -325,6 +329,10 @@ export function AccordionGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'GOV.UK Design System — Accordion',
+              href: 'https://design-system.service.gov.uk/components/accordion/',
+            }}
             caption={{
               ja: '「詳細」「その他」では、開くまで何が入っているか分かりません。',
               en: '“Details” and “Other” hide what is inside until opened.',

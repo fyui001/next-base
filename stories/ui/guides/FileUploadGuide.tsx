@@ -241,9 +241,13 @@ export function FileUploadGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Carbon Design System — File uploader',
+              href: 'https://carbondesignsystem.com/components/file-uploader/usage/',
+            }}
             caption={{
-              ja: '受け付ける種類と上限を、置き場の中に書きます。',
-              en: 'State the accepted types and the limit inside the drop area.',
+              ja: '受け付ける種類と大きさの上限を書きます。',
+              en: 'State the accepted file types and the size limit.',
             }}
           >
             <FileUpload
@@ -258,9 +262,13 @@ export function FileUploadGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Carbon Design System — File uploader',
+              href: 'https://carbondesignsystem.com/components/file-uploader/usage/',
+            }}
             caption={{
-              ja: '条件を書かずに、選んだあとで断るのは不親切です。',
-              en: 'Refusing files afterwards, without stating the rules first, is unkind.',
+              ja: '種類や大きさの条件が書かれていないと、何を選べばよいか分かりません。',
+              en: 'Without the file types and size limit stated, people cannot tell what they may choose.',
             }}
           >
             <FileUpload

@@ -217,8 +217,12 @@ export function MessageScrollerGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '高さを決めた親の中に置き、開いたときに最後の発言を見せます。',
-              en: 'Place it in a parent with a set height so it opens at the latest turn.',
+              ja: 'MessageScroller は親いっぱいに広がるので、高さを決めた親の中に置きます。',
+              en: 'MessageScroller fills its parent, so place it in a parent with a set height.',
+            }}
+            source={{
+              label: 'shadcn/ui — Message Scroller',
+              href: 'https://ui.shadcn.com/docs/components/base/message-scroller',
             }}
           >
             <div className="h-40 w-64 rounded-2xl border">
@@ -246,6 +250,10 @@ export function MessageScrollerGuide() {
             caption={{
               ja: 'ふつうのスクロールの箱だと最初の発言から始まり、新しい発言を自分で探すことになります。',
               en: 'A plain scrolling box starts at the first turn, and people have to hunt for new ones.',
+            }}
+            source={{
+              label: 'shadcn/ui — Message Scroller',
+              href: 'https://ui.shadcn.com/docs/components/base/message-scroller',
             }}
           >
             <div

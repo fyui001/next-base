@@ -55,8 +55,7 @@ export function createInMemoryDataSource(
   return {
     async list<T>(collection: string, query: ListQuery): Promise<Page<T>> {
       const entry = requireCollection(collection)
-      let rows = entry.records.slice()
-      rows = rows.filter((r) => matchesFilters(r, query.filters))
+      const rows = entry.records.filter((r) => matchesFilters(r, query.filters))
       if (query.sort) rows.sort(compareBy(query.sort))
 
       const total = rows.length

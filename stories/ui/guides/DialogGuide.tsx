@@ -280,6 +280,10 @@ export function DialogGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Carbon Design System — Modal',
+              href: 'https://carbondesignsystem.com/components/modal/usage/',
+            }}
             caption={{
               ja: '1 つのことだけを聞き、主な操作は 1 つにします。',
               en: 'Ask for one thing, with one primary action.',
@@ -318,6 +322,10 @@ export function DialogGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Carbon Design System — Modal',
+              href: 'https://carbondesignsystem.com/components/modal/usage/',
+            }}
             caption={{
               ja: '結果を知らせるだけのダイアログは、閉じる手間を増やします。トーストを使います。',
               en: 'A dialog that only reports a result adds a step to close. Use a toast.',
@@ -336,63 +344,6 @@ export function DialogGuide() {
                 <DialogFooter>
                   <DialogClose render={<Button />}>OK</DialogClose>
                 </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          </Example>
-          <Example
-            kind="do"
-            caption={{
-              ja: '閉じるだけでよいときは、DialogFooter の showCloseButton を使います。',
-              en: 'When closing is the only action, use showCloseButton on DialogFooter.',
-            }}
-          >
-            <Dialog>
-              <DialogTrigger render={<Button variant="outline" />}>
-                {t({ ja: 'ショートカットを見る', en: 'View shortcuts' })}
-              </DialogTrigger>
-              <DialogContent showCloseButton={false}>
-                <DialogHeader>
-                  <DialogTitle>
-                    {t({ ja: 'ショートカット', en: 'Shortcuts' })}
-                  </DialogTitle>
-                  <DialogDescription>
-                    {t({
-                      ja: '検索は /、保存は Ctrl と S です。',
-                      en: 'Press / to search and Ctrl and S to save.',
-                    })}
-                  </DialogDescription>
-                </DialogHeader>
-                <DialogFooter showCloseButton />
-              </DialogContent>
-            </Dialog>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: 'ダイアログの中からもう 1 つダイアログを開きません。手順が続くなら Sheet かページにします。',
-              en: 'Do not open a dialog from a dialog. Use a Sheet or a page for a longer flow.',
-            }}
-          >
-            <Dialog>
-              <DialogTrigger render={<Button variant="outline" />}>
-                {t({ ja: '設定を開く', en: 'Open settings' })}
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>{t({ ja: '設定', en: 'Settings' })}</DialogTitle>
-                </DialogHeader>
-                <Dialog>
-                  <DialogTrigger render={<Button variant="outline" />}>
-                    {t({ ja: '詳しい設定', en: 'Advanced settings' })}
-                  </DialogTrigger>
-                  <DialogContent>
-                    <DialogHeader>
-                      <DialogTitle>
-                        {t({ ja: '詳しい設定', en: 'Advanced settings' })}
-                      </DialogTitle>
-                    </DialogHeader>
-                  </DialogContent>
-                </Dialog>
               </DialogContent>
             </Dialog>
           </Example>

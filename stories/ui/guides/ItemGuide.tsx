@@ -296,6 +296,10 @@ export function ItemGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'shadcn/ui — Item',
+              href: 'https://ui.shadcn.com/docs/components/base/item',
+            }}
             caption={{
               ja: '行全体を押せるようにするときは、a 要素にします。',
               en: 'To make the whole row clickable, make it an a element.',
@@ -308,24 +312,6 @@ export function ItemGuide() {
               <ItemActions>
                 <ChevronRightIcon className="size-4" aria-hidden />
               </ItemActions>
-            </Item>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '名前に長い文を入れると折り返して、ほかの行と高さがそろわず、一覧が読みにくくなります。',
-              en: 'A long sentence as the title wraps, so the row no longer matches the others and the list is harder to scan.',
-            }}
-          >
-            <Item variant="outline" className="max-w-60">
-              <ItemContent>
-                <ItemTitle>
-                  {t({
-                    ja: '請求書の送り先と支払い方法と領収書の宛名の設定',
-                    en: 'Settings for invoice recipients, payment methods and receipt names',
-                  })}
-                </ItemTitle>
-              </ItemContent>
             </Item>
           </Example>
         </Examples>

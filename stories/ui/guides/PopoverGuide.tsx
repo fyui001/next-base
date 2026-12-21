@@ -181,8 +181,12 @@ export function PopoverGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '見出しと、1〜2 個の入力だけを入れます。',
-              en: 'A title and one or two inputs.',
+              ja: '中身は小さく収めます。幅が要るならダイアログにします。',
+              en: 'Keep the content small. If it needs more width, use a dialog.',
+            }}
+            source={{
+              label: 'Carbon — Popover',
+              href: 'https://carbondesignsystem.com/components/popover/usage/',
             }}
           >
             <Popover>
@@ -216,37 +220,14 @@ export function PopoverGuide() {
             </Popover>
           </Example>
           <Example
-            kind="dont"
-            caption={{
-              ja: '項目の多いフォームを入れません。狭くて見通せず、外側を押すと入力ごと閉じます。',
-              en: 'Do not put a long form in it. It is cramped, and a press outside closes it with the input.',
-            }}
-          >
-            <div className="flex w-72 flex-col gap-3 rounded-3xl bg-popover p-4 text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/5">
-              <p className="text-base font-medium">
-                {t({ ja: 'ユーザーを追加', en: 'Add user' })}
-              </p>
-              {[
-                { ja: '名前', en: 'Name' },
-                { ja: 'メールアドレス', en: 'Email' },
-                { ja: '部署', en: 'Department' },
-                { ja: '役割', en: 'Role' },
-                { ja: '電話番号', en: 'Phone' },
-              ].map((field) => (
-                <div key={field.en} className="grid gap-1">
-                  <span className="text-xs text-muted-foreground">
-                    {t(field)}
-                  </span>
-                  <div className="h-8 rounded-lg border" />
-                </div>
-              ))}
-            </div>
-          </Example>
-          <Example
             kind="do"
             caption={{
               ja: 'リンクを含む補足は、Tooltip ではなく Popover に入れます。',
               en: 'A note that contains a link goes in a Popover, not a Tooltip.',
+            }}
+            source={{
+              label: 'Carbon — Tooltip',
+              href: 'https://carbondesignsystem.com/components/tooltip/usage/',
             }}
           >
             <Popover>
@@ -287,6 +268,10 @@ export function PopoverGuide() {
             caption={{
               ja: '取り消せない操作の確認に使いません。外側を押すだけで閉じてしまいます。AlertDialog を使います。',
               en: 'Do not confirm an irreversible action in it. A press outside dismisses it. Use AlertDialog.',
+            }}
+            source={{
+              label: 'Carbon — Modal',
+              href: 'https://carbondesignsystem.com/components/modal/usage/',
             }}
           >
             <Popover>

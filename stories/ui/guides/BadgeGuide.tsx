@@ -262,6 +262,10 @@ export function BadgeGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'WCAG 2.2 — Understanding Use of Color',
+              href: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
+            }}
             caption={{
               ja: '状態は言葉で書き、色とアイコンはそれを補います。',
               en: 'The word states it; the color and the icon support it.',
@@ -282,6 +286,10 @@ export function BadgeGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'WCAG 2.2 — Understanding Use of Color',
+              href: 'https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html',
+            }}
             caption={{
               ja: '名前に色を付けただけでは、どの色がどの状態か分かりません。',
               en: 'Coloring a name alone does not say which color means which state.',
@@ -299,9 +307,13 @@ export function BadgeGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'Atlassian Design — Lozenge',
+              href: 'https://atlassian.design/components/lozenge/usage',
+            }}
             caption={{
-              ja: '短い語で書きます。',
-              en: 'Keep it to a short word.',
+              ja: 'ラベルは短くします。',
+              en: 'Keep the label short.',
             }}
           >
             <Badge variant="outline">{t({ ja: '下書き', en: 'Draft' })}</Badge>
@@ -311,9 +323,13 @@ export function BadgeGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Atlassian Design — Lozenge',
+              href: 'https://atlassian.design/components/lozenge/usage',
+            }}
             caption={{
-              ja: '文を入れると、ラベルではなく説明になります。説明は外に書きます。',
-              en: 'A sentence turns the label into an explanation. Write explanations outside.',
+              ja: '長いラベルは使いません。',
+              en: 'Do not use a long label.',
             }}
           >
             <Badge variant="outline">
@@ -325,24 +341,17 @@ export function BadgeGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'Carbon Design System — Status indicators',
+              href: 'https://carbondesignsystem.com/patterns/status-indicator-pattern/',
+            }}
             caption={{
-              ja: '赤はエラーと失敗だけに使います。',
-              en: 'Red is for errors and failures only.',
+              ja: '赤はエラーに使います。',
+              en: 'Use red for errors.',
             }}
           >
             <Badge variant="destructive">
               {t({ ja: '送信に失敗', en: 'Send failed' })}
-            </Badge>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '目立たせるために destructive を使いません。',
-              en: 'Do not use destructive to draw attention.',
-            }}
-          >
-            <Badge variant="destructive">
-              {t({ ja: '新機能', en: 'New feature' })}
             </Badge>
           </Example>
         </Examples>

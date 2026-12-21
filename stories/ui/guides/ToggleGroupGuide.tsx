@@ -280,8 +280,12 @@ export function ToggleGroupGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '画面の見え方を変える、すぐ効く切り替えに使います。',
-              en: 'Use it for switches that change the view and take effect at once.',
+              ja: '同じ場所に出す内容を切り替えるときに使います。',
+              en: 'Use it to switch between content shown in the same space.',
+            }}
+            source={{
+              label: 'Carbon Design System — Content switcher usage',
+              href: 'https://carbondesignsystem.com/components/content-switcher/usage/',
             }}
           >
             <ToggleGroup
@@ -299,22 +303,6 @@ export function ToggleGroupGuide() {
               <ToggleGroupItem value="month">
                 {t({ ja: '月', en: 'Month' })}
               </ToggleGroupItem>
-            </ToggleGroup>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: 'フォームで送る選択に使いません。送信の値にならず、ラジオボタンとしても読まれません。RadioGroup を使います。',
-              en: 'Do not use it for a choice submitted with a form. It is not submitted and is not read as radio buttons. Use RadioGroup.',
-            }}
-          >
-            <ToggleGroup
-              variant="outline"
-              aria-label={t({ ja: 'プラン', en: 'Plan' })}
-            >
-              <ToggleGroupItem value="free">Free</ToggleGroupItem>
-              <ToggleGroupItem value="pro">Pro</ToggleGroupItem>
-              <ToggleGroupItem value="team">Team</ToggleGroupItem>
             </ToggleGroup>
           </Example>
         </Examples>

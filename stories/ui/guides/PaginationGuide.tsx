@@ -343,6 +343,10 @@ export function PaginationGuide() {
               ja: '最初・最後・今のページとその前後だけを出します。',
               en: 'Show the first, the last, and the current page with its neighbours.',
             }}
+            source={{
+              label: 'GOV.UK Design System — Pagination',
+              href: 'https://design-system.service.gov.uk/components/pagination/',
+            }}
           >
             <Pages
               current={5}
@@ -354,8 +358,12 @@ export function PaginationGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: '全部の番号を並べると、電話の幅で折り返し、今のページも探しにくくなります。',
-              en: 'Listing every number wraps at phone width and hides the current page among the rest.',
+              ja: '番号を全部並べると、横幅に収まりません。収まる数だけ出します。',
+              en: 'Listing every number does not fit the width. Show only as many as fit.',
+            }}
+            source={{
+              label: 'GOV.UK Design System — Pagination',
+              href: 'https://design-system.service.gov.uk/components/pagination/',
             }}
           >
             <Pagination

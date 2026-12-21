@@ -1,9 +1,4 @@
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from '@/components/ui/field'
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
 import {
   Select,
   SelectContent,
@@ -300,6 +295,10 @@ export function SelectGuide() {
               ja: 'items を渡すと、選んだあとのトリガーに選択肢の名前が出ます。',
               en: 'With items, the trigger shows the option’s name after choosing.',
             }}
+            source={{
+              label: 'Base UI — Select',
+              href: 'https://base-ui.com/react/components/select',
+            }}
           >
             <Field className="w-56">
               <FieldLabel htmlFor="select-guide-items-do">
@@ -319,6 +318,10 @@ export function SelectGuide() {
               ja: 'items を渡さないと、トリガーには value(editor)がそのまま出ます。',
               en: 'Without items, the trigger shows the raw value (editor).',
             }}
+            source={{
+              label: 'Base UI — Select',
+              href: 'https://base-ui.com/react/components/select',
+            }}
           >
             <Field className="w-56">
               <FieldLabel htmlFor="select-guide-items-dont">
@@ -337,6 +340,11 @@ export function SelectGuide() {
             caption={{
               ja: 'ラベルで何の欄かを伝え、placeholder で何を選ぶかを伝えます。',
               en: 'The label names the field; the placeholder says what to choose.',
+            }}
+            source={{
+              label:
+                'Nielsen Norman Group — Placeholders in form fields are harmful',
+              href: 'https://www.nngroup.com/articles/form-design-placeholders/',
             }}
           >
             <Field className="w-56">
@@ -363,6 +371,11 @@ export function SelectGuide() {
               ja: '「選択してください」だけでは、選んだあとに何の欄だったか分からなくなります。',
               en: 'With only “Please select”, the field has no name once a value is chosen.',
             }}
+            source={{
+              label:
+                'Nielsen Norman Group — Placeholders in form fields are harmful',
+              href: 'https://www.nngroup.com/articles/form-design-placeholders/',
+            }}
           >
             <div className="w-56">
               <Select items={items}>
@@ -384,17 +397,17 @@ export function SelectGuide() {
               ja: '選択肢が多いときは、SelectGroup と SelectLabel でまとめます。',
               en: 'Group many options with SelectGroup and SelectLabel.',
             }}
+            source={{
+              label: 'Base UI — Select',
+              href: 'https://base-ui.com/react/components/select',
+            }}
           >
-            <Field data-invalid className="w-56">
+            <Field className="w-56">
               <FieldLabel htmlFor="select-guide-group-do">
                 {t({ ja: '拠点', en: 'Office' })}
               </FieldLabel>
               <Select items={offices}>
-                <SelectTrigger
-                  id="select-guide-group-do"
-                  className="w-full"
-                  aria-invalid
-                >
+                <SelectTrigger id="select-guide-group-do" className="w-full">
                   <SelectValue
                     placeholder={t({
                       ja: '拠点を選ぶ',
@@ -415,9 +428,6 @@ export function SelectGuide() {
                   ))}
                 </SelectContent>
               </Select>
-              <FieldError>
-                {t({ ja: '拠点を選んでください。', en: 'Choose an office.' })}
-              </FieldError>
             </Field>
           </Example>
           <Example
@@ -425,6 +435,10 @@ export function SelectGuide() {
             caption={{
               ja: '2 つしかない選択肢を Select に隠しません。RadioGroup か Switch にします。',
               en: 'Do not hide two options in a select. Use RadioGroup or Switch.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Listbox vs. dropdown list',
+              href: 'https://www.nngroup.com/articles/listbox-dropdown/',
             }}
           >
             <Field className="w-56">

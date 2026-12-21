@@ -266,6 +266,10 @@ export function AlertGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Nielsen Norman Group — Error-Message Guidelines',
+              href: 'https://www.nngroup.com/articles/error-message-guidelines/',
+            }}
             caption={{
               ja: '何が起きたかと、次にすることを書きます。',
               en: 'Say what happened and what to do next.',
@@ -289,6 +293,10 @@ export function AlertGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Nielsen Norman Group — Error-Message Guidelines',
+              href: 'https://www.nngroup.com/articles/error-message-guidelines/',
+            }}
             caption={{
               ja: '「エラー」だけでは、何が起きて何をすればよいのか分かりません。',
               en: '“Error” alone tells nobody what happened or what to do.',

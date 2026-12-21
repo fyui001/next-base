@@ -269,9 +269,13 @@ export function DrawerGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Nielsen Norman Group — Bottom Sheets',
+              href: 'https://www.nngroup.com/articles/bottom-sheet/',
+            }}
             caption={{
-              ja: '取っ手で払えることを見せ、払えない人のために閉じるボタンも置きます。',
-              en: 'Show the grip so people know they can swipe, and add a close button for those who cannot.',
+              ja: '払えば閉じられることを知らない人のために、閉じるボタンを置きます。',
+              en: 'Add a close button for people who do not know they can swipe it away.',
             }}
           >
             <GoalDrawer
@@ -283,6 +287,10 @@ export function DrawerGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Nielsen Norman Group — Bottom Sheets',
+              href: 'https://www.nngroup.com/articles/bottom-sheet/',
+            }}
             caption={{
               ja: '閉じるボタンが無いと、払う操作を知らない人は閉じ方が分かりません。',
               en: 'Without a close button, people who do not know the swipe cannot find a way out.',

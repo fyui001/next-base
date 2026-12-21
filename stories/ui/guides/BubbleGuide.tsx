@@ -10,8 +10,6 @@ import {
   DocPage,
   DocSection,
   DocTable,
-  Example,
-  Examples,
   Rules,
   TokenName,
   useT,
@@ -173,43 +171,6 @@ export function BubbleGuide() {
             </BubbleReactions>
           </Bubble>
         </BubbleGroup>
-      </DocSection>
-
-      <DocSection title={{ ja: 'よい例とよくない例', en: 'Do and don’t' }}>
-        <Examples>
-          <Example
-            kind="do"
-            caption={{
-              ja: '長い答えは ghost にして、読みやすい幅の文にします。',
-              en: 'Use ghost for long answers so they read as plain text.',
-            }}
-          >
-            <Bubble variant="ghost" className="w-64">
-              <BubbleContent>
-                {t({
-                  ja: '金曜にベータ版を出します。意見は 2 週間集め、次の会議で優先度を決めます。',
-                  en: 'The beta ships on Friday. Feedback is collected for two weeks, and priorities are set at the next meeting.',
-                })}
-              </BubbleContent>
-            </Bubble>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '吹き出しの中に長い文を詰めると、狭い幅で読みにくくなります。',
-              en: 'Long text packed into a bubble is hard to read in the narrow width.',
-            }}
-          >
-            <Bubble variant="muted" className="w-64">
-              <BubbleContent>
-                {t({
-                  ja: '金曜にベータ版を出します。意見は 2 週間集め、次の会議で優先度を決めます。担当は追って連絡します。',
-                  en: 'The beta ships on Friday. Feedback is collected for two weeks, and priorities are set at the next meeting. Owners will follow.',
-                })}
-              </BubbleContent>
-            </Bubble>
-          </Example>
-        </Examples>
       </DocSection>
 
       <DocSection title={{ ja: '文言', en: 'Wording' }}>

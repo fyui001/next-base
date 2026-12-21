@@ -232,8 +232,12 @@ export function StepperGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '題は短い名詞にします。',
-              en: 'Keep titles to short nouns.',
+              ja: '題は短く、1〜2 語で書きます。',
+              en: 'Keep each title to one or two words.',
+            }}
+            source={{
+              label: 'Carbon Design System — Progress indicator usage',
+              href: 'https://carbondesignsystem.com/components/progress-indicator/usage/',
             }}
           >
             <Stepper
@@ -244,23 +248,6 @@ export function StepperGuide() {
                 { id: 'c', title: t({ ja: '完了', en: 'Done' }) },
               ]}
               value="b"
-              labels={labels}
-            />
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '手順が多すぎると、横に並べたときに読めなくなります。',
-              en: 'Too many steps become unreadable side by side.',
-            }}
-          >
-            <Stepper
-              aria-label={t({ ja: '多すぎる手順', en: 'Too many steps' })}
-              steps={Array.from({ length: 6 }, (_, index) => ({
-                id: String(index),
-                title: t({ ja: '手順', en: 'Step' }),
-              }))}
-              value="3"
               labels={labels}
             />
           </Example>

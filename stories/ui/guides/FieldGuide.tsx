@@ -276,6 +276,10 @@ export function FieldGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'shadcn/ui — Field',
+              href: 'https://ui.shadcn.com/docs/components/field',
+            }}
             caption={{
               ja: 'ラベル、部品、説明、エラーの順に並べます。エラー文は直し方を書きます。',
               en: 'Label, control, description, error, in that order. The error says how to fix it.',
@@ -302,6 +306,10 @@ export function FieldGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'shadcn/ui — Field',
+              href: 'https://ui.shadcn.com/docs/components/field',
+            }}
             caption={{
               ja: 'Field に data-invalid を付け忘れると、エラーなのにラベルの色が変わりません。部品の aria-invalid と両方を付けます。',
               en: 'Without data-invalid on Field the label keeps its color during an error. Set it together with aria-invalid on the control.',
@@ -321,6 +329,10 @@ export function FieldGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'shadcn/ui — Field',
+              href: 'https://ui.shadcn.com/docs/components/field',
+            }}
             caption={{
               ja: '項目は FieldGroup で包み、間隔を任せます。',
               en: 'Wrap the items in FieldGroup and let it set the spacing.',
@@ -343,6 +355,10 @@ export function FieldGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Nielsen Norman Group — Form Design: White Space',
+              href: 'https://www.nngroup.com/articles/form-design-white-space/',
+            }}
             caption={{
               ja: '項目を間隔なしで積むと、どのラベルがどの入力欄のものか分かりにくくなります。',
               en: 'Items stacked with no gap make it hard to tell which label belongs to which input.',

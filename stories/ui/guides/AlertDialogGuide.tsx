@@ -366,6 +366,11 @@ export function AlertDialogGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label:
+                'Nielsen Norman Group — Confirmation Dialogs Can Prevent User Errors',
+              href: 'https://www.nngroup.com/articles/confirmation-dialog/',
+            }}
             caption={{
               ja: '見出しで何をするかを問い、本文で何が失われるかを伝えます。',
               en: 'The title names the action; the description says what is lost.',
@@ -375,6 +380,11 @@ export function AlertDialogGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label:
+                'Nielsen Norman Group — Confirmation Dialogs Can Prevent User Errors',
+              href: 'https://www.nngroup.com/articles/confirmation-dialog/',
+            }}
             caption={{
               ja: '「よろしいですか?」「はい」では、何が起きるか分かりません。',
               en: '“Are you sure?” and “Yes” do not say what will happen.',
@@ -384,18 +394,27 @@ export function AlertDialogGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'shadcn/ui — Alert Dialog',
+              href: 'https://ui.shadcn.com/docs/components/alert-dialog',
+            }}
             caption={{
-              ja: '短い問いには size="sm" を使い、アイコンは AlertDialogMedia に入れます。',
-              en: 'Use size="sm" for a short question and put the icon in AlertDialogMedia.',
+              ja: 'アイコンは AlertDialogMedia に入れます。小さくするときは size="sm" を使います。',
+              en: 'Put the icon in AlertDialogMedia, and use size="sm" for a smaller dialog.',
             }}
           >
             <SmallExample />
           </Example>
           <Example
             kind="dont"
+            source={{
+              label:
+                'Nielsen Norman Group — Confirmation Dialogs Can Prevent User Errors',
+              href: 'https://www.nngroup.com/articles/confirmation-dialog/',
+            }}
             caption={{
-              ja: '元に戻せる操作で確認を挟みません。すぐに実行し、トーストで知らせます。',
-              en: 'Do not confirm an action that can be undone. Do it and report with a toast.',
+              ja: 'いつもの、元に戻せる操作では確認を挟みません。代わりに取り消せるようにします。',
+              en: 'Do not confirm a routine action that can be undone. Offer undo instead.',
             }}
           >
             <ReversibleExample />

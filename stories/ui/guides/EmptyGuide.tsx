@@ -232,6 +232,11 @@ export function EmptyGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label:
+                'Nielsen Norman Group — Designing Empty States in Complex Applications',
+              href: 'https://www.nngroup.com/articles/empty-state-interface-design/',
+            }}
             caption={{
               ja: '何が無いかと、次にすることを書きます。',
               en: 'Say what is missing and what to do next.',
@@ -247,15 +252,25 @@ export function EmptyGuide() {
                 </EmptyTitle>
                 <EmptyDescription>
                   {t({
-                    ja: 'アーカイブした項目がここに入ります。',
-                    en: 'Items you archive appear here.',
+                    ja: '受信トレイで「アーカイブ」を押すと、その項目がここに移ります。',
+                    en: 'Press Archive on an item in the inbox to move it here.',
                   })}
                 </EmptyDescription>
               </EmptyHeader>
+              <EmptyContent>
+                <Button variant="outline">
+                  {t({ ja: '受信トレイを開く', en: 'Open inbox' })}
+                </Button>
+              </EmptyContent>
             </Empty>
           </Example>
           <Example
             kind="dont"
+            source={{
+              label:
+                'Nielsen Norman Group — Designing Empty States in Complex Applications',
+              href: 'https://www.nngroup.com/articles/empty-state-interface-design/',
+            }}
             caption={{
               ja: '「データがありません」だけでは、何が無くて何をすればよいのか分かりません。',
               en: '“No data” alone says neither what is missing nor what to do.',

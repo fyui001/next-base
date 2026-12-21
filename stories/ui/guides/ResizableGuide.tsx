@@ -183,6 +183,10 @@ export function ResizableGuide() {
               ja: '最小の大きさを決め、面が読めないほど細くならないようにします。',
               en: 'Set a minimum size so that no panel gets too thin to read.',
             }}
+            source={{
+              label: 'Apple Human Interface Guidelines — Split views',
+              href: 'https://developer.apple.com/design/human-interface-guidelines/split-views',
+            }}
           >
             <ResizablePanelGroup
               orientation="horizontal"
@@ -206,8 +210,12 @@ export function ResizableGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: '狭い枠に面を 3 つ以上並べると、どれも読めない幅になります。',
-              en: 'Three or more panels in a narrow box leave every one of them too thin.',
+              ja: '狭い場所でパネルを何枚も並べると、中身が折り返したり切れたりして読みにくくなります。',
+              en: 'In a narrow space, several panels wrap or cut off their content and are hard to read.',
+            }}
+            source={{
+              label: 'Apple Human Interface Guidelines — Split views',
+              href: 'https://developer.apple.com/design/human-interface-guidelines/split-views',
             }}
           >
             <ResizablePanelGroup

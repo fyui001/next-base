@@ -194,6 +194,10 @@ export function TooltipGuide() {
                 ja: 'アイコンだけのボタンに、名前を出します。aria-label にも同じ言葉を入れます。',
                 en: 'Show the name of an icon-only button, with the same words in aria-label.',
               }}
+              source={{
+                label: 'Base UI — Tooltip',
+                href: 'https://base-ui.com/react/components/tooltip',
+              }}
             >
               {[
                 { Icon: Bold, label: { ja: '太字', en: 'Bold' } },
@@ -222,6 +226,10 @@ export function TooltipGuide() {
                 ja: '見えているラベルをくり返すだけのツールチップは付けません。',
                 en: 'Do not add a tooltip that only repeats the visible label.',
               }}
+              source={{
+                label: 'Nielsen Norman Group — Tooltip Guidelines',
+                href: 'https://www.nngroup.com/articles/tooltip-guidelines/',
+              }}
             >
               <Tooltip>
                 <TooltipTrigger render={<Button variant="outline" />}>
@@ -236,8 +244,12 @@ export function TooltipGuide() {
             <Example
               kind="do"
               caption={{
-                ja: '短い言葉で、何が起きるかを補います。',
-                en: 'A few words that add what will happen.',
+                ja: 'ツールチップの文は短くします。',
+                en: 'Keep tooltip text brief.',
+              }}
+              source={{
+                label: 'Nielsen Norman Group — Tooltip Guidelines',
+                href: 'https://www.nngroup.com/articles/tooltip-guidelines/',
               }}
             >
               <Tooltip>
@@ -265,6 +277,10 @@ export function TooltipGuide() {
               caption={{
                 ja: '知らないと困る説明を入れません。指で触る画面では読めません。',
                 en: 'Do not hide what people must know. It cannot be read on touch screens.',
+              }}
+              source={{
+                label: 'Base UI — Tooltip',
+                href: 'https://base-ui.com/react/components/tooltip',
               }}
             >
               <Tooltip>

@@ -254,9 +254,13 @@ export function InputOTPGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Base UI — OTP Field',
+              href: 'https://base-ui.com/react/components/otp-field',
+            }}
             caption={{
-              ja: 'ラベルと、どこに届いたかの説明を上に置き、3 桁ずつに分けます。',
-              en: 'Put the label and where the code was sent above it, and split it into groups of three.',
+              ja: 'コードは 123-456 のように小さなまとまりに分けて見せます。',
+              en: 'Show the code in smaller chunks, such as 123-456.',
             }}
           >
             <Code6
@@ -268,15 +272,6 @@ export function InputOTPGuide() {
               })}
               split
             />
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '説明が無いと、どこに届いたコードかが分かりません。6 桁が続くと読み違えます。',
-              en: 'Without a description nobody knows where the code came from, and six boxes in a row are easy to misread.',
-            }}
-          >
-            <Code6 id="guide-otp-dont" label={label} split={false} />
           </Example>
         </Examples>
       </DocSection>

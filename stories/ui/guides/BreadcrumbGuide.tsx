@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -154,15 +153,6 @@ const HOME: Text = { ja: 'ホーム', en: 'Home' }
 const USERS: Text = { ja: 'ユーザー', en: 'Users' }
 const PERSON: Text = { ja: '山田 太郎', en: 'Taro Yamada' }
 
-const DEEP: Text[] = [
-  HOME,
-  { ja: '設定', en: 'Settings' },
-  { ja: '組織', en: 'Organization' },
-  { ja: '部署', en: 'Departments' },
-  { ja: '営業部', en: 'Sales' },
-  { ja: 'メンバー', en: 'Members' },
-]
-
 export function BreadcrumbGuide() {
   const t = useT()
   return (
@@ -220,6 +210,10 @@ export function BreadcrumbGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Nielsen Norman Group — Breadcrumbs: 11 Design Guidelines',
+              href: 'https://www.nngroup.com/articles/breadcrumbs/',
+            }}
             caption={{
               ja: '最後は今のページにして、リンクにしません。',
               en: 'End with the current page, and do not make it a link.',
@@ -248,6 +242,10 @@ export function BreadcrumbGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Nielsen Norman Group — Breadcrumbs: 11 Design Guidelines',
+              href: 'https://www.nngroup.com/articles/breadcrumbs/',
+            }}
             caption={{
               ja: '今のページまでリンクにすると、どこにいるのかが分かりません。',
               en: 'When the current page is also a link, nothing shows where you are.',
@@ -270,66 +268,6 @@ export function BreadcrumbGuide() {
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
                   <BreadcrumbLink href="#">{t(PERSON)}</BreadcrumbLink>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </Example>
-          <Example
-            kind="do"
-            caption={{
-              ja: '深い階層は、途中を省いて短くします。',
-              en: 'Shorten a deep hierarchy by leaving out the middle.',
-            }}
-          >
-            <Breadcrumb
-              aria-label={t({
-                ja: 'よい例: 途中を省く',
-                en: 'Do: the middle is left out',
-              })}
-            >
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="#">{t(DEEP[0])}</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbEllipsis />
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="#">{t(DEEP[4])}</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>{t(DEEP[5])}</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '全部の階層を並べると折り返して、場所を取ります。',
-              en: 'Listing every level wraps and takes up space.',
-            }}
-          >
-            <Breadcrumb
-              aria-label={t({
-                ja: 'よくない例: 全部の階層を並べる',
-                en: 'Don’t: every level is listed',
-              })}
-            >
-              <BreadcrumbList>
-                {DEEP.slice(0, 5).map((level) => (
-                  <Fragment key={level.en}>
-                    <BreadcrumbItem>
-                      <BreadcrumbLink href="#">{t(level)}</BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator />
-                  </Fragment>
-                ))}
-                <BreadcrumbItem>
-                  <BreadcrumbPage>{t(DEEP[5])}</BreadcrumbPage>
                 </BreadcrumbItem>
               </BreadcrumbList>
             </Breadcrumb>

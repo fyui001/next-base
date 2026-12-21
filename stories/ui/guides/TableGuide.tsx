@@ -385,8 +385,12 @@ export function TableGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '数は右にそろえ、tabular-nums で桁をそろえます。',
-              en: 'Align numbers to the right and line up the digits with tabular-nums.',
+              ja: '数は右に揃えます。',
+              en: 'Align numbers to the right.',
+            }}
+            source={{
+              label: 'GOV.UK Design System — Table',
+              href: 'https://design-system.service.gov.uk/components/table/',
             }}
           >
             <Table>
@@ -418,6 +422,10 @@ export function TableGuide() {
               ja: '数を左にそろえると、桁の違いが見比べにくくなります。',
               en: 'Left-aligned numbers make it hard to compare their size.',
             }}
+            source={{
+              label: 'GOV.UK Design System — Table',
+              href: 'https://design-system.service.gov.uk/components/table/',
+            }}
           >
             <Table>
               <TableHeader>
@@ -441,8 +449,12 @@ export function TableGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '行ごとに繰り返す操作は ghost にして、目立たせません。',
-              en: 'Actions that repeat on every row are ghost, so they stay quiet.',
+              ja: '補助の操作は ghost にします。',
+              en: 'Use ghost buttons for supplementary actions.',
+            }}
+            source={{
+              label: 'Carbon Design System — Button usage',
+              href: 'https://carbondesignsystem.com/components/button/usage/',
             }}
           >
             <Table>
@@ -483,6 +495,10 @@ export function TableGuide() {
             caption={{
               ja: '行ごとに主な操作のボタンを置くと、どの行も同じ強さで目を引きます。',
               en: 'A primary button on every row makes every row pull the eye equally.',
+            }}
+            source={{
+              label: 'Carbon Design System — Button usage',
+              href: 'https://carbondesignsystem.com/components/button/usage/',
             }}
           >
             <Table>

@@ -116,8 +116,8 @@ const WORDING: Text[] = [
     en: 'Label the input with a noun for what goes in it: “Email”, “Display name”. Do not add “Please enter”.',
   },
   {
-    ja: 'placeholder には入力の例を書きます(you@example.com)。ラベルや注意書きの代わりにはしません。入力を始めると消えるためです。',
-    en: 'Use the placeholder for an example value (you@example.com), never in place of a label or a hint. It disappears once typing starts.',
+    ja: 'placeholder にラベル・注意書き・入力の例を書きません。入力を始めると消え、読めなくなるためです。例や形式は FieldDescription に書きます。',
+    en: 'Do not put a label, a hint or an example in the placeholder. It disappears once typing starts. Put examples and formats in FieldDescription.',
   },
   {
     ja: '形式や字数の決まりは、FieldDescription で入力欄の下に書きます。',
@@ -172,7 +172,6 @@ import {
     id="email"
     type="email"
     autoComplete="email"
-    placeholder="you@example.com"
     aria-invalid={invalid}
   />
   <FieldDescription>We send the receipt here.</FieldDescription>
@@ -218,7 +217,6 @@ export function InputGuide() {
             <td>
               <Input
                 aria-label={t({ ja: 'ふつうの状態', en: 'Default state' })}
-                placeholder="you@example.com"
               />
             </td>
             <td>-</td>
@@ -269,20 +267,20 @@ export function InputGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'GOV.UK Design System — Text input',
+              href: 'https://design-system.service.gov.uk/components/text-input/',
+            }}
             caption={{
-              ja: 'ラベルを上に置き、placeholder には例を書きます。',
-              en: 'A label above the input; the placeholder shows an example.',
+              ja: 'ラベルは見える形で上に置き、例を placeholder に書きません。',
+              en: 'Put a visible label above the input, and do not put examples in the placeholder.',
             }}
           >
             <Field className="w-64">
               <FieldLabel htmlFor="input-guide-email-do">
                 {t({ ja: 'メールアドレス', en: 'Email' })}
               </FieldLabel>
-              <Input
-                id="input-guide-email-do"
-                type="email"
-                placeholder="you@example.com"
-              />
+              <Input id="input-guide-email-do" type="email" />
               <FieldDescription>
                 {t({
                   ja: '領収書の送り先です。',
@@ -293,6 +291,11 @@ export function InputGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label:
+                'Nielsen Norman Group — Placeholders in Form Fields Are Harmful',
+              href: 'https://www.nngroup.com/articles/form-design-placeholders/',
+            }}
             caption={{
               ja: 'placeholder をラベルの代わりにすると、入力を始めたときに何の欄か分からなくなります。',
               en: 'A placeholder used as the label vanishes when typing starts, and the field loses its name.',
@@ -308,6 +311,10 @@ export function InputGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'GOV.UK Design System — Error message',
+              href: 'https://design-system.service.gov.uk/components/error-message/',
+            }}
             caption={{
               ja: 'エラー文は、どう直せばよいかを書きます。',
               en: 'The error message says how to fix it.',
@@ -333,6 +340,10 @@ export function InputGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'GOV.UK Design System — Error message',
+              href: 'https://design-system.service.gov.uk/components/error-message/',
+            }}
             caption={{
               ja: '「不正な値です」では、何を直せばよいか分かりません。',
               en: '“Invalid value” does not say what to change.',
@@ -355,14 +366,18 @@ export function InputGuide() {
           </Example>
           <Example
             kind="do"
+            source={{
+              label: 'GOV.UK Design System — Text input',
+              href: 'https://design-system.service.gov.uk/components/text-input/',
+            }}
             caption={{
-              ja: '単位は InputGroup で入力欄の中に置きます。',
-              en: 'Put the unit inside the box with InputGroup.',
+              ja: '単位はラベルにも書き、InputGroup で入力欄の後ろにも添えます。',
+              en: 'Put the unit in the label too, and add it after the box with InputGroup.',
             }}
           >
             <Field className="w-64">
               <FieldLabel htmlFor="input-guide-weight-do">
-                {t({ ja: '重さ', en: 'Weight' })}
+                {t({ ja: '重さ(kg)', en: 'Weight (kg)' })}
               </FieldLabel>
               <InputGroup>
                 <InputGroupInput
@@ -378,8 +393,12 @@ export function InputGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'GOV.UK Design System — Text input',
+              href: 'https://design-system.service.gov.uk/components/text-input/',
+            }}
             caption={{
-              ja: '単位をラベルにも placeholder にも書かないと、何の数を入れるのか分かりません。',
+              ja: '単位をラベルにも入力欄にも書かないと、何の数を入れるのか分かりません。',
               en: 'With the unit missing from the label and the box, people cannot tell what number to enter.',
             }}
           >

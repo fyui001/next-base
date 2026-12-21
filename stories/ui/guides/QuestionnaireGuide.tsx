@@ -318,8 +318,13 @@ export function QuestionnaireGuide() {
           <Example
             kind="do"
             caption={{
-              ja: '答えを決めるのに要る問いだけを、2〜3 問にまとめます。',
-              en: 'Ask only what the answer needs, in two or three questions.',
+              ja: '答えに要ることだけを聞きます。',
+              en: 'Ask only what the answer needs.',
+            }}
+            source={{
+              label:
+                'Nielsen Norman Group — The EAS framework for simplifying forms',
+              href: 'https://www.nngroup.com/articles/eas-framework-simplify-forms/',
             }}
           >
             <span className="text-sm text-muted-foreground">
@@ -332,8 +337,13 @@ export function QuestionnaireGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: '10 問を超える質問を会話に挟むと、途中でやめられてしまいます。フォームの画面に分けます。',
-              en: 'More than ten questions inside a conversation get abandoned; move them to a form screen.',
+              ja: '問いが 1 つ増えるたびに、途中でやめる人が増えます。',
+              en: 'Every extra question makes people more likely to give up.',
+            }}
+            source={{
+              label:
+                'Nielsen Norman Group — The EAS framework for simplifying forms',
+              href: 'https://www.nngroup.com/articles/eas-framework-simplify-forms/',
             }}
           >
             <span className="text-sm text-muted-foreground">

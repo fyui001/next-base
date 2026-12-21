@@ -234,15 +234,23 @@ export function ChartGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'WCAG 2.2 — Understanding Non-text Contrast',
+              href: 'https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html',
+            }}
             caption={{
-              ja: '系列が 1 つなら --chart-1 を使います。',
-              en: 'With a single series, use --chart-1.',
+              ja: '1 つの系列には、背景との差が 3:1 以上ある --chart-1 を使います。',
+              en: 'For a single series, use --chart-1, which keeps at least 3:1 contrast with the background.',
             }}
           >
             <SmallBar color="var(--chart-1)" label={visits} />
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'WCAG 2.2 — Understanding Non-text Contrast',
+              href: 'https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html',
+            }}
             caption={{
               ja: '1 つの系列に --chart-4 を選ぶと、ライトの背景との差が足りず棒が見えにくくなります。',
               en: 'Picking --chart-4 for a single series leaves too little contrast with the light background, so the bars are hard to see.',

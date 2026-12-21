@@ -233,6 +233,10 @@ export function TagInputGuide() {
               ja: '短い言葉をタグにします。',
               en: 'Keep each tag to a short word.',
             }}
+            source={{
+              label: 'Carbon Design System — Tag usage',
+              href: 'https://carbondesignsystem.com/components/tag/usage/',
+            }}
           >
             <TagInput
               aria-label={t({ ja: 'キーワード', en: 'Keywords' })}
@@ -243,8 +247,12 @@ export function TagInputGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: '文をタグにすると切れて読めません。文は Textarea に書きます。',
-              en: 'Sentences as tags are cut off and unreadable. Put sentences in a Textarea.',
+              ja: '長い文のタグは、途中で切れます。',
+              en: 'A long tag gets cut off.',
+            }}
+            source={{
+              label: 'Carbon Design System — Tag usage',
+              href: 'https://carbondesignsystem.com/components/tag/usage/',
             }}
           >
             <TagInput

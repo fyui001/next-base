@@ -1,13 +1,14 @@
 'use client'
 
-import { Laptop, Moon, Sun, Check } from 'lucide-react'
+import { Laptop, Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuGroup,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
@@ -71,24 +72,20 @@ export function ThemeToggle({
           <DropdownMenuLabel>{text.menu}</DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        {PREFERENCES.map((value) => {
-          const Icon = ICONS[value]
-          return (
-            <DropdownMenuItem
-              key={value}
-              onClick={() => setPreference(value)}
-              className="flex items-center justify-between"
-            >
-              <span className="flex items-center gap-2">
-                <Icon className="size-4" />
+        <DropdownMenuRadioGroup
+          value={preference}
+          onValueChange={(value: ThemePreference) => setPreference(value)}
+        >
+          {PREFERENCES.map((value) => {
+            const Icon = ICONS[value]
+            return (
+              <DropdownMenuRadioItem key={value} value={value} closeOnClick>
+                <Icon />
                 {text[value]}
-              </span>
-              {preference === value && (
-                <Check className="size-4" aria-hidden="true" />
-              )}
-            </DropdownMenuItem>
-          )
-        })}
+              </DropdownMenuRadioItem>
+            )
+          })}
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   )

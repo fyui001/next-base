@@ -230,6 +230,10 @@ export function ProgressGuide() {
               ja: '何が進んでいるかと、どこまで進んだかを一緒に出します。',
               en: 'Show what is in progress together with how far it has gone.',
             }}
+            source={{
+              label: 'Carbon — Progress bar',
+              href: 'https://carbondesignsystem.com/components/progress-bar/usage/',
+            }}
           >
             <Progress value={62} className="w-64">
               <ProgressLabel>
@@ -240,22 +244,6 @@ export function ProgressGuide() {
               </ProgressLabel>
               <ProgressValue />
             </Progress>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '名前も数字も無い線だけでは、何の進み具合なのか分かりません。',
-              en: 'A bare bar with no name or number tells nobody what is progressing.',
-            }}
-          >
-            <Progress
-              value={62}
-              aria-label={t({
-                ja: '名前の無い進み具合',
-                en: 'Unnamed progress',
-              })}
-              className="w-64"
-            />
           </Example>
         </Examples>
       </DocSection>

@@ -244,9 +244,13 @@ export function CodeBlockGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Carbon Design System — Code snippet',
+              href: 'https://carbondesignsystem.com/components/code-snippet/usage/',
+            }}
             caption={{
-              ja: '打つコマンドは、コピーのボタン付きで 1 行ずつ見せます。',
-              en: 'Show commands to run one per line, with a copy button.',
+              ja: '打つコマンドは 1 行に収めます。',
+              en: 'Keep a command to run on one line.',
             }}
           >
             <CodeBlock size="sm" className="w-64">
@@ -263,6 +267,10 @@ export function CodeBlockGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Carbon Design System — Code snippet',
+              href: 'https://carbondesignsystem.com/components/code-snippet/usage/',
+            }}
             caption={{
               ja: '文の中の 1 語のためにブロックを使うと、読む流れが切れます。',
               en: 'A block for a single word inside a sentence breaks the flow of reading.',

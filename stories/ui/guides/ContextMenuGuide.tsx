@@ -206,6 +206,10 @@ export function ContextMenuGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Base UI — Context Menu',
+              href: 'https://base-ui.com/react/components/context-menu',
+            }}
             caption={{
               ja: '右クリックと同じ操作を、「…」のボタンからも出します。',
               en: 'Offer the same actions from a “…” button as from the right-click.',
@@ -251,6 +255,10 @@ export function ContextMenuGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Base UI — Context Menu',
+              href: 'https://base-ui.com/react/components/context-menu',
+            }}
             caption={{
               ja: '右クリックにしか操作が無いと、気づかない人は削除も名前の変更もできません。',
               en: 'When the actions exist only behind a right-click, people who never try it cannot rename or delete.',

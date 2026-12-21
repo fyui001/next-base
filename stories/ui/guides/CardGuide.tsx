@@ -259,6 +259,10 @@ export function CardGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'shadcn/ui — Card',
+              href: 'https://ui.shadcn.com/docs/components/card',
+            }}
             caption={{
               ja: '主な操作は 1 つにして、CardFooter に置きます。',
               en: 'One primary action, placed in CardFooter.',
@@ -284,6 +288,10 @@ export function CardGuide() {
           </Example>
           <Example
             kind="dont"
+            source={{
+              label: 'Carbon Design System — Button',
+              href: 'https://carbondesignsystem.com/components/button/usage/',
+            }}
             caption={{
               ja: '主な操作をいくつも置くと、どれを押せばよいか分かりません。',
               en: 'Several primary actions hide which one to press.',
@@ -304,48 +312,6 @@ export function CardGuide() {
                 <Button size="sm">{t({ ja: '適用', en: 'Apply' })}</Button>
                 <Button size="sm">{t({ ja: '更新', en: 'Update' })}</Button>
               </CardFooter>
-            </Card>
-          </Example>
-          <Example
-            kind="do"
-            caption={{
-              ja: '中を分けるときは、余白で分けます。',
-              en: 'Divide the inside with spacing.',
-            }}
-          >
-            <Card size="sm" className="w-full">
-              <CardHeader>
-                <CardTitle>{t({ ja: '連絡先', en: 'Contact' })}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-3">
-                <p>{t({ ja: 'メール: 登録済み', en: 'Email: registered' })}</p>
-                <p>{t({ ja: '電話: 未登録', en: 'Phone: not registered' })}</p>
-              </CardContent>
-            </Card>
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: 'カードの中にカードを入れると、枠と余白が重なって読みにくくなります。',
-              en: 'A card inside a card doubles the frame and the spacing and is hard to read.',
-            }}
-          >
-            <Card size="sm" className="w-full">
-              <CardHeader>
-                <CardTitle>{t({ ja: '住所', en: 'Address' })}</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-3">
-                <Card size="sm">
-                  <CardContent>
-                    {t({ ja: '自宅: 登録済み', en: 'Home: registered' })}
-                  </CardContent>
-                </Card>
-                <Card size="sm">
-                  <CardContent>
-                    {t({ ja: '勤務先: 未登録', en: 'Work: not registered' })}
-                  </CardContent>
-                </Card>
-              </CardContent>
             </Card>
           </Example>
         </Examples>

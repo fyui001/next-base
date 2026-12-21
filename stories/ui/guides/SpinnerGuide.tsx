@@ -166,6 +166,10 @@ export function SpinnerGuide() {
               ja: '押したボタンの中に出し、ボタンを使えなくします。',
               en: 'Show it in the button that was pressed, and disable the button.',
             }}
+            source={{
+              label: 'Carbon Design System — Button usage',
+              href: 'https://carbondesignsystem.com/components/button/usage/',
+            }}
           >
             <Button disabled>
               <Spinner data-icon="inline-start" aria-hidden role={undefined} />
@@ -175,14 +179,20 @@ export function SpinnerGuide() {
           <Example
             kind="dont"
             caption={{
-              ja: '形の決まった一覧の代わりに Spinner だけを出すと、読み込んだあとに画面が大きくずれます。Skeleton を使います。',
-              en: 'A lone spinner in place of a list with a known shape makes the layout jump when the rows arrive. Use Skeleton.',
+              ja: 'ページ全体の読み込みに Spinner だけを出しません。ページ全体には Skeleton を使います。',
+              en: 'Do not show only a spinner while a whole page loads. Use Skeleton for full-page loads.',
+            }}
+            source={{
+              label: 'Nielsen Norman Group — Skeleton Screens 101',
+              href: 'https://www.nngroup.com/articles/skeleton-screens/',
             }}
           >
-            <Spinner
-              className="size-8"
-              aria-label={t({ ja: '読み込み中', en: 'Loading' })}
-            />
+            <div className="flex h-32 w-full items-center justify-center rounded-lg border bg-background">
+              <Spinner
+                className="size-8"
+                aria-label={t({ ja: '読み込み中', en: 'Loading' })}
+              />
+            </div>
           </Example>
         </Examples>
       </DocSection>

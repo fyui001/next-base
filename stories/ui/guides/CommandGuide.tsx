@@ -1,23 +1,10 @@
-import { Fragment, useState } from 'react'
-import {
-  FileText,
-  Search,
-  Settings,
-  Users,
-  type LucideIcon,
-} from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import {
   Command,
-  CommandDialog,
   CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
-  CommandSeparator,
-  CommandShortcut,
-  type CommandEntry,
   type CommandSection,
 } from '@/components/ui/command'
 import {
@@ -198,100 +185,6 @@ const [open, setOpen] = useState(false)
   </Command>
 </CommandDialog>`
 
-interface PaletteEntry extends CommandEntry {
-  icon?: LucideIcon
-  shortcut?: string
-}
-
-function PaletteExample() {
-  const t = useT()
-  const [open, setOpen] = useState(false)
-  const label = t({ ja: '検索', en: 'Search' })
-  const placeholder = t({
-    ja: 'ページや操作を検索',
-    en: 'Search pages and actions',
-  })
-  const sections: CommandSection<PaletteEntry>[] = [
-    {
-      heading: t({ ja: 'ページ', en: 'Pages' }),
-      items: [
-        {
-          value: 'users',
-          label: t({ ja: 'ユーザー', en: 'Users' }),
-          keywords: ['users', 'members'],
-          icon: Users,
-        },
-        {
-          value: 'invoices',
-          label: t({ ja: '請求書', en: 'Invoices' }),
-          keywords: ['invoices'],
-          icon: FileText,
-        },
-        {
-          value: 'settings',
-          label: t({ ja: '設定', en: 'Settings' }),
-          keywords: ['settings'],
-          icon: Settings,
-        },
-      ],
-    },
-    {
-      heading: t({ ja: '操作', en: 'Actions' }),
-      items: [
-        {
-          value: 'add-user',
-          label: t({ ja: 'ユーザーを追加', en: 'Add user' }),
-          keywords: ['add user'],
-          shortcut: 'N',
-        },
-      ],
-    },
-  ]
-  return (
-    <>
-      <Button variant="outline" onClick={() => setOpen(true)}>
-        <Search data-icon="inline-start" />
-        {label}
-      </Button>
-      <CommandDialog
-        open={open}
-        onOpenChange={setOpen}
-        title={label}
-        description={placeholder}
-      >
-        <Command items={sections}>
-          <CommandInput aria-label={label} placeholder={placeholder} />
-          <CommandEmpty>
-            {t({ ja: '見つかりませんでした', en: 'No results found' })}
-          </CommandEmpty>
-          <CommandList>
-            {(section: CommandSection<PaletteEntry>, index: number) => (
-              <Fragment key={section.heading}>
-                {index > 0 && <CommandSeparator />}
-                <CommandGroup section={section}>
-                  {(entry) => (
-                    <CommandItem
-                      key={entry.value}
-                      value={entry}
-                      onSelect={() => setOpen(false)}
-                    >
-                      {entry.icon && <entry.icon />}
-                      {entry.label}
-                      {entry.shortcut && (
-                        <CommandShortcut>{entry.shortcut}</CommandShortcut>
-                      )}
-                    </CommandItem>
-                  )}
-                </CommandGroup>
-              </Fragment>
-            )}
-          </CommandList>
-        </Command>
-      </CommandDialog>
-    </>
-  )
-}
-
 function ListExample({
   label,
   empty,
@@ -352,9 +245,13 @@ export function CommandGuide() {
         <Examples>
           <Example
             kind="do"
+            source={{
+              label: 'Atlassian Design System — Dropdown menu',
+              href: 'https://atlassian.design/components/dropdown-menu/usage',
+            }}
             caption={{
-              ja: 'まとまりに名前を付け、合う項目がないときの文を入れます。',
-              en: 'Name the groups and include the text for no matches.',
+              ja: 'まとまりには、中の項目が何かを表す見出しを付けます。',
+              en: 'Give each group a heading that says what its items are.',
             }}
           >
             <ListExample
@@ -380,40 +277,6 @@ export function CommandGuide() {
                 },
               ]}
             />
-          </Example>
-          <Example
-            kind="dont"
-            caption={{
-              ja: '2〜3 個の項目に絞り込みは要りません。DropdownMenu かボタンにします。',
-              en: 'Two or three items need no filter. Use DropdownMenu or buttons.',
-            }}
-          >
-            <Command
-              items={[
-                { value: 'edit', label: t({ ja: '編集', en: 'Edit' }) },
-                { value: 'delete', label: t({ ja: '削除', en: 'Delete' }) },
-              ]}
-              className="h-auto w-64 border"
-            >
-              <CommandInput
-                aria-label={t({ ja: '操作を検索', en: 'Search actions' })}
-                placeholder={t({ ja: '操作を検索', en: 'Search actions' })}
-              />
-              <CommandList>
-                {(entry: CommandEntry) => (
-                  <CommandItem key={entry.value} value={entry} />
-                )}
-              </CommandList>
-            </Command>
-          </Example>
-          <Example
-            kind="do"
-            caption={{
-              ja: 'どの画面からも使う検索は、ボタンから CommandDialog で開きます。選んだら閉じます。',
-              en: 'Open app-wide search from a button with CommandDialog, and close it on select.',
-            }}
-          >
-            <PaletteExample />
           </Example>
         </Examples>
       </DocSection>
