@@ -1,4 +1,6 @@
 import { ErrorSummary } from '@/components/ui/error-summary'
+import { Field, FieldError, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
 import {
   Code,
   DocPage,
@@ -15,6 +17,11 @@ import {
 const GOV_UK = {
   label: 'GOV.UK Design System — Error summary',
   href: 'https://design-system.service.gov.uk/components/error-summary/',
+}
+
+const MISSING: Text = {
+  ja: 'メールアドレスを入力してください',
+  en: 'Enter an email address',
 }
 
 const WHEN: Text[] = [
@@ -155,19 +162,25 @@ export function ErrorSummaryGuide() {
               en: 'Show the summary even when there is only one error.',
             }}
           >
-            <ErrorSummary
-              autoFocus={false}
-              title={t({ ja: '問題があります', en: 'There is a problem' })}
-              errors={[
-                {
-                  fieldId: 'guide-es-email',
-                  message: t({
-                    ja: 'メールアドレスを入力してください',
-                    en: 'Enter an email address',
-                  }),
-                },
-              ]}
-            />
+            <div className="flex w-full flex-col gap-4">
+              <ErrorSummary
+                autoFocus={false}
+                title={t({ ja: '問題があります', en: 'There is a problem' })}
+                errors={[{ fieldId: 'guide-es-email', message: t(MISSING) }]}
+              />
+              <Field data-invalid>
+                <FieldLabel htmlFor="guide-es-email">
+                  {t({ ja: 'メールアドレス', en: 'Email' })}
+                </FieldLabel>
+                <Input
+                  id="guide-es-email"
+                  type="email"
+                  aria-invalid
+                  aria-describedby="guide-es-email-error"
+                />
+                <FieldError id="guide-es-email-error">{t(MISSING)}</FieldError>
+              </Field>
+            </div>
           </Example>
           <Example
             kind="dont"
@@ -181,12 +194,7 @@ export function ErrorSummaryGuide() {
               <p className="font-medium">
                 {t({ ja: '問題があります', en: 'There is a problem' })}
               </p>
-              <p>
-                {t({
-                  ja: 'メールアドレスを入力してください',
-                  en: 'Enter an email address',
-                })}
-              </p>
+              <p>{t(MISSING)}</p>
             </div>
           </Example>
         </Examples>

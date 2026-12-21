@@ -62,3 +62,36 @@ export const SearchKeepsASortMadeWhileWaiting: Story = {
     )
   },
 }
+
+export const NoResults: Story = {
+  parameters: {
+    nextjs: { navigation: { pathname: '/users', query: { name: 'zz' } } },
+  },
+  render: () => (
+    <AppShell>
+      <UsersListPage
+        data={{ items: [], total: 0, page: 1, perPage: 20, lastPage: 1 }}
+      />
+    </AppShell>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(
+      canvas.getByRole('heading', { name: 'No users found' }),
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByText(/No user’s name contains “zz”/),
+    ).toBeInTheDocument()
+    const replace = getRouter().replace
+    replace.mockClear()
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear search' }))
+    const search = canvas.getByRole('searchbox', {
+      name: 'Search users by name',
+    })
+    await expect(search).toHaveValue('')
+    await expect(search).toHaveFocus()
+    await waitFor(() =>
+      expect(replace).toHaveBeenCalledWith('/users', { scroll: false }),
+    )
+  },
+}
