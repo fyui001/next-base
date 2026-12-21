@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
 import AppShell from '@/components/layout/AppShell'
 import { PageNotFound } from '@/components/states/PageNotFound'

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, within } from 'storybook/test'
 import { formatDate, formatNumber, formatTime } from '@/lib/format'
 import { WordingGuide } from './WordingGuide'

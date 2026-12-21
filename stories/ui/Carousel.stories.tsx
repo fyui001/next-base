@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import Image from 'next/image'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import {

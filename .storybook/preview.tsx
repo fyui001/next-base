@@ -1,4 +1,4 @@
-import type { Preview } from '@storybook/nextjs'
+import type { Preview } from '@storybook/nextjs-vite'
 import { useEffect } from 'react'
 import { fontVariables } from '../lib/fonts'
 import { COLOR_THEME } from '../lib/color-theme'

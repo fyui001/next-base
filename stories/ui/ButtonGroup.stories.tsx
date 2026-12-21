@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs'
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { ChevronDownIcon, MinusIcon, PlusIcon, SearchIcon } from 'lucide-react'
 import { expect, userEvent, within } from 'storybook/test'
 import { Button } from '@/components/ui/button'
