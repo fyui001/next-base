@@ -51,6 +51,10 @@ const RULES: Text[] = [
     ja: '勝手に動き続けるもの(自動で送るカルーセルなど)には、止める手段を必ず付けます(WCAG 2.2 の 2.2.2)。',
     en: 'Anything that keeps moving on its own, such as an auto-advancing carousel, must have a way to pause it (WCAG 2.2, 2.2.2).',
   },
+  {
+    ja: '読み込み中の印は animate-appear-after-1s を付けた要素の中に置き、1 秒たってから出します。1 秒より早く終わる読み込みには印を出しません。動きではなく出る時刻の指定なので、motion-safe: は付けません。',
+    en: 'Put a loading indicator inside an element with animate-appear-after-1s so it shows after one second; a load that ends sooner shows none. It sets when the indicator appears and moves nothing, so it takes no motion-safe:.',
+  },
 ]
 
 function Demo({ className }: { className: string }) {

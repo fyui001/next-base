@@ -9,6 +9,8 @@ import {
 } from '../components/theme/ThemeProvider'
 import { LocaleProvider, type Locale } from '../stories/docs/DocKit'
 
+document.querySelector('base[target]')?.setAttribute('target', '_self')
+
 function WithTheme({
   theme,
   children,
@@ -41,7 +43,7 @@ const preview: Preview = {
             'Breakpoints',
           ],
           'Patterns',
-          ['Forms'],
+          ['Forms', 'States'],
           'Pages',
           'Layout',
           'Common',

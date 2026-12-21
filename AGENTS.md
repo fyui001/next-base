@@ -124,6 +124,17 @@ before changing the URL. Settings the server needs to render the first paint
   their sources, are the `Patterns/Forms` page. See
   `components/forms/ExampleForm.tsx`, `lib/profile.ts` (the zod schema shared
   with the server) and `app/(app)/settings/actions.ts` (the server action).
+- Empty, loading and error states follow the `Patterns/States` page. Pass an
+  `Empty` in `DataTable`'s `empty` (a search with no results suggests changing
+  it). `DataTable` turns its cells into skeletons one second after `loading`
+  becomes true; anything else that shows a loading indicator wraps it in
+  `animate-appear-after-1s` (defined in `app/globals.css`) so that loads under
+  a second show nothing. `app/(app)/error.tsx` shows `ServiceProblem` and
+  `app/not-found.tsx` shows `PageNotFound` (`components/states/`), with the
+  GOV.UK wording.
+- Storybook's preview page ships `<base target="_parent">`, which would open
+  every link in a story in the whole Storybook window. `.storybook/preview.tsx`
+  sets it to `_self`, so a placeholder `#` link stays inside the story.
 
 **Components the repository writes itself** live in `components/ui` next to
 the shadcn ones and are not overwritten by `shadcn add`. They are `slider.tsx`

@@ -73,6 +73,13 @@ const meta = {
   component: DataTable,
   parameters: { layout: 'centered' },
   args: { data: rows, columns },
+  decorators: [
+    (Story) => (
+      <div className="flex h-110 w-190 max-w-full flex-col">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof DataTable<DemoRow>>
 
 export default meta
@@ -80,24 +87,22 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: () => (
-    <div className="flex h-[440px] w-[760px] flex-col">
-      <DataTable
-        title="Users"
-        data={rows}
-        columns={columns}
-        trackBy="id"
-        columnPicker
-        storageKey="datatable-demo"
-        pagination={{
-          currentPage: 1,
-          lastPage: 3,
-          perPage: 20,
-          total: rows.length,
-        }}
-        onPageChange={() => {}}
-        onPageSizeChange={() => {}}
-      />
-    </div>
+    <DataTable
+      title="Users"
+      data={rows}
+      columns={columns}
+      trackBy="id"
+      columnPicker
+      storageKey="datatable-demo"
+      pagination={{
+        currentPage: 1,
+        lastPage: 3,
+        perPage: 20,
+        total: rows.length,
+      }}
+      onPageChange={() => {}}
+      onPageSizeChange={() => {}}
+    />
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -125,5 +130,46 @@ export const Default: Story = {
         localStorage.getItem('next-base-column-visibility-datatable-demo'),
       ).toContain('email'),
     )
+  },
+}
+
+async function skeletonAppearsAfterASecond(canvasElement: HTMLElement) {
+  const canvas = within(canvasElement)
+  const skeleton = (await canvas.findAllByTestId('datatable-cell-skeleton'))[0]
+  await expect(getComputedStyle(skeleton).visibility).toBe('hidden')
+  await waitFor(
+    () => expect(getComputedStyle(skeleton).visibility).toBe('visible'),
+    { timeout: 2000 },
+  )
+  await expect(canvas.getByRole('table')).toHaveAttribute('aria-busy', 'true')
+  await expect(canvas.getByRole('status')).toHaveTextContent('Loading…')
+}
+
+export const LoadingKeepsTheRowsForASecond: Story = {
+  args: { title: 'Members', data: rows.slice(0, 8), loading: true },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByText('Avery Adams 1'),
+    ).toBeInTheDocument()
+    await skeletonAppearsAfterASecond(canvasElement)
+  },
+}
+
+export const LoadingWithNoRowsYet: Story = {
+  args: { title: 'Members', data: [], loading: true },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).queryByTestId('datatable-empty'),
+    ).toBeNull()
+    await skeletonAppearsAfterASecond(canvasElement)
+  },
+}
+
+export const EmptyText: Story = {
+  args: { title: 'Members', data: [] },
+  play: async ({ canvasElement }) => {
+    await expect(
+      within(canvasElement).getByTestId('datatable-empty'),
+    ).toHaveTextContent('No data')
   },
 }

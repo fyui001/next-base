@@ -177,3 +177,13 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
+
+@theme {
+  --animate-appear-after-1s: appear-after-1s 0s 1s both;
+
+  @keyframes appear-after-1s {
+    from {
+      visibility: hidden;
+    }
+  }
+}

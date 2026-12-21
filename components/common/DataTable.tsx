@@ -26,6 +26,7 @@ import {
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import {
   Card,
   CardAction,
@@ -102,6 +103,7 @@ export interface DataTableProps<TData extends RowData> {
   data: TData[]
   trackBy?: keyof TData | ((row: TData) => string)
   loading?: boolean
+  empty?: ReactNode
   title?: string
   headerActions?: ReactNode
   sortState?: SortState
@@ -205,21 +207,19 @@ function ariaSort(
 
 const PAGE_SIZE_VALUES = PAGE_SIZES.map(String)
 
-function MessageRow({
+function EmptyRow({
   colSpan,
-  testId,
   children,
 }: {
   colSpan: number
-  testId: string
   children: ReactNode
 }) {
   return (
-    <TableRow>
-      <TableCell colSpan={colSpan} className="p-0">
+    <TableRow className="hover:bg-transparent">
+      <TableCell colSpan={colSpan} className="p-0 whitespace-normal">
         <div
-          data-testid={testId}
-          className="sticky left-0 w-full max-w-dvw py-8 text-center text-muted-foreground"
+          data-testid="datatable-empty"
+          className="sticky left-0 w-full max-w-dvw"
         >
           {children}
         </div>
@@ -228,11 +228,26 @@ function MessageRow({
   )
 }
 
+const SKELETON_ROWS = Array.from({ length: 5 }, (_, index) => index)
+
+function CellSkeleton() {
+  return (
+    <span
+      aria-hidden="true"
+      data-testid="datatable-cell-skeleton"
+      className="absolute inset-0 flex animate-appear-after-1s items-center bg-card px-2"
+    >
+      <Skeleton className="h-4 w-full max-w-32" />
+    </span>
+  )
+}
+
 export default function DataTable<TData extends RowData>({
   columns,
   data,
   trackBy,
   loading,
+  empty,
   title,
   headerActions,
   sortState,
@@ -328,6 +343,9 @@ export default function DataTable<TData extends RowData>({
       )}
 
       <CardContent className="min-h-0 flex-1 p-0">
+        <p role="status" className="sr-only">
+          {loading ? text.loading : ''}
+        </p>
         <Table containerClassName="h-full overflow-auto" aria-busy={loading}>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -383,14 +401,28 @@ export default function DataTable<TData extends RowData>({
             ))}
           </TableHeader>
           <TableBody>
-            {loading ? (
-              <MessageRow colSpan={colSpan} testId="datatable-loading">
-                {text.loading}
-              </MessageRow>
+            {rows.length === 0 && loading ? (
+              SKELETON_ROWS.map((index) => (
+                <TableRow key={index}>
+                  {table.getVisibleLeafColumns().map((column) => (
+                    <TableCell
+                      key={column.id}
+                      className="relative h-10"
+                      style={columnStyle(column.columnDef.meta)}
+                    >
+                      <CellSkeleton />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
             ) : rows.length === 0 ? (
-              <MessageRow colSpan={colSpan} testId="datatable-empty">
-                {text.empty}
-              </MessageRow>
+              <EmptyRow colSpan={colSpan}>
+                {empty ?? (
+                  <p className="py-8 text-center text-muted-foreground">
+                    {text.empty}
+                  </p>
+                )}
+              </EmptyRow>
             ) : (
               rows.map((row, index) => (
                 <TableRow key={rowKey(row.original, index)}>
@@ -406,6 +438,7 @@ export default function DataTable<TData extends RowData>({
                             : undefined
                         }
                         className={cn(
+                          loading && 'relative',
                           meta?.truncate && 'max-w-52 truncate',
                           meta?.sticky === 'left' && 'sticky z-10 bg-card',
                         )}
@@ -415,6 +448,7 @@ export default function DataTable<TData extends RowData>({
                           cell.column.columnDef.cell,
                           cell.getContext(),
                         )}
+                        {loading && <CellSkeleton />}
                       </TableCell>
                     )
                   })}

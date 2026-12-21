@@ -162,8 +162,12 @@ const DATA_TABLE: Text[] = [
     en: 'To open a detail screen from a row, put a Link in a cell such as the name, rather than making the row pressable. A row turned into a button is no longer read as a table row.',
   },
   {
-    ja: 'loading を true にすると行の代わりに読み込み中の行が出て、data が空のときは labels.empty が出ます。',
-    en: 'loading shows a loading row in place of the rows, and labels.empty is shown when data is empty.',
+    ja: 'loading を true にすると、1 秒たってから各セルが骨組み(Skeleton)に替わります。1 秒より早く終われば何も出ません。行がまだ無いときは骨組みの行が出ます。',
+    en: 'With loading true, each cell turns into a skeleton after one second; a load that ends sooner shows nothing. When there are no rows yet, skeleton rows are shown.',
+  },
+  {
+    ja: 'data が空のときは empty に渡した部品(Empty)が表の場所に出ます。渡さなければ labels.empty の文が出ます。決まりは Patterns/States のページです。',
+    en: 'When data is empty, the element passed in empty (an Empty) takes the table’s place; without it, the text in labels.empty is shown. The rules are on the Patterns/States page.',
   },
   {
     ja: 'title と headerActions は表の上の段に、trackBy は行の key に使われます。',

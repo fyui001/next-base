@@ -122,6 +122,11 @@ sits at the bottom left and is disabled while saving. `/settings` is the
 working example: `components/forms/ExampleForm.tsx` with the zod schema in
 `lib/profile.ts`, checked again on the server in `app/(app)/settings/actions.ts`.
 
+`Patterns/States`: an empty area takes an `Empty` in place of the content,
+loading shows a skeleton and only after one second, and the error and
+not-found pages (`app/(app)/error.tsx`, `app/not-found.tsx`) use the GOV.UK
+wording without status codes.
+
 ## Adding a component
 
 ```bash
