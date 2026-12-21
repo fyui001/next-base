@@ -5,9 +5,8 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { DashboardStats } from '@/components/dashboard/DashboardStats'
 import { dataSource } from '@/lib/dataSource'
-import { formatNumber } from '@/lib/format'
-import { cn } from '@/lib/utils'
 import { countUsers } from '@/repository/usersRepository'
 
 export const metadata: Metadata = { title: 'Dashboard' }
@@ -20,27 +19,9 @@ export default async function DashboardPage() {
     countUsers(dataSource, { status: 'suspended' }),
   ])
 
-  const stats = [
-    { label: 'Total users', value: total },
-    { label: 'Active', value: active, accent: 'text-success' },
-    { label: 'Invited', value: invited, accent: 'text-info' },
-    { label: 'Suspended', value: suspended, accent: 'text-warning' },
-  ]
-
   return (
     <div className="flex h-full flex-col gap-6 overflow-y-auto p-6">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map((stat) => (
-          <Card key={stat.label}>
-            <CardHeader>
-              <CardDescription>{stat.label}</CardDescription>
-              <CardTitle className={cn('text-3xl', stat.accent)}>
-                {formatNumber(stat.value)}
-              </CardTitle>
-            </CardHeader>
-          </Card>
-        ))}
-      </div>
+      <DashboardStats total={total} byStatus={{ active, invited, suspended }} />
       <Card>
         <CardHeader>
           <CardTitle>Getting started</CardTitle>

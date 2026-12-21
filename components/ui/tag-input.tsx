@@ -18,6 +18,7 @@ type TagInputLabels = {
   chipHint: string
   inputHint: (count: number) => string
   empty: string
+  suggestions: string
 }
 
 const DEFAULT_LABELS: TagInputLabels = {
@@ -27,6 +28,7 @@ const DEFAULT_LABELS: TagInputLabels = {
   inputHint: (count) =>
     `${count} added. Press Enter or comma to add. From the start of the input, press Left Arrow to reach the tags`,
   empty: 'No suggestions',
+  suggestions: 'Suggestions',
 }
 
 function TagInput({
@@ -87,6 +89,7 @@ function TagInput({
       name={name}
       disabled={disabled}
       items={suggestions ?? []}
+      open={suggestions && suggestions.length > 0 ? undefined : false}
       value={tags}
       onValueChange={(next) => commit(next as string[])}
       inputValue={text}
@@ -156,7 +159,7 @@ function TagInput({
       {suggestions && suggestions.length > 0 && (
         <ComboboxContent anchor={anchorRef}>
           <ComboboxEmpty>{words.empty}</ComboboxEmpty>
-          <ComboboxList>
+          <ComboboxList aria-label={words.suggestions}>
             {(item: string) => (
               <ComboboxItem key={item} value={item}>
                 {item}

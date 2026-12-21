@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { DashboardStats } from '@/components/dashboard/DashboardStats'
 import AppShell from '@/components/layout/AppShell'
 import {
   Card,
@@ -6,13 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-
-const stats = [
-  { label: 'Total users', value: 42, accent: '' },
-  { label: 'Active', value: 14, accent: 'text-success' },
-  { label: 'Invited', value: 14, accent: 'text-info' },
-  { label: 'Suspended', value: 14, accent: 'text-warning' },
-]
 
 const meta = {
   title: 'Pages/Dashboard',
@@ -29,18 +23,10 @@ export const Default: Story = {
   render: () => (
     <AppShell>
       <div className="flex h-full flex-col gap-6 overflow-y-auto p-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat) => (
-            <Card key={stat.label}>
-              <CardHeader>
-                <CardDescription>{stat.label}</CardDescription>
-                <CardTitle className={`text-3xl ${stat.accent}`}>
-                  {stat.value}
-                </CardTitle>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
+        <DashboardStats
+          total={42}
+          byStatus={{ active: 14, invited: 14, suspended: 14 }}
+        />
         <Card>
           <CardHeader>
             <CardTitle>Getting started</CardTitle>

@@ -7,6 +7,7 @@ import {
   getDefaultClassNames,
   type DayButton,
   type Locale,
+  type Modifiers,
 } from 'react-day-picker'
 
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -16,6 +17,17 @@ import {
   ChevronDownIcon,
 } from 'lucide-react'
 
+function labelDayButton(locale: Partial<Locale> | undefined) {
+  const format = new Intl.DateTimeFormat(locale?.code ?? 'en-US', {
+    dateStyle: 'full',
+  })
+  return (date: Date, modifiers: Modifiers) => {
+    const label = format.format(date)
+    const today = modifiers.today ? `Today, ${label}` : label
+    return modifiers.selected ? `${today}, selected` : today
+  }
+}
+
 function Calendar({
   className,
   classNames,
@@ -23,6 +35,7 @@ function Calendar({
   captionLayout = 'label',
   buttonVariant = 'ghost',
   locale,
+  labels,
   formatters,
   components,
   ...props
@@ -42,6 +55,12 @@ function Calendar({
       )}
       captionLayout={captionLayout}
       locale={locale}
+      labels={{
+        ...(locale?.labels?.labelDayButton
+          ? {}
+          : { labelDayButton: labelDayButton(locale) }),
+        ...labels,
+      }}
       formatters={{
         formatMonthDropdown: (date) =>
           date.toLocaleString(locale?.code, { month: 'short' }),

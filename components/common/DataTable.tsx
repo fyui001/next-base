@@ -72,6 +72,7 @@ export type DataTableColumnDef<TData extends RowData> = ColumnDef<
 >
 
 export interface DataTableLabels {
+  table: string
   loading: string
   empty: string
   total: (count: number) => string
@@ -86,6 +87,7 @@ export interface DataTableLabels {
 }
 
 const DEFAULT_LABELS: DataTableLabels = {
+  table: 'Table',
   loading: 'Loading…',
   empty: 'No data',
   total: (count) => `${formatNumber(count)} total`,
@@ -351,7 +353,15 @@ export default function DataTable<TData extends RowData>({
         <p role="status" className="sr-only">
           {loading ? text.loading : ''}
         </p>
-        <Table containerClassName="h-full overflow-auto" aria-busy={loading}>
+        <Table
+          containerClassName="h-full overflow-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset"
+          containerProps={{
+            role: 'group',
+            tabIndex: 0,
+            'aria-label': title ?? text.table,
+          }}
+          aria-busy={loading}
+        >
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>

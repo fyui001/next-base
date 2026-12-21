@@ -131,6 +131,10 @@ const A11Y: Text[] = [
     ja: 'AttachmentGroup に aria-label を付けるときは role="group" も付けます。',
     en: 'When AttachmentGroup gets an aria-label, also give it role="group".',
   },
+  {
+    ja: '中に押せるもの(消すボタンなど)が無い AttachmentGroup は、横にスクロールできるよう tabIndex={0} と role="group"、aria-label を付けます。キーボードで並びにフォーカスを当て、矢印キーで送れるようにするためです。',
+    en: 'An AttachmentGroup with nothing to press inside (no remove buttons) takes tabIndex={0}, role="group" and an aria-label, so that the keyboard can focus the row and scroll it with the arrow keys.',
+  },
 ]
 
 const CODE = `import {
@@ -204,7 +208,12 @@ export function AttachmentGuide() {
               </AttachmentContent>
             </Attachment>
           ))}
-          <AttachmentGroup className="w-full max-w-sm">
+          <AttachmentGroup
+            role="group"
+            aria-label={t({ ja: '写真', en: 'Photos' })}
+            tabIndex={0}
+            className="w-full max-w-sm"
+          >
             {['beach.jpg', 'mountain.jpg', 'city.jpg', 'forest.jpg'].map(
               (name) => (
                 <Attachment key={name} orientation="vertical">

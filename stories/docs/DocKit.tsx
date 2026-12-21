@@ -46,7 +46,7 @@ export function DocPage({
 }) {
   const t = useT()
   return (
-    <main className="mx-auto flex max-w-4xl flex-col gap-10 p-8 2xl:max-w-7xl">
+    <div className="mx-auto flex max-w-4xl flex-col gap-10 p-8 2xl:max-w-7xl">
       <header className="flex flex-col gap-2">
         <h1 data-doc="h1" className="font-heading text-2xl font-medium">
           {t(title)}
@@ -56,7 +56,7 @@ export function DocPage({
         </p>
       </header>
       {children}
-    </main>
+    </div>
   )
 }
 

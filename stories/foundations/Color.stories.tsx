@@ -111,6 +111,14 @@ const GROUPS: Group[] = [
           en: 'Destructive or irreversible actions, and errors',
         },
       },
+      {
+        token: 'link',
+        need: 4.5,
+        use: {
+          ja: '文中のリンクと、Button・Badge の link の形の字',
+          en: 'Links in text, and the text of the link variant of Button and Badge',
+        },
+      },
     ],
   },
   {
@@ -198,6 +206,10 @@ const RULES: Text[] = [
   {
     ja: 'destructive は、消す操作・取り消せない操作・エラーだけに使います。目立たせたいだけのときには使いません。',
     en: 'Use destructive only for deleting, irreversible actions and errors, never just to draw attention.',
+  },
+  {
+    ja: 'リンクの字は text-link で書きます。primary は地の色で、ダークモードでは字にすると暗すぎて読めません。',
+    en: 'Write link text with text-link. primary is a surface color, and as text it is too dark to read in dark mode.',
   },
   {
     ja: '状態を色だけで伝えません。言葉かアイコンを必ず添えます。色の見分けがつかない人にも伝わるようにするためです。',

@@ -48,7 +48,12 @@ function GoalDrawer({
             Set how many steps to walk a day.
           </DrawerDescription>
         </DrawerHeader>
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4 text-sm">
+        <div
+          role="region"
+          aria-label="Steps by day"
+          tabIndex={0}
+          className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:ring-inset"
+        >
           <p className="text-center text-4xl font-medium tabular-nums">8,000</p>
           {Array.from({ length: lines }, (_, index) => (
             <p key={index}>Day {index + 1}: 7,500 steps</p>
