@@ -203,7 +203,7 @@ function EmptyBox({
   )
 }
 
-const CODE = `app/(app)/users/loading.tsx   the skeleton while /users loads
+const CODE = `app/(app)/users/(list)/loading.tsx   the skeleton while /users loads
 app/(app)/error.tsx           ServiceProblem with retry
 app/not-found.tsx             PageNotFound
 

@@ -127,6 +127,12 @@ loading shows a skeleton and only after one second, and the error and
 not-found pages (`app/(app)/error.tsx`, `app/not-found.tsx`) use the GOV.UK
 wording without status codes.
 
+`Patterns/Lists` and `Patterns/Actions`: the search sits under the table title,
+a record's details are name and value rows, a reversible action (suspending a
+user) offers Undo instead of asking first, and an action that cannot be undone
+(deleting a user) asks in a dialog that names it. `/users/[id]` is the working
+example.
+
 ## Adding a component
 
 ```bash

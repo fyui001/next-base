@@ -48,22 +48,23 @@ export default function UsersListPage({ data }: { data: Page<User> }) {
 
   return (
     <div className="flex h-full flex-col gap-4 p-6">
-      <InputGroup className="w-72 max-w-full">
-        <InputGroupAddon>
-          <Search />
-        </InputGroupAddon>
-        <InputGroupInput
-          ref={searchInput}
-          type="search"
-          placeholder="Search by name…"
-          defaultValue={list.filters.name ?? ''}
-          onChange={(e) => onSearch(e.target.value)}
-          aria-label="Search users by name"
-        />
-      </InputGroup>
-
       <DataTable
         title="Users"
+        toolbar={
+          <InputGroup className="w-full max-w-sm">
+            <InputGroupAddon>
+              <Search />
+            </InputGroupAddon>
+            <InputGroupInput
+              ref={searchInput}
+              type="search"
+              placeholder="Search by name…"
+              defaultValue={list.filters.name ?? ''}
+              onChange={(e) => onSearch(e.target.value)}
+              aria-label="Search users by name"
+            />
+          </InputGroup>
+        }
         data={data.items}
         columns={userColumns}
         trackBy="id"

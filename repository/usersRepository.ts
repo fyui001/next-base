@@ -42,6 +42,21 @@ export function countUsers(
   return dataSource.count(COLLECTION, where)
 }
 
+export function setUserStatus(
+  dataSource: DataSource,
+  id: string,
+  status: UserStatus,
+): Promise<User | null> {
+  return dataSource.update<User>(COLLECTION, id, { status })
+}
+
+export function deleteUser(
+  dataSource: DataSource,
+  id: string,
+): Promise<boolean> {
+  return dataSource.remove(COLLECTION, id)
+}
+
 export async function isEmailInUse(
   dataSource: DataSource,
   email: string,

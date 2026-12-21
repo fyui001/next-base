@@ -43,7 +43,7 @@ const preview: Preview = {
             'Breakpoints',
           ],
           'Patterns',
-          ['Forms', 'States'],
+          ['Forms', 'States', 'Lists', 'Actions'],
           'Pages',
           'Layout',
           'Common',
