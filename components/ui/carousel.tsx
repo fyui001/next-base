@@ -115,6 +115,9 @@ const CarouselSlideContext = React.createContext<CarouselSlidePosition | null>(
   null,
 )
 
+const OVERLAY_BUTTON =
+  'z-10 col-start-1 row-start-1 touch-manipulation rounded-full bg-background shadow-sm dark:bg-background dark:hover:bg-muted'
+
 const CONTROLS =
   'a, button, input, select, textarea, label, summary, [role=button], [contenteditable]'
 
@@ -703,7 +706,8 @@ function CarouselPrevious({
       disabled={!canScrollPrevious}
       onClick={scrollPrevious}
       className={cn(
-        'z-10 col-start-1 row-start-1 touch-manipulation rounded-full bg-background shadow-sm dark:bg-background dark:hover:bg-muted group-data-horizontal/carousel:ml-2 group-data-horizontal/carousel:self-center group-data-horizontal/carousel:justify-self-start group-data-vertical/carousel:mt-2 group-data-vertical/carousel:self-start group-data-vertical/carousel:justify-self-center',
+        OVERLAY_BUTTON,
+        'group-data-horizontal/carousel:ml-2 group-data-horizontal/carousel:self-center group-data-horizontal/carousel:justify-self-start group-data-vertical/carousel:mt-2 group-data-vertical/carousel:self-start group-data-vertical/carousel:justify-self-center',
         className,
       )}
       {...props}
@@ -732,7 +736,8 @@ function CarouselNext({
       disabled={!canScrollNext}
       onClick={scrollNext}
       className={cn(
-        'z-10 col-start-1 row-start-1 touch-manipulation rounded-full bg-background shadow-sm dark:bg-background dark:hover:bg-muted group-data-horizontal/carousel:mr-2 group-data-horizontal/carousel:self-center group-data-horizontal/carousel:justify-self-end group-data-vertical/carousel:mb-2 group-data-vertical/carousel:self-end group-data-vertical/carousel:justify-self-center',
+        OVERLAY_BUTTON,
+        'group-data-horizontal/carousel:mr-2 group-data-horizontal/carousel:self-center group-data-horizontal/carousel:justify-self-end group-data-vertical/carousel:mb-2 group-data-vertical/carousel:self-end group-data-vertical/carousel:justify-self-center',
         className,
       )}
       {...props}
@@ -762,7 +767,8 @@ function CarouselFullscreen({
       aria-label={fullscreen ? labels.exitFullscreen : labels.enterFullscreen}
       onClick={toggleFullscreen}
       className={cn(
-        'z-10 col-start-1 row-start-1 mt-2 mr-2 self-start justify-self-end rounded-full bg-background shadow-sm dark:bg-background dark:hover:bg-muted',
+        OVERLAY_BUTTON,
+        'mt-2 mr-2 self-start justify-self-end',
         className,
       )}
       {...props}

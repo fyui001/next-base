@@ -193,6 +193,18 @@ function columnStyle(meta?: DataTableColumnMeta): CSSProperties | undefined {
   }
 }
 
+function ariaSort(
+  sortable: boolean,
+  active: boolean,
+  ascending: boolean,
+): 'ascending' | 'descending' | 'none' | undefined {
+  if (!sortable) return undefined
+  if (!active) return 'none'
+  return ascending ? 'ascending' : 'descending'
+}
+
+const PAGE_SIZE_VALUES = PAGE_SIZES.map(String)
+
 function MessageRow({
   colSpan,
   testId,
@@ -339,15 +351,7 @@ export default function DataTable<TData extends RowData>({
                         meta?.sticky === 'left' ? 'z-30' : 'z-20',
                       )}
                       style={columnStyle(meta)}
-                      aria-sort={
-                        isSortable
-                          ? isActive
-                            ? ascending
-                              ? 'ascending'
-                              : 'descending'
-                            : 'none'
-                          : undefined
-                      }
+                      aria-sort={ariaSort(isSortable, isActive, ascending)}
                     >
                       {header.isPlaceholder ? null : isSortable ? (
                         <button
@@ -429,9 +433,9 @@ export default function DataTable<TData extends RowData>({
           <div className="flex items-center gap-2">
             {onPageSizeChange && (
               <Select
-                items={PAGE_SIZES.map((size) => ({
-                  value: String(size),
-                  label: text.pageSize(size),
+                items={PAGE_SIZE_VALUES.map((value) => ({
+                  value,
+                  label: text.pageSize(Number(value)),
                 }))}
                 value={String(pagination.perPage)}
                 onValueChange={(v) => onPageSizeChange(Number(v))}
@@ -448,9 +452,9 @@ export default function DataTable<TData extends RowData>({
                   align="end"
                   alignItemWithTrigger={false}
                 >
-                  {PAGE_SIZES.map((size) => (
-                    <SelectItem key={size} value={String(size)}>
-                      {text.pageSize(size)}
+                  {PAGE_SIZE_VALUES.map((value) => (
+                    <SelectItem key={value} value={value}>
+                      {text.pageSize(Number(value))}
                     </SelectItem>
                   ))}
                 </SelectContent>

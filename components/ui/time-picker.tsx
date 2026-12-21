@@ -154,52 +154,32 @@ function TimePicker({
       type(segment, Number(event.key))
       return
     }
-    switch (event.key) {
-      case 'ArrowUp':
-        event.preventDefault()
-        pending.current = ''
-        step(segment, 1)
-        break
-      case 'ArrowDown':
-        event.preventDefault()
-        pending.current = ''
-        step(segment, -1)
-        break
-      case 'ArrowRight':
-        event.preventDefault()
-        if (segment === 'hour') {
-          move(other)
-        }
-        break
-      case 'ArrowLeft':
-        event.preventDefault()
-        if (segment === 'minute') {
-          move(other)
-        }
-        break
-      case 'Home':
-        event.preventDefault()
-        pending.current = ''
-        update({ ...segments, [segment]: 0 })
-        break
-      case 'End':
-        event.preventDefault()
-        pending.current = ''
-        update({
-          ...segments,
-          [segment]:
-            segment === 'minute'
-              ? LIMITS.minute - (LIMITS.minute % minuteStep)
-              : LIMITS.hour,
-        })
-        break
-      case 'Backspace':
-      case 'Delete':
-        event.preventDefault()
-        pending.current = ''
-        update({ ...segments, [segment]: null })
-        break
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault()
+      if ((event.key === 'ArrowRight') === (segment === 'hour')) {
+        move(other)
+      }
+      return
     }
+    const end =
+      segment === 'minute'
+        ? LIMITS.minute - (LIMITS.minute % minuteStep)
+        : LIMITS.hour
+    const actions: Record<string, () => void> = {
+      ArrowUp: () => step(segment, 1),
+      ArrowDown: () => step(segment, -1),
+      Home: () => update({ ...segments, [segment]: 0 }),
+      End: () => update({ ...segments, [segment]: end }),
+      Backspace: () => update({ ...segments, [segment]: null }),
+      Delete: () => update({ ...segments, [segment]: null }),
+    }
+    const action = actions[event.key]
+    if (!action) {
+      return
+    }
+    event.preventDefault()
+    pending.current = ''
+    action()
   }
 
   function renderSegment(segment: Segment) {
