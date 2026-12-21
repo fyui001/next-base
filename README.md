@@ -8,6 +8,9 @@ and verifies every component.
 Clone it, point the data seam at your API or DB, and build screens by writing a
 repository function + columns — not by re-deriving infrastructure.
 
+The Storybook, with every component and the rules for using it, is published at
+<https://fyui001.github.io/next-base/>.
+
 ## Stack
 
 - **Next.js 16** (App Router, RSC) + **React 19** + **TypeScript** (strict)

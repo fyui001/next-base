@@ -219,6 +219,9 @@ Component verification (Playwright-powered, via the Storybook test-runner):
 task test:stories                        # build-storybook + serve + test-storybook
 ```
 
+The `Pages` workflow builds Storybook on every push to `master` and publishes
+it at https://fyui001.github.io/next-base/.
+
 GitHub Actions runs `lint`, `typecheck` and `stories` (build Storybook, then the
 test-runner) on push/PR to `master`.
 
@@ -252,7 +255,7 @@ The design-system work continues in this order:
    breakpoints — defined as tokens and documented in Storybook (done).
 6. Usage guidelines for every component, in Japanese and English (done).
 7. Components the repository builds itself on Base UI primitives, starting with
-   a slider and a carousel (those two are done).
-8. Screen patterns (list, form, empty/loading/error) and wording rules.
+   a slider and a carousel (done).
+8. Screen patterns (list, form, empty/loading/error) and wording rules (done).
 9. Enforcement in CI — a11y as errors, visual comparison, token lint.
 10. Distribution — a public Storybook, a shadcn registry, agent-facing docs.
