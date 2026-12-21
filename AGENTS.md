@@ -139,7 +139,10 @@ before changing the URL. Settings the server needs to render the first paint
   Undo and stays until closed (`duration: Infinity`, `closeButton`); an action
   that cannot be undone asks first in an `AlertDialog` whose title and button
   name it. Writes go through `DataSource.update` and `DataSource.remove`, and
-  the server actions are in `app/(app)/users/actions.ts`.
+  the server actions are in `app/(app)/users/actions.ts`. A server action is
+  a public endpoint: next-base has no sign-in, so these check only their
+  input. A project that adds sign-in checks the caller's permission at the
+  top of every server action that changes data.
 - A `loading.tsx` wraps every route below it in a Suspense boundary, and a
   `notFound()` streamed inside one answers 200 instead of 404. Keep a list's
   `loading.tsx` in a route group with the list page

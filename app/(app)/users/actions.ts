@@ -9,6 +9,7 @@ import {
   type UserStatus,
 } from '@/repository/usersRepository'
 
+const idSchema = z.string().min(1)
 const statusSchema = z.enum(['active', 'invited', 'suspended'])
 
 export async function changeUserStatus(
@@ -17,7 +18,7 @@ export async function changeUserStatus(
 ): Promise<boolean> {
   const updated = await setUserStatus(
     dataSource,
-    id,
+    idSchema.parse(id),
     statusSchema.parse(status),
   )
   revalidatePath('/users', 'layout')
@@ -25,5 +26,5 @@ export async function changeUserStatus(
 }
 
 export async function removeUser(id: string): Promise<boolean> {
-  return deleteUser(dataSource, id)
+  return deleteUser(dataSource, idSchema.parse(id))
 }
