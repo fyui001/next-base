@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { AvatarGuide } from './guides/AvatarGuide'
 
 const meta = {
   title: 'UI/Avatar',
@@ -10,6 +11,11 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <AvatarGuide />,
+}
+
 export const WithImage: Story = {
   render: () => (
     <Avatar>
@@ -19,7 +25,6 @@ export const WithImage: Story = {
   ),
 }
 
-/** No image src → the fallback initials render. */
 export const Fallback: Story = {
   render: () => (
     <Avatar>

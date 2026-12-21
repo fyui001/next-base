@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { SelectGuide } from './guides/SelectGuide'
 
 const meta = {
   title: 'UI/Select',
@@ -17,6 +18,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <SelectGuide />,
+}
 
 export const Default: Story = {
   render: () => (

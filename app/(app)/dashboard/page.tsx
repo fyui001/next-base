@@ -6,27 +6,24 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { dataSource } from '@/lib/dataSource'
-import { listUsers, type UserStatus } from '@/repository/usersRepository'
+import { cn } from '@/lib/utils'
+import { countUsers } from '@/repository/usersRepository'
 
 export const metadata: Metadata = { title: 'Dashboard' }
 
-const STAT_ACCENT: Record<string, string> = {
-  Active: 'text-success',
-  Invited: 'text-info',
-  Suspended: 'text-warning',
-}
-
 export default async function DashboardPage() {
-  // Counts computed through the same repository / data-source seam as /users.
-  const all = await listUsers(dataSource, { page: 1, perPage: 1000 })
-  const count = (status: UserStatus) =>
-    all.items.filter((u) => u.status === status).length
+  const [total, active, invited, suspended] = await Promise.all([
+    countUsers(dataSource),
+    countUsers(dataSource, { status: 'active' }),
+    countUsers(dataSource, { status: 'invited' }),
+    countUsers(dataSource, { status: 'suspended' }),
+  ])
 
   const stats = [
-    { label: 'Total users', value: all.total },
-    { label: 'Active', value: count('active') },
-    { label: 'Invited', value: count('invited') },
-    { label: 'Suspended', value: count('suspended') },
+    { label: 'Total users', value: total },
+    { label: 'Active', value: active, accent: 'text-success' },
+    { label: 'Invited', value: invited, accent: 'text-info' },
+    { label: 'Suspended', value: suspended, accent: 'text-warning' },
   ]
 
   return (
@@ -36,9 +33,7 @@ export default async function DashboardPage() {
           <Card key={stat.label}>
             <CardHeader>
               <CardDescription>{stat.label}</CardDescription>
-              <CardTitle
-                className={`text-3xl ${STAT_ACCENT[stat.label] ?? ''}`}
-              >
+              <CardTitle className={cn('text-3xl', stat.accent)}>
                 {stat.value}
               </CardTitle>
             </CardHeader>

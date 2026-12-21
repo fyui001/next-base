@@ -1,12 +1,14 @@
 'use client'
 
-import { Laptop, Moon, Sun, Check, type LucideIcon } from 'lucide-react'
+import { Laptop, Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuGroup,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
@@ -15,80 +17,75 @@ import {
   type ThemePreference,
 } from '@/components/theme/ThemeProvider'
 
-interface ThemeToggleProps {
-  /** Extra classes for the trigger button (color tweaks). */
-  className?: string
-  /** Trigger button variant (default: ghost). */
-  variant?: React.ComponentProps<typeof Button>['variant']
-  /** Trigger button size (default: icon-sm). */
-  size?: React.ComponentProps<typeof Button>['size']
+export interface ThemeToggleLabels {
+  trigger: string
+  menu: string
+  light: string
+  dark: string
+  system: string
 }
 
-const OPTIONS: { value: ThemePreference; label: string; Icon: LucideIcon }[] = [
-  { value: 'light', label: 'Light', Icon: Sun },
-  { value: 'dark', label: 'Dark', Icon: Moon },
-  { value: 'system', label: 'System', Icon: Laptop },
-]
-
-const MODE_LABELS: Record<ThemePreference, string> = {
+const DEFAULT_LABELS: ThemeToggleLabels = {
+  trigger: 'Toggle theme',
+  menu: 'Theme',
   light: 'Light',
   dark: 'Dark',
   system: 'System',
 }
 
-/**
- * Theme switcher. Three choices: Light / Dark / System.
- *
- * - `mode`: the theme actually applied (for `system`, the matchMedia result).
- * - `preference`: the user's selection, surfaced via the trigger icon.
- */
+const ICONS = { light: Sun, dark: Moon, system: Laptop }
+const PREFERENCES: ThemePreference[] = ['light', 'dark', 'system']
+
+interface ThemeToggleProps {
+  className?: string
+  variant?: React.ComponentProps<typeof Button>['variant']
+  size?: React.ComponentProps<typeof Button>['size']
+  labels?: Partial<ThemeToggleLabels>
+}
+
 export function ThemeToggle({
   className,
   variant = 'ghost',
   size = 'icon-sm',
+  labels,
 }: ThemeToggleProps) {
-  const { mode, preference, setPreference } = useTheme()
-
-  // The trigger icon follows `preference` (Laptop when `system` is selected).
-  // Using `mode` would show Sun/Moon even for `system`, hiding the selection.
-  const TriggerIcon =
-    preference === 'light' ? Sun : preference === 'dark' ? Moon : Laptop
+  const { preference, setPreference } = useTheme()
+  const text = { ...DEFAULT_LABELS, ...labels }
+  const TriggerIcon = ICONS[preference]
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant={variant}
-          size={size}
-          aria-label="Toggle theme"
-          className={className}
-        >
-          <TriggerIcon className="size-4" />
-          <span className="sr-only">
-            Current theme: {MODE_LABELS[preference]} (showing{' '}
-            {MODE_LABELS[mode]})
-          </span>
-        </Button>
-      </DropdownMenuTrigger>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            variant={variant}
+            size={size}
+            aria-label={text.trigger}
+            className={className}
+          >
+            <TriggerIcon className="size-4" />
+          </Button>
+        }
+      />
       <DropdownMenuContent align="end" className="w-40">
-        <DropdownMenuLabel>Theme</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>{text.menu}</DropdownMenuLabel>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        {OPTIONS.map(({ value, label, Icon }) => {
-          const selected = preference === value
-          return (
-            <DropdownMenuItem
-              key={value}
-              onSelect={() => setPreference(value)}
-              className="flex items-center justify-between"
-            >
-              <span className="flex items-center gap-2">
-                <Icon className="size-4" />
-                {label}
-              </span>
-              {selected && <Check className="size-4" aria-hidden="true" />}
-            </DropdownMenuItem>
-          )
-        })}
+        <DropdownMenuRadioGroup
+          value={preference}
+          onValueChange={(value: ThemePreference) => setPreference(value)}
+        >
+          {PREFERENCES.map((value) => {
+            const Icon = ICONS[value]
+            return (
+              <DropdownMenuRadioItem key={value} value={value} closeOnClick>
+                <Icon />
+                {text[value]}
+              </DropdownMenuRadioItem>
+            )
+          })}
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   )

@@ -1,20 +1,14 @@
 import type { Preview } from '@storybook/nextjs'
 import { useEffect } from 'react'
+import { fontVariables } from '../lib/fonts'
+import { COLOR_THEME } from '../lib/theme'
 import '../app/globals.css'
 import {
   ThemeProvider,
   type ThemePreference,
 } from '../components/theme/ThemeProvider'
+import { LocaleProvider, type Locale } from '../stories/docs/DocKit'
 
-/**
- * Applies the `dark` class to the preview document based on the Storybook
- * toolbar `theme` global, then wraps the story in the app's ThemeProvider so
- * theme-aware components (e.g. ThemeToggle) have their context.
- *
- * ThemeProvider only toggles the class itself when the preference is `system`
- * (or on user selection); in the real app the SSR layout sets the initial
- * `dark` class on <html>. Storybook has no such SSR step, so we set it here.
- */
 function WithTheme({
   theme,
   children,
@@ -23,7 +17,9 @@ function WithTheme({
   children: React.ReactNode
 }) {
   useEffect(() => {
+    document.documentElement.dataset.colorTheme = COLOR_THEME
     document.documentElement.classList.toggle('dark', theme === 'dark')
+    document.documentElement.classList.add(...fontVariables.split(' '))
   }, [theme])
 
   return <ThemeProvider initialPreference={theme}>{children}</ThemeProvider>
@@ -31,10 +27,26 @@ function WithTheme({
 
 const preview: Preview = {
   parameters: {
-    // Surface the composed screens and layout first; raw primitives last.
     options: {
       storySort: {
-        order: ['Pages', 'Layout', 'Common', 'Forms', 'Theme', 'UI'],
+        order: [
+          'Foundations',
+          [
+            'Color',
+            'Typography',
+            'Spacing',
+            'Shape',
+            'Motion',
+            'Icons',
+            'Breakpoints',
+          ],
+          'Pages',
+          'Layout',
+          'Common',
+          'Forms',
+          'Theme',
+          'UI',
+        ],
       },
     },
     controls: {
@@ -47,7 +59,6 @@ const preview: Preview = {
       appDirectory: true,
     },
     a11y: {
-      // Surface a11y violations in the UI/CI without failing the run yet.
       test: 'todo',
     },
   },
@@ -65,14 +76,30 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    locale: {
+      description: 'Language of the guideline pages',
+      defaultValue: 'ja',
+      toolbar: {
+        title: 'Language',
+        icon: 'globe',
+        items: [
+          { value: 'ja', title: '日本語' },
+          { value: 'en', title: 'English' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
   decorators: [
     (Story, context) => {
       const theme: ThemePreference =
         context.globals.theme === 'dark' ? 'dark' : 'light'
+      const locale: Locale = context.globals.locale === 'en' ? 'en' : 'ja'
       return (
         <WithTheme theme={theme}>
-          <Story />
+          <LocaleProvider locale={locale}>
+            <Story />
+          </LocaleProvider>
         </WithTheme>
       )
     },

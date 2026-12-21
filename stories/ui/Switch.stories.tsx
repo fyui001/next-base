@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs'
 import { expect, userEvent, within } from 'storybook/test'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
+import { SwitchGuide } from './guides/SwitchGuide'
 
 const meta = {
   title: 'UI/Switch',
@@ -12,6 +13,11 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <SwitchGuide />,
+}
+
 export const WithLabel: Story = {
   render: () => (
     <div className="flex items-center gap-2">
@@ -19,7 +25,6 @@ export const WithLabel: Story = {
       <Label htmlFor="airplane">Airplane mode</Label>
     </div>
   ),
-  // Verifies the switch role, label association, and toggle interaction.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const toggle = canvas.getByRole('switch', { name: 'Airplane mode' })

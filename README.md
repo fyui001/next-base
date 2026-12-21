@@ -11,8 +11,9 @@ repository function + columns — not by re-deriving infrastructure.
 ## Stack
 
 - **Next.js 16** (App Router, RSC) + **React 19** + **TypeScript** (strict)
-- **Tailwind CSS v4** (CSS-first `@theme`) + **shadcn/ui** (`new-york`, `zinc`)
-- Custom **light/dark/system theme** (cookie + proxy + no-flash script; no
+- **Tailwind CSS v4** (CSS-first `@theme`) + **shadcn/ui** on **Base UI** (`base-rhea`
+  style, `neutral`)
+- Custom **light/dark/system theme** (cookie + no-flash script; no
   `next-themes`)
 - **@tanstack/react-table v9** via a generic `DataTable`
 - **react-hook-form + zod** for forms
@@ -44,16 +45,17 @@ task test:stories                        # build + run the Storybook test-runner
 
 ```
 app/(app)/layout.tsx                      Wraps the app routes in the AppShell
-app/(app)/{module}/page.tsx               Server Component: calls a repository, passes initial data
-components/layout/{AppShell,SideNav}.tsx  Sidebar + header chrome; navConfig.tsx lists nav items
-components/page-component/{Module}*.tsx   Client: URL/list state, per-page persistence, refetch
-components/{feature}/*                     Client: ColumnDef[] → DataTable; feature UI
+app/(app)/{module}/page.tsx               Server Component: reads the URL and cookies, calls a repository
+components/layout/AppShell.tsx           shadcn Sidebar + header chrome; navConfig.tsx lists nav items
+components/page-component/{Module}*.tsx   Client: renders the data it is given; changes the URL
+components/{feature}/columns.tsx          ColumnDef[] for DataTable
 components/common/DataTable.tsx           Generic table (sticky header, relative widths, fill&scroll)
 components/ui/*                            shadcn primitives
 repository/{module}Repository.ts          Typed functions; take a DataSource, return typed DTOs
 lib/data-source/                          The seam: DataSource interface + in-memory mock
-lib/dataSource.ts                         The app's DataSource instance (swap point)
-hooks/                                    useListUrlState, usePerPageLocalStorage
+lib/dataSource.ts                         The app's DataSource instance (swap point, server-only)
+lib/listQuery.ts                          Reads page / sort / filters / per-page, shared by server and client
+hooks/                                    useListUrlState
 types/dataTable.ts                        SortState, PaginationState, PageSize, column types
 stories/                                  One story per component (+ DataTable, AppShell, form)
 ```
@@ -62,7 +64,7 @@ The `@/*` import alias maps to the repo root (`@/components/ui/button`, …).
 
 ## App shell
 
-Routes under `app/(app)/` render inside `AppShell` (collapsible sidebar +
+Routes under `app/(app)/` render inside `AppShell` (the shadcn `Sidebar`, collapsible to icons +
 header + a fill main area). The example screens — `/dashboard`, `/users`,
 `/settings` — all live there; list pages fill the viewport and scroll
 internally. The header shows the page title, derived from the active item in
@@ -76,13 +78,39 @@ primitives are grouped last.
 
 ## Theme
 
-Three states — light / dark / system. A cookie (`next-base-theme-mode`) is read
-by `proxy.ts` into an `x-theme-mode` header so the root layout can render
-the right theme at SSR; a no-flash inline script handles the `system` case
-before paint. Drop `<ThemeToggle />` anywhere inside the `ThemeProvider`.
+Three states — light / dark / system. The root layout reads the cookie
+(`next-base-theme-mode`, name in `lib/theme.ts`) and renders the right theme on
+the server; a no-flash inline script handles the `system` case before paint. Drop `<ThemeToggle />` anywhere inside the `ThemeProvider`.
 
-Tokens are standard shadcn `zinc` plus `success` / `warning` / `info` and
+Tokens are standard shadcn `neutral` plus `success` / `warning` / `info` and
 `table-header`, exposed as Tailwind utilities (`bg-success`, `text-warning`, …).
+The main color is one of shadcn's themes, chosen by `COLOR_THEME` in
+`lib/theme.ts` (default `blue`); the values are in `app/color-themes.css`.
+
+## Foundations
+
+The `Foundations/*` pages in Storybook define the design tokens and the rules
+for using them: color roles (with the contrast ratio measured live in light and
+dark), type scale, spacing and component heights, radius and elevation, motion,
+icons, and breakpoints. Every page is written in Japanese and English; switch
+with the language button in the Storybook toolbar.
+
+Color values live in one place, `app/globals.css`. Screens use the token names.
+
+## Component guidelines
+
+Every component under `UI/*` in Storybook opens with a `Guidelines` page: when
+to use it, its kinds and states, do and don't examples, wording, accessibility
+and code. Like the Foundations pages, they are written in Japanese and English.
+
+Two components are written in this repository instead of coming from shadcn/ui:
+
+- `Slider` (`components/ui/slider.tsx`): one value or a range, with a label, a
+  formatted value, tick marks and a vertical layout. Behavior comes from Base
+  UI's Slider.
+- `Carousel` (`components/ui/carousel.tsx`): previous/next buttons, position
+  dots, several slides per view, looping and a vertical layout. It is built on
+  native scrolling with CSS scroll snap and uses no carousel library.
 
 ## Adding a component
 
@@ -90,6 +118,10 @@ Tokens are standard shadcn `zinc` plus `success` / `warning` / `info` and
 docker compose exec app sh -c "npx shadcn@latest add <name>"
 docker compose exec app yarn prettier   # generated code is double-quote/semi; reformat to repo style
 ```
+
+The components are the Base UI variants, so they compose with the `render` prop
+instead of `asChild`. `AGENTS.md` lists the differences that matter when writing
+screens.
 
 Then add a story under `stories/` (`title: 'UI/<Name>'`). For interaction or
 a11y assertions, use a `play` function with helpers from `storybook/test`. Run
@@ -104,20 +136,22 @@ The example `/users` screen shows the full flow. To add your own (e.g. `posts`):
    the `DataSource`.
 2. **Seed (mock)** — add the collection to `lib/dataSource.ts`:
    `posts: { idField: 'id', records: postSeed }`.
-3. **Columns** — `components/posts/columns.tsx`: `ColumnDef<Post>[]` with
-   `meta` (`minWidthPx`, `sticky: 'left'`, `sortingField`, `truncate`) and a
-   `ColumnVisibilityOption[]`.
-4. **Table** — `components/posts/PostsListTable.tsx`: render `<DataTable>` with
-   those columns.
-5. **Page-component** — `components/page-component/PostsListPage.tsx`: wire
-   `useListUrlState` + `usePerPageLocalStorage`, refetch via the repository.
-6. **Route** — `app/posts/page.tsx`: a Server Component that reads `searchParams`,
-   fetches the first page, and renders the page-component.
+   Export a `ListConfig` next to it (default sort, sortable fields, filter keys).
+3. **Columns** — `components/posts/columns.tsx`: `DataTableColumnDef<Post>[]`
+   with `meta` (`minWidthPx`, `sticky: 'left'`, `sortingField`, `truncate`,
+   `hideable: false`, `defaultHidden`). The column menu is built from these.
+4. **Page-component** — `components/page-component/PostsListPage.tsx`: render
+   `<DataTable>` with the data it is given, and hand sort, page, filter and
+   per-page changes to `useListUrlState`. It changes the URL (and the per-page
+   cookie) inside a transition; the server renders the new rows.
+5. **Route** — `app/(app)/posts/page.tsx`: a Server Component that reads
+   `searchParams` and the per-page cookie with `readListParams` / `parsePerPage`,
+   calls the repository and renders the page-component.
 
 ## Plugging in a real API or DB
 
 Repositories depend only on the `DataSource` interface
-(`list(collection, query)` / `find(collection, id)`), so the transport is a
+(`list(collection, query)` / `find(collection, id)` / `count(collection, where)`), so the transport is a
 single swap point. Implement `DataSource` against your backend:
 
 ```ts
@@ -150,3 +184,5 @@ in Docker against a built, statically-served Storybook:
 ```bash
 task test:stories
 ```
+
+CI runs the same tests on every push and pull request.

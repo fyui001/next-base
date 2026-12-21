@@ -14,7 +14,6 @@ const stats = [
   { label: 'Suspended', value: 14, accent: 'text-warning' },
 ]
 
-/** The Dashboard screen: stat cards inside the AppShell. */
 const meta = {
   title: 'Pages/Dashboard',
   parameters: {

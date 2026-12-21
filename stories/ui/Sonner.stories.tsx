@@ -3,6 +3,7 @@ import { expect, userEvent, within } from 'storybook/test'
 import { toast } from 'sonner'
 import { Toaster } from '@/components/ui/sonner'
 import { Button } from '@/components/ui/button'
+import { SonnerGuide } from './guides/SonnerGuide'
 
 const meta = {
   title: 'UI/Sonner',
@@ -12,6 +13,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <SonnerGuide />,
+}
 
 export const Default: Story = {
   render: () => (
@@ -29,8 +35,6 @@ export const Default: Story = {
       </Button>
     </div>
   ),
-  // The toast is portaled to document.body. Sonner renders the visible toast
-  // as `[data-sonner-toast]` and announces it via an `aria-live` region.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Show toast' }))

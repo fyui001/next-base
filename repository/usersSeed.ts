@@ -37,13 +37,9 @@ const LAST = [
 const ROLES: UserRole[] = ['Admin', 'Editor', 'Viewer']
 const STATUSES: UserStatus[] = ['active', 'invited', 'suspended']
 
-/**
- * Deterministic seed (no Date.now/Math.random) so list screens and stories are
- * stable. 42 users derived by index from fixed pools.
- */
 export const userSeed: User[] = Array.from({ length: 42 }, (_, i) => {
   const first = FIRST[i % FIRST.length]
-  const last = LAST[i % LAST.length]
+  const last = LAST[(i + Math.floor(i / FIRST.length)) % LAST.length]
   const day = String((i % 27) + 1).padStart(2, '0')
   const month = String((i % 12) + 1).padStart(2, '0')
   return {

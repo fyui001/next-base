@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { CardGuide } from './guides/CardGuide'
 
 const meta = {
   title: 'UI/Card',
@@ -18,6 +19,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <CardGuide />,
+}
 
 export const Default: Story = {
   render: () => (
@@ -36,9 +42,9 @@ export const Default: Story = {
           Your project will be created in the default workspace.
         </p>
       </CardContent>
-      <CardFooter className="justify-end gap-2">
-        <Button variant="outline">Cancel</Button>
+      <CardFooter className="gap-2">
         <Button>Deploy</Button>
+        <Button variant="outline">Cancel</Button>
       </CardFooter>
     </Card>
   ),

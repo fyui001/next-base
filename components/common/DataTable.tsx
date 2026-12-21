@@ -1,7 +1,11 @@
 'use client'
 
-import type { CSSProperties, ReactNode } from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import {
   type ColumnDef,
   type ColumnVisibilityState,
@@ -47,18 +51,13 @@ import {
 } from '@/components/ui/table'
 import DataTableColumnVisibility from '@/components/common/DataTableColumnVisibility'
 import {
-  PAGE_SIZE_OPTIONS,
-  type ColumnVisibilityOption,
+  PAGE_SIZES,
   type DataTableColumnMeta,
   type PaginationState,
   type SortDirection,
   type SortState,
 } from '@/types/dataTable'
 
-/**
- * The feature set every DataTable is built with. Column definitions are typed
- * against it via `DataTableColumnDef` so `meta` is checked at compile time.
- */
 export const dataTableFeatures = tableFeatures({
   columnVisibilityFeature,
   columnMeta: metaHelper<DataTableColumnMeta>(),
@@ -70,40 +69,90 @@ export type DataTableColumnDef<TData extends RowData> = ColumnDef<
   unknown
 >
 
+export interface DataTableLabels {
+  loading: string
+  empty: string
+  total: (count: number) => string
+  perPage: string
+  pageSize: (size: number) => string
+  page: (current: number, last: number) => string
+  previousPage: string
+  nextPage: string
+  columns: string
+  toggleColumns: string
+  reset: string
+}
+
+const DEFAULT_LABELS: DataTableLabels = {
+  loading: 'Loading…',
+  empty: 'No data',
+  total: (count) => `${count} total`,
+  perPage: 'Per page',
+  pageSize: (size) => `${size} / page`,
+  page: (current, last) => `${current} / ${last}`,
+  previousPage: 'Previous page',
+  nextPage: 'Next page',
+  columns: 'Columns',
+  toggleColumns: 'Toggle columns',
+  reset: 'Reset',
+}
+
 export interface DataTableProps<TData extends RowData> {
   columns: DataTableColumnDef<TData>[]
   data: TData[]
   trackBy?: keyof TData | ((row: TData) => string)
   loading?: boolean
-
   title?: string
   headerActions?: ReactNode
-
   sortState?: SortState
   onSortChange?: (sortKey: string, sortDirection: SortDirection) => void
-
   pagination?: PaginationState
   onPageChange?: (page: number) => void
   onPageSizeChange?: (pageSize: number) => void
-
-  columnVisibilityOptions?: ColumnVisibilityOption[]
+  columnPicker?: boolean
   storageKey?: string
-
-  onRowClick?: (row: TData) => void
-
-  emptyText?: string
+  labels?: Partial<DataTableLabels>
 }
 
-const STORAGE_PREFIX = 'next-base-column-visibility-'
+type VisibilityUpdate =
+  | ColumnVisibilityState
+  | ((previous: ColumnVisibilityState) => ColumnVisibilityState)
 
-function readStoredVisibility(
-  storageKey: string,
-): ColumnVisibilityState | null {
-  if (typeof window === 'undefined') return null
+const STORAGE_PREFIX = 'next-base-column-visibility-'
+const storageListeners = new Set<() => void>()
+
+function subscribeStorage(listener: () => void) {
+  storageListeners.add(listener)
+  window.addEventListener('storage', listener)
+  return () => {
+    storageListeners.delete(listener)
+    window.removeEventListener('storage', listener)
+  }
+}
+
+function readStorage(storageKey: string | undefined): string | null {
+  if (!storageKey) return null
   try {
-    const raw = localStorage.getItem(STORAGE_PREFIX + storageKey)
-    if (!raw) return null
-    const parsed = JSON.parse(raw)
+    return localStorage.getItem(STORAGE_PREFIX + storageKey)
+  } catch {
+    return null
+  }
+}
+
+function writeStorage(storageKey: string, value: string | null) {
+  try {
+    if (value === null) localStorage.removeItem(STORAGE_PREFIX + storageKey)
+    else localStorage.setItem(STORAGE_PREFIX + storageKey, value)
+  } catch {
+    return
+  }
+  for (const listener of storageListeners) listener()
+}
+
+function parseVisibility(raw: string | null): ColumnVisibilityState | null {
+  if (!raw) return null
+  try {
+    const parsed: unknown = JSON.parse(raw)
     if (
       typeof parsed === 'object' &&
       parsed !== null &&
@@ -112,38 +161,71 @@ function readStoredVisibility(
     ) {
       return parsed as ColumnVisibilityState
     }
-    return null
   } catch {
     return null
   }
+  return null
 }
 
-function writeStoredVisibility(
-  storageKey: string,
-  state: ColumnVisibilityState,
-) {
-  try {
-    localStorage.setItem(STORAGE_PREFIX + storageKey, JSON.stringify(state))
-  } catch {
-    // localStorage full or unavailable — ignore.
-  }
+function columnId<TData extends RowData>(
+  column: DataTableColumnDef<TData>,
+): string | undefined {
+  if (column.id) return column.id
+  return 'accessorKey' in column ? String(column.accessorKey) : undefined
 }
 
-/**
- * Derives the initial `ColumnVisibilityState` from `columnVisibilityOptions`. Only
- * `defaultVisible: false` columns are added (as `{ [id]: false }`); everything
- * else uses react-table's default (visible).
- */
-function deriveDefaultVisibility(
-  options?: ColumnVisibilityOption[],
+function defaultVisibility<TData extends RowData>(
+  columns: DataTableColumnDef<TData>[],
 ): ColumnVisibilityState {
-  if (!options) return {}
   const result: ColumnVisibilityState = {}
-  for (const opt of options) {
-    if (opt.alwaysVisible) continue
-    if (opt.defaultVisible === false) result[opt.id] = false
+  for (const column of columns) {
+    const id = columnId(column)
+    if (id && column.meta?.defaultHidden) result[id] = false
   }
   return result
+}
+
+function columnStyle(meta?: DataTableColumnMeta): CSSProperties | undefined {
+  if (meta?.sticky !== 'left' && !meta?.minWidthPx) return undefined
+  return {
+    left: meta.sticky === 'left' ? (meta.stickyOffsetPx ?? 0) : undefined,
+    minWidth: meta.minWidthPx,
+  }
+}
+
+function ariaSort(
+  sortable: boolean,
+  active: boolean,
+  ascending: boolean,
+): 'ascending' | 'descending' | 'none' | undefined {
+  if (!sortable) return undefined
+  if (!active) return 'none'
+  return ascending ? 'ascending' : 'descending'
+}
+
+const PAGE_SIZE_VALUES = PAGE_SIZES.map(String)
+
+function MessageRow({
+  colSpan,
+  testId,
+  children,
+}: {
+  colSpan: number
+  testId: string
+  children: ReactNode
+}) {
+  return (
+    <TableRow>
+      <TableCell colSpan={colSpan} className="p-0">
+        <div
+          data-testid={testId}
+          className="sticky left-0 w-full max-w-dvw py-8 text-center text-muted-foreground"
+        >
+          {children}
+        </div>
+      </TableCell>
+    </TableRow>
+  )
 }
 
 export default function DataTable<TData extends RowData>({
@@ -158,47 +240,32 @@ export default function DataTable<TData extends RowData>({
   pagination,
   onPageChange,
   onPageSizeChange,
-  columnVisibilityOptions,
+  columnPicker,
   storageKey,
-  onRowClick,
-  emptyText = 'No data',
+  labels,
 }: DataTableProps<TData>) {
-  // 2-pass render to avoid SSR/client hydration mismatch: the first render uses
-  // the SSR-equal defaults, then a post-mount effect swaps in the localStorage
-  // value. `defaultVisibility` is derived from columnVisibilityOptions so the
-  // `defaultVisible` field stays the single source of truth.
-  const defaultVisibility = deriveDefaultVisibility(columnVisibilityOptions)
-  const [columnVisibility, setColumnVisibility] =
-    useState<ColumnVisibilityState>(defaultVisibility)
+  const text = { ...DEFAULT_LABELS, ...labels }
+  const defaults = defaultVisibility(columns)
+  const stored = useSyncExternalStore(
+    subscribeStorage,
+    () => readStorage(storageKey),
+    () => null,
+  )
+  const [local, setLocal] = useState<ColumnVisibilityState | null>(null)
+  const chosen = storageKey ? parseVisibility(stored) : local
+  const columnVisibility = { ...defaults, ...chosen }
 
-  const didHydrateRef = useRef(false)
-  useEffect(() => {
-    if (didHydrateRef.current) return
-    didHydrateRef.current = true
-    if (!storageKey) return
-    const stored = readStoredVisibility(storageKey)
-    // Hydrate once on mount (storageKey is expected to be a stable const); the
-    // post-mount setState is the deliberate second pass described above.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (stored) setColumnVisibility({ ...defaultVisibility, ...stored })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  function setColumnVisibility(update: VisibilityUpdate) {
+    const next =
+      typeof update === 'function' ? update(columnVisibility) : update
+    if (storageKey) writeStorage(storageKey, JSON.stringify(next))
+    else setLocal(next)
+  }
 
-  // Persist on change in an effect (not inside the state updater, which React
-  // may double-invoke in StrictMode). Skip the first run so the SSR-default
-  // render does not overwrite a stored value before hydration applies it.
-  const skipFirstWriteRef = useRef(true)
-  useEffect(() => {
-    if (skipFirstWriteRef.current) {
-      skipFirstWriteRef.current = false
-      return
-    }
-    if (storageKey) writeStoredVisibility(storageKey, columnVisibility)
-  }, [columnVisibility, storageKey])
-
-  const resetColumnVisibility = useCallback(() => {
-    setColumnVisibility(deriveDefaultVisibility(columnVisibilityOptions))
-  }, [columnVisibilityOptions])
+  function resetColumnVisibility() {
+    if (storageKey) writeStorage(storageKey, null)
+    else setLocal(null)
+  }
 
   const table = useTable({
     features: dataTableFeatures,
@@ -208,17 +275,28 @@ export default function DataTable<TData extends RowData>({
     onColumnVisibilityChange: setColumnVisibility,
   })
 
-  const getRowKey = useCallback(
-    (row: TData, index: number): string => {
-      if (!trackBy) return String(index)
-      if (typeof trackBy === 'function') return trackBy(row)
-      return String(row[trackBy])
-    },
-    [trackBy],
-  )
+  const pickerOptions = columnPicker
+    ? table
+        .getAllLeafColumns()
+        .filter((column) => column.columnDef.meta?.hideable !== false)
+        .map((column) => ({
+          id: column.id,
+          label:
+            typeof column.columnDef.header === 'string'
+              ? column.columnDef.header
+              : column.id,
+        }))
+    : undefined
+
+  function rowKey(row: TData, index: number): string {
+    if (!trackBy) return String(index)
+    if (typeof trackBy === 'function') return trackBy(row)
+    return String(row[trackBy])
+  }
 
   const colSpan = table.getVisibleLeafColumns().length
-  const showHeader = Boolean(title || columnVisibilityOptions || headerActions)
+  const rows = table.getRowModel().rows
+  const showHeader = Boolean(title || pickerOptions || headerActions)
 
   return (
     <Card className="flex min-h-0 flex-1 flex-col">
@@ -234,12 +312,13 @@ export default function DataTable<TData extends RowData>({
           </CardTitle>
           <CardAction>
             <div className="flex items-center gap-2">
-              {columnVisibilityOptions && (
+              {pickerOptions && (
                 <DataTableColumnVisibility
-                  options={columnVisibilityOptions}
+                  options={pickerOptions}
                   columnVisibility={columnVisibility}
                   onColumnVisibilityChange={setColumnVisibility}
                   onReset={resetColumnVisibility}
+                  labels={text}
                 />
               )}
               {headerActions}
@@ -249,7 +328,7 @@ export default function DataTable<TData extends RowData>({
       )}
 
       <CardContent className="min-h-0 flex-1 p-0">
-        <Table containerClassName="h-full overflow-auto">
+        <Table containerClassName="h-full overflow-auto" aria-busy={loading}>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -258,62 +337,44 @@ export default function DataTable<TData extends RowData>({
                   const sortingField = meta?.sortingField
                   const isSortable = !!sortingField && !!onSortChange
                   const isActive = sortState?.sortKey === sortingField
-                  const stickyDir = meta?.sticky
-                  const stickyOffset = meta?.stickyOffsetPx ?? 0
-                  const minWidthPx = meta?.minWidthPx
-                  const stickyStyle: CSSProperties | undefined =
-                    stickyDir === 'left' || minWidthPx
-                      ? {
-                          ...(stickyDir === 'left'
-                            ? { left: `${stickyOffset}px` }
-                            : {}),
-                          ...(minWidthPx
-                            ? { minWidth: `${minWidthPx}px` }
-                            : {}),
-                        }
-                      : undefined
-                  const stickyClass =
-                    stickyDir === 'left'
-                      ? 'sticky top-0 z-30 bg-table-header'
-                      : 'sticky top-0 z-20 bg-table-header'
+                  const ascending = sortState?.sortDirection === 'asc'
+                  const content = flexRender(
+                    header.column.columnDef.header,
+                    header.getContext(),
+                  )
 
                   return (
                     <TableHead
                       key={header.id}
-                      className={stickyClass}
-                      style={stickyStyle}
+                      className={cn(
+                        'sticky top-0 bg-table-header',
+                        meta?.sticky === 'left' ? 'z-30' : 'z-20',
+                      )}
+                      style={columnStyle(meta)}
+                      aria-sort={ariaSort(isSortable, isActive, ascending)}
                     >
                       {header.isPlaceholder ? null : isSortable ? (
                         <button
                           type="button"
                           className="flex items-center gap-1 hover:text-foreground"
-                          onClick={() => {
-                            const newDirection =
-                              isActive && sortState?.sortDirection === 'asc'
-                                ? 'desc'
-                                : 'asc'
-                            onSortChange(sortingField, newDirection)
-                          }}
-                        >
-                          {flexRender(
-                            header.column.columnDef.header,
-                            header.getContext(),
-                          )}
-                          {isActive ? (
-                            sortState?.sortDirection === 'asc' ? (
-                              <ChevronUp className="size-3.5" />
-                            ) : (
-                              <ChevronDown className="size-3.5" />
+                          onClick={() =>
+                            onSortChange(
+                              sortingField,
+                              isActive && ascending ? 'desc' : 'asc',
                             )
-                          ) : (
+                          }
+                        >
+                          {content}
+                          {!isActive ? (
                             <ChevronsUpDown className="size-3.5 text-muted-foreground" />
+                          ) : ascending ? (
+                            <ChevronUp className="size-3.5" />
+                          ) : (
+                            <ChevronDown className="size-3.5" />
                           )}
                         </button>
                       ) : (
-                        flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )
+                        content
                       )}
                     </TableHead>
                   )
@@ -323,103 +384,32 @@ export default function DataTable<TData extends RowData>({
           </TableHeader>
           <TableBody>
             {loading ? (
-              <TableRow>
-                <TableCell colSpan={colSpan} className="p-0">
-                  <div
-                    data-testid="datatable-loading"
-                    className="sticky left-0 py-8 text-center text-muted-foreground"
-                    style={{ width: 'min(100vw, 100%)' }}
-                  >
-                    Loading…
-                  </div>
-                </TableCell>
-              </TableRow>
-            ) : table.getRowModel().rows.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={colSpan} className="p-0">
-                  <div
-                    data-testid="datatable-empty"
-                    className="sticky left-0 py-8 text-center text-muted-foreground"
-                    style={{ width: 'min(100vw, 100%)' }}
-                  >
-                    {emptyText}
-                  </div>
-                </TableCell>
-              </TableRow>
+              <MessageRow colSpan={colSpan} testId="datatable-loading">
+                {text.loading}
+              </MessageRow>
+            ) : rows.length === 0 ? (
+              <MessageRow colSpan={colSpan} testId="datatable-empty">
+                {text.empty}
+              </MessageRow>
             ) : (
-              table.getRowModel().rows.map((row, index) => (
-                <TableRow
-                  key={getRowKey(row.original, index)}
-                  className={cn(
-                    onRowClick &&
-                      'cursor-pointer hover:bg-muted/50 active:bg-muted',
-                  )}
-                  tabIndex={onRowClick ? 0 : undefined}
-                  role={onRowClick ? 'button' : undefined}
-                  onClick={
-                    onRowClick
-                      ? (e) => {
-                          const target = e.target as HTMLElement
-                          const closestInteractive = target.closest(
-                            'a, button, input, select, textarea, [data-slot="checkbox"]',
-                          )
-                          if (
-                            closestInteractive &&
-                            !closestInteractive.isSameNode(e.currentTarget)
-                          )
-                            return
-                          onRowClick(row.original)
-                        }
-                      : undefined
-                  }
-                  onKeyDown={
-                    onRowClick
-                      ? (e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault()
-                            onRowClick(row.original)
-                          }
-                        }
-                      : undefined
-                  }
-                >
+              rows.map((row, index) => (
+                <TableRow key={rowKey(row.original, index)}>
                   {row.getVisibleCells().map((cell) => {
                     const meta = cell.column.columnDef.meta
-                    const truncate = meta?.truncate
-                    const rawValue = cell.getValue()
-                    const cellTitle =
-                      truncate && typeof rawValue === 'string'
-                        ? rawValue
-                        : undefined
-                    const cellStickyDir = meta?.sticky
-                    const cellStickyOffset = meta?.stickyOffsetPx ?? 0
-                    const cellMinWidth = meta?.minWidthPx
-                    const cellClass =
-                      [
-                        truncate
-                          ? 'max-w-[200px] overflow-hidden text-ellipsis whitespace-nowrap'
-                          : '',
-                        cellStickyDir === 'left' ? 'sticky z-10 bg-card' : '',
-                      ]
-                        .filter(Boolean)
-                        .join(' ') || undefined
-                    const cellStyle: CSSProperties | undefined =
-                      cellStickyDir === 'left' || cellMinWidth
-                        ? {
-                            ...(cellStickyDir === 'left'
-                              ? { left: `${cellStickyOffset}px` }
-                              : {}),
-                            ...(cellMinWidth
-                              ? { minWidth: `${cellMinWidth}px` }
-                              : {}),
-                          }
-                        : undefined
+                    const value = cell.getValue()
                     return (
                       <TableCell
                         key={cell.id}
-                        title={cellTitle}
-                        className={cellClass}
-                        style={cellStyle}
+                        title={
+                          meta?.truncate && typeof value === 'string'
+                            ? value
+                            : undefined
+                        }
+                        className={cn(
+                          meta?.truncate && 'max-w-52 truncate',
+                          meta?.sticky === 'left' && 'sticky z-10 bg-card',
+                        )}
+                        style={columnStyle(meta)}
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
@@ -438,21 +428,33 @@ export default function DataTable<TData extends RowData>({
       {pagination && onPageChange && (
         <CardFooter className="justify-between border-t pt-4">
           <div className="text-sm text-muted-foreground">
-            {pagination.total} total
+            {text.total(pagination.total)}
           </div>
           <div className="flex items-center gap-2">
             {onPageSizeChange && (
               <Select
+                items={PAGE_SIZE_VALUES.map((value) => ({
+                  value,
+                  label: text.pageSize(Number(value)),
+                }))}
                 value={String(pagination.perPage)}
                 onValueChange={(v) => onPageSizeChange(Number(v))}
               >
-                <SelectTrigger size="sm" className="w-28" aria-label="Per page">
+                <SelectTrigger
+                  size="sm"
+                  className="w-28"
+                  aria-label={text.perPage}
+                >
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent position="popper" side="top" align="end">
-                  {PAGE_SIZE_OPTIONS.map((o) => (
-                    <SelectItem key={o.value} value={o.value}>
-                      {o.label}
+                <SelectContent
+                  side="top"
+                  align="end"
+                  alignItemWithTrigger={false}
+                >
+                  {PAGE_SIZE_VALUES.map((value) => (
+                    <SelectItem key={value} value={value}>
+                      {text.pageSize(Number(value))}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -462,19 +464,19 @@ export default function DataTable<TData extends RowData>({
               <Button
                 variant="outline"
                 size="icon-sm"
-                aria-label="Previous page"
+                aria-label={text.previousPage}
                 disabled={pagination.currentPage <= 1}
                 onClick={() => onPageChange(pagination.currentPage - 1)}
               >
                 <ChevronLeft className="size-4" />
               </Button>
               <span className="px-2 text-sm">
-                {pagination.currentPage} / {pagination.lastPage}
+                {text.page(pagination.currentPage, pagination.lastPage)}
               </span>
               <Button
                 variant="outline"
                 size="icon-sm"
-                aria-label="Next page"
+                aria-label={text.nextPage}
                 disabled={pagination.currentPage >= pagination.lastPage}
                 onClick={() => onPageChange(pagination.currentPage + 1)}
               >

@@ -7,6 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb'
+import { BreadcrumbGuide } from './guides/BreadcrumbGuide'
 
 const meta = {
   title: 'UI/Breadcrumb',
@@ -16,6 +17,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <BreadcrumbGuide />,
+}
 
 export const Default: Story = {
   render: () => (

@@ -1,17 +1,16 @@
 'use client'
 
+import { useTheme } from '@/components/theme/ThemeProvider'
+import { Toaster as Sonner, type ToasterProps } from 'sonner'
 import {
   CircleCheckIcon,
   InfoIcon,
-  Loader2Icon,
-  OctagonXIcon,
   TriangleAlertIcon,
+  OctagonXIcon,
+  Loader2Icon,
 } from 'lucide-react'
-import { Toaster as Sonner, type ToasterProps } from 'sonner'
-import { useTheme } from '@/components/theme/ThemeProvider'
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  // Follow the app's resolved theme (light/dark) instead of next-themes.
   const { mode } = useTheme()
 
   return (
@@ -33,6 +32,11 @@ const Toaster = ({ ...props }: ToasterProps) => {
           '--border-radius': 'var(--radius)',
         } as React.CSSProperties
       }
+      toastOptions={{
+        classNames: {
+          toast: 'cn-toast',
+        },
+      }}
       {...props}
     />
   )

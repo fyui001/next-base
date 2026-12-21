@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
 import { Separator } from '@/components/ui/separator'
+import { SeparatorGuide } from './guides/SeparatorGuide'
 
 const meta = {
   title: 'UI/Separator',
@@ -9,6 +10,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <SeparatorGuide />,
+}
 
 export const Horizontal: Story = {
   render: () => (

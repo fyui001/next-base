@@ -9,7 +9,6 @@ import {
 } from '@/components/ui/card'
 import { ExampleForm } from '@/components/forms/ExampleForm'
 
-/** The Settings screen: an example form inside the AppShell. */
 const meta = {
   title: 'Pages/Settings',
   parameters: {

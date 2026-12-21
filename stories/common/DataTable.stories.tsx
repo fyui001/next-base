@@ -4,7 +4,6 @@ import DataTable, {
   type DataTableColumnDef,
 } from '@/components/common/DataTable'
 import { Badge } from '@/components/ui/badge'
-import type { ColumnVisibilityOption } from '@/types/dataTable'
 
 interface DemoRow {
   id: string
@@ -48,7 +47,7 @@ const columns: DataTableColumnDef<DemoRow>[] = [
   {
     accessorKey: 'name',
     header: 'Name',
-    meta: { sticky: 'left', minWidthPx: 160 },
+    meta: { sticky: 'left', minWidthPx: 160, hideable: false },
   },
   { accessorKey: 'email', header: 'Email', meta: { minWidthPx: 240 } },
   {
@@ -69,16 +68,6 @@ const columns: DataTableColumnDef<DemoRow>[] = [
   { accessorKey: 'createdAt', header: 'Created', meta: { minWidthPx: 140 } },
 ]
 
-const columnVisibilityOptions: ColumnVisibilityOption[] = [
-  { id: 'name', label: 'Name', alwaysVisible: true },
-  { id: 'email', label: 'Email' },
-  { id: 'role', label: 'Role' },
-  { id: 'status', label: 'Status' },
-  { id: 'team', label: 'Team' },
-  { id: 'location', label: 'Location' },
-  { id: 'createdAt', label: 'Created' },
-]
-
 const meta = {
   title: 'Common/DataTable',
   component: DataTable,
@@ -91,15 +80,13 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: () => (
-    // Constrained box (narrower than the columns' total min width and shorter
-    // than the rows) so both horizontal and vertical scrolling are exercised.
     <div className="flex h-[440px] w-[760px] flex-col">
       <DataTable
         title="Users"
         data={rows}
         columns={columns}
         trackBy="id"
-        columnVisibilityOptions={columnVisibilityOptions}
+        columnPicker
         storageKey="datatable-demo"
         pagination={{
           currentPage: 1,
@@ -115,17 +102,14 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
 
-    // Sticky header: every column header is position: sticky.
     const headerCell = canvas.getAllByRole('columnheader')[0]
     await expect(getComputedStyle(headerCell).position).toBe('sticky')
 
-    // Relative widths overflow the container → horizontal scroll.
     const container = canvasElement.querySelector(
       '[data-slot="table-container"]',
     ) as HTMLElement
     await expect(container.scrollWidth).toBeGreaterThan(container.clientWidth)
 
-    // Column-visibility toggle hides the column and persists to localStorage.
     localStorage.removeItem('next-base-column-visibility-datatable-demo')
     await userEvent.click(canvas.getByRole('button', { name: 'Columns' }))
     const emailToggle = await within(document.body).findByRole(
@@ -136,7 +120,6 @@ export const Default: Story = {
     await expect(
       canvas.queryByRole('columnheader', { name: 'Email' }),
     ).toBeNull()
-    // The visibility write happens in an effect, so poll for it.
     await waitFor(() =>
       expect(
         localStorage.getItem('next-base-column-visibility-datatable-demo'),

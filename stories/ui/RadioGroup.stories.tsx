@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Label } from '@/components/ui/label'
+import { RadioGroupGuide } from './guides/RadioGroupGuide'
 
 const meta = {
   title: 'UI/RadioGroup',
@@ -10,6 +11,11 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <RadioGroupGuide />,
+}
 
 export const Default: Story = {
   render: () => (

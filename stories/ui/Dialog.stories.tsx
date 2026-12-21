@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import {
   Dialog,
   DialogClose,
@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
+import { DialogGuide } from './guides/DialogGuide'
 
 const meta = {
   title: 'UI/Dialog',
@@ -21,12 +22,15 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+export const Guidelines: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => <DialogGuide />,
+}
+
 export const Default: Story = {
   render: () => (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Open dialog</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button variant="outline">Open dialog</Button>} />
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Edit profile</DialogTitle>
@@ -35,22 +39,47 @@ export const Default: Story = {
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
-          </DialogClose>
+          <DialogClose render={<Button variant="outline">Cancel</Button>} />
           <Button>Save changes</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   ),
-  // The dialog content is portaled to document.body, so query there.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }))
     const dialog = await within(document.body).findByRole('dialog')
-    await expect(dialog).toBeVisible()
+    await waitFor(() => expect(dialog).toBeVisible())
     await expect(
       within(dialog).getByRole('heading', { name: 'Edit profile' }),
     ).toBeInTheDocument()
+  },
+}
+
+export const CloseLabel: Story = {
+  render: () => (
+    <Dialog>
+      <DialogTrigger render={<Button variant="outline">開く</Button>} />
+      <DialogContent closeLabel="閉じる">
+        <DialogHeader>
+          <DialogTitle>プロフィールの編集</DialogTitle>
+          <DialogDescription>名前と自己紹介を変えられます。</DialogDescription>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole('button', { name: '開く' }))
+    const dialog = await within(document.body).findByRole('dialog')
+    await waitFor(() => expect(dialog).toBeVisible())
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: '閉じる' }),
+    )
+    await waitFor(() =>
+      expect(
+        within(document.body).queryByRole('dialog'),
+      ).not.toBeInTheDocument(),
+    )
   },
 }

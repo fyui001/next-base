@@ -1,9 +1,12 @@
 import type { Metadata } from 'next'
-import { headers } from 'next/headers'
+import { cookies } from 'next/headers'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { NO_FLASH_THEME_SCRIPT } from '@/components/theme/noFlashThemeScript'
 import { Toaster } from '@/components/ui/sonner'
+import { fontVariables } from '@/lib/fonts'
+import { COLOR_THEME, THEME_COOKIE, parseThemePreference } from '@/lib/theme'
+import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: {
@@ -18,28 +21,25 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const headerStore = await headers()
-  const themeHeader = headerStore.get('x-theme-mode')
-  const explicitMode: 'light' | 'dark' | null =
-    themeHeader === 'dark' ? 'dark' : themeHeader === 'light' ? 'light' : null
-  const initialPreference: 'light' | 'dark' | 'system' =
-    explicitMode ?? 'system'
+  const preference = parseThemePreference(
+    (await cookies()).get(THEME_COOKIE)?.value,
+  )
 
   return (
     <html
       lang="en"
-      className={explicitMode === 'dark' ? 'dark' : undefined}
+      data-color-theme={COLOR_THEME}
+      className={cn(preference === 'dark' && 'dark', fontVariables)}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>
-        {explicitMode === null && (
-          // Injects a constant no-flash init script (no user input, no XSS risk).
+        {preference === 'system' && (
           <script
             id="no-flash-theme-init"
             dangerouslySetInnerHTML={{ __html: NO_FLASH_THEME_SCRIPT }}
           />
         )}
-        <ThemeProvider initialPreference={initialPreference}>
+        <ThemeProvider initialPreference={preference}>
           {children}
           <Toaster />
         </ThemeProvider>

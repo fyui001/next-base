@@ -1,19 +1,17 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form'
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 
 const formSchema = z.object({
@@ -29,10 +27,6 @@ interface ExampleFormProps {
   onSubmit?: (values: ExampleFormValues) => void
 }
 
-/**
- * Minimal react-hook-form + zod example demonstrating the shadcn `form`
- * primitives (label/control/description/message wiring and validation).
- */
 export function ExampleForm({ onSubmit }: ExampleFormProps) {
   const form = useForm<ExampleFormValues>({
     resolver: zodResolver(formSchema),
@@ -45,42 +39,48 @@ export function ExampleForm({ onSubmit }: ExampleFormProps) {
   }
 
   return (
-    <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(handleSubmit)}
-        className="w-80 space-y-6"
-      >
-        <FormField
+    <form onSubmit={form.handleSubmit(handleSubmit)} className="w-80">
+      <FieldGroup>
+        <Controller
           control={form.control}
           name="username"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Username</FormLabel>
-              <FormControl>
-                <Input placeholder="your-handle" {...field} />
-              </FormControl>
-              <FormDescription>
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="example-form-username">Username</FieldLabel>
+              <Input
+                {...field}
+                id="example-form-username"
+                placeholder="your-handle"
+                aria-invalid={fieldState.invalid}
+              />
+              <FieldDescription>
                 This is your public display name.
-              </FormDescription>
-              <FormMessage />
-            </FormItem>
+              </FieldDescription>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
           )}
         />
-        <FormField
+        <Controller
           control={form.control}
           name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Email</FormLabel>
-              <FormControl>
-                <Input type="email" placeholder="you@example.com" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor="example-form-email">Email</FieldLabel>
+              <Input
+                {...field}
+                id="example-form-email"
+                type="email"
+                placeholder="you@example.com"
+                aria-invalid={fieldState.invalid}
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
           )}
         />
-        <Button type="submit">Save</Button>
-      </form>
-    </Form>
+        <Field orientation="horizontal">
+          <Button type="submit">Save</Button>
+        </Field>
+      </FieldGroup>
+    </form>
   )
 }
