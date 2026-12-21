@@ -171,6 +171,44 @@ export interface Source {
   href: string
 }
 
+function SourceLink({ source }: { source: Source }) {
+  const t = useT()
+  return (
+    <span className="text-xs text-muted-foreground">
+      {t({ ja: '出典: ', en: 'Source: ' })}
+      <a
+        href={source.href}
+        target="_blank"
+        rel="noreferrer"
+        className="underline underline-offset-4"
+      >
+        {source.label}
+      </a>
+    </span>
+  )
+}
+
+export interface SourcedRule {
+  text: Text
+  source: Source
+}
+
+export function SourcedRules({ items }: { items: SourcedRule[] }) {
+  const t = useT()
+  return (
+    <ul className="flex list-disc flex-col gap-3 pl-5 text-sm">
+      {items.map((item) => (
+        <li key={item.text.en}>
+          <span className="flex flex-col gap-0.5">
+            {t(item.text)}
+            <SourceLink source={item.source} />
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function Example({
   kind,
   caption,
@@ -200,17 +238,7 @@ export function Example({
             : t({ ja: '✗ よくない例', en: '✗ Don’t' })}
         </span>
         <span>{t(caption)}</span>
-        <span className="text-xs text-muted-foreground">
-          {t({ ja: '出典: ', en: 'Source: ' })}
-          <a
-            href={source.href}
-            target="_blank"
-            rel="noreferrer"
-            className="underline underline-offset-4"
-          >
-            {source.label}
-          </a>
-        </span>
+        <SourceLink source={source} />
       </figcaption>
     </figure>
   )

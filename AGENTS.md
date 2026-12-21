@@ -87,7 +87,8 @@ before changing the URL. Settings the server needs to render the first paint
   `triggerLabel`, `removeLabel`), `calendar.tsx` (the day button's ref),
   `sidebar.tsx` (`label`, `labels`, reads the cookie name from `lib/sidebar.ts` so the server can read it too, writes the cookie through `lib/cookie.ts`), `code-block.tsx`, `message-scroller.tsx`
   and `questionnaire.tsx` (words as props), `field.tsx` (only the label turns
-  red when invalid), `empty.tsx` (`EmptyTitle` is a heading), `item.tsx`
+  red when invalid; `FieldError` is not a live region, the form's
+  `ErrorSummary` takes focus instead), `empty.tsx` (`EmptyTitle` is a heading), `item.tsx`
   (no dead `line-clamp-1`) and `hooks/use-mobile.ts` (`useSyncExternalStore`).
   `command.tsx` is not the shadcn one: shadcn's uses `cmdk`, which pulls in
   Radix, so the repository writes it on Base UI's `Autocomplete` (`inline`,
@@ -116,8 +117,13 @@ before changing the URL. Settings the server needs to render the first paint
   visibility assertions in `waitFor`.
 - Forms use `Field`, `FieldLabel`, `FieldDescription` and `FieldError` from
   `components/ui/field` inside react-hook-form's `Controller`; set
-  `data-invalid` on `Field` and `aria-invalid` on the control. See
-  `components/forms/ExampleForm.tsx`.
+  `data-invalid` on `Field` and `aria-invalid` on the control, and point
+  `aria-describedby` at the error only while it is shown. Forms are checked on
+  submit only (`noValidate`, no `required`), show an `ErrorSummary` keyed by
+  the submit count, and mark optional fields "(optional)". The rules, with
+  their sources, are the `Patterns/Forms` page. See
+  `components/forms/ExampleForm.tsx`, `lib/profile.ts` (the zod schema shared
+  with the server) and `app/(app)/settings/actions.ts` (the server action).
 
 **Components the repository writes itself** live in `components/ui` next to
 the shadcn ones and are not overwritten by `shadcn add`. They are `slider.tsx`
@@ -127,7 +133,9 @@ scroll snap, no library). `number-field.tsx` puts the look on top of Base UI's N
 dropped files. `tag-input.tsx` is Base UI's Combobox in multiple mode with free
 text. `stepper.tsx` is an `<ol>` of steps that become buttons with
 `onStepChange`. `time-picker.tsx` has hour and minute spinbuttons on a 24-hour
-clock. `tree.tsx` is a tree with one tab stop and arrow keys. A component of
+clock. `tree.tsx` is a tree with one tab stop and arrow keys.
+`error-summary.tsx` lists a submitted form's errors above it, links each to
+its field and takes focus when it appears (Alert underneath). A component of
 this kind is done when it has:
 
 - stories for every kind and state, in light and dark;

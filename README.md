@@ -112,6 +112,16 @@ Two components are written in this repository instead of coming from shadcn/ui:
   dots, several slides per view, looping and a vertical layout. It is built on
   native scrolling with CSS scroll snap and uses no carousel library.
 
+## Screen patterns
+
+The `Patterns/*` pages in Storybook set how screens are built, with a source
+for every rule. `Patterns/Forms`: answers are checked on submit only, errors
+are listed in an `ErrorSummary` above the form (`components/ui/error-summary.tsx`)
+and under each field, optional fields say "(optional)", and the main button
+sits at the bottom left and is disabled while saving. `/settings` is the
+working example: `components/forms/ExampleForm.tsx` with the zod schema in
+`lib/profile.ts`, checked again on the server in `app/(app)/settings/actions.ts`.
+
 ## Adding a component
 
 ```bash
