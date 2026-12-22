@@ -91,6 +91,12 @@ before changing the URL. Settings the server needs to render the first paint
   red when invalid; `FieldError` is not a live region, the form's
   `ErrorSummary` takes focus instead), `empty.tsx` (`EmptyTitle` is a heading), `item.tsx`
   (no dead `line-clamp-1`) and `hooks/use-mobile.ts` (`useSyncExternalStore`).
+  Fixes made for the accessibility check: link text is `text-link` instead of
+  `text-primary` in `button.tsx` and `badge.tsx` (the `link` variant) and in
+  `empty.tsx`, `item.tsx` and `field.tsx` (`[&>a:hover]:`), `calendar.tsx`
+  names each day with `Intl.DateTimeFormat` (`labelDayButton`), and
+  `attachment.tsx` has a full-strength error description and a focus ring on
+  `AttachmentGroup`.
   `command.tsx` is not the shadcn one: shadcn's uses `cmdk`, which pulls in
   Radix, so the repository writes it on Base UI's `Autocomplete` (`inline`,
   always open). Do not `shadcn add command` over it.
@@ -244,6 +250,13 @@ rules for each. Follow them when writing screens:
   `stories/docs/DocKit.tsx`. Every text is given in Japanese and English
   (`{ ja, en }`); the Storybook toolbar switches the language.
 
+## Contributing and changes
+
+The steps for adding, changing and updating components, the checks before a
+pull request, and how to release a version are in `CONTRIBUTING.md`. A change
+to a registry item, the foundations or a published rules page gets a line in
+`CHANGELOG.md`.
+
 ## CI Commands
 
 All commands run inside the Docker `app` service.
@@ -298,5 +311,5 @@ The design-system work continues in this order:
 7. Components the repository builds itself on Base UI primitives, starting with
    a slider and a carousel (done).
 8. Screen patterns (list, form, empty/loading/error) and wording rules (done).
-9. Enforcement in CI — a11y as errors in light and dark (done), visual comparison, token lint.
+9. Enforcement in CI — a11y as errors in light and dark, a changelog and the contributing steps (done).
 10. Distribution — a public Storybook, a shadcn registry, agent-facing docs (done).
