@@ -117,9 +117,17 @@ no line.
 4. After the pull request is merged, tag the merge commit and push the tag:
 
    ```bash
-   git tag v<version> <merge commit>
+   git tag -a v<version> <merge commit> -m "next-base <version>"
    git push origin v<version>
    ```
 
+5. Create the GitHub Release for the tag. Its notes are that version's
+   section of `CHANGELOG.md`:
+
+   ```bash
+   node scripts/release-notes.mjs <version> |
+     gh release create v<version> --verify-tag --title v<version> --notes-file -
+   ```
+
 The `Pages` workflow has already published the registry from `master`; the
-tag marks which commit a version is.
+tag and the Release mark which commit a version is and what changed in it.
