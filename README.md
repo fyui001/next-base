@@ -140,23 +140,15 @@ example.
 formats that `lib/format.ts` produces (`1 January 2026` in English,
 `2026/01/01` in Japanese).
 
-## Adding a component
+## Adding or changing a component
 
-```bash
-docker compose exec app sh -c "npx shadcn@latest add <name>"
-docker compose exec app yarn prettier   # generated code is double-quote/semi; reformat to repo style
-```
+`CONTRIBUTING.md` has the steps: adding a shadcn component, writing one of
+your own, updating them from shadcn and Base UI, the checks before a pull
+request, and recording the change in `CHANGELOG.md`.
 
 The components are the Base UI variants, so they compose with the `render` prop
 instead of `asChild`. `AGENTS.md` lists the differences that matter when writing
 screens.
-
-Then add a story under `stories/` (`title: 'UI/<Name>'`). For interaction or
-a11y assertions, use a `play` function with helpers from `storybook/test`. Run
-`task test:stories` to verify in a real browser.
-
-Then run `node scripts/registry.mjs` so that `registry.json` lists it (CI fails
-when it is out of date).
 
 ## Using the components in another project
 
@@ -195,7 +187,8 @@ npx shadcn add @next-base/slider @next-base/data-table
 
 To take a newer version later, run the same command with `--overwrite`. That
 replaces the files, so use them as they are and wrap them rather than editing
-them.
+them. `CHANGELOG.md` lists what changed in each version and which items to
+take again.
 
 The rules in Storybook (Foundations, Patterns and every component's
 Guidelines) are also published as Markdown in English, for coding agents:
